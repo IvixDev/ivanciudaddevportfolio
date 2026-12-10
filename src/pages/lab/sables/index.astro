@@ -49,15 +49,26 @@ const photos = [
           </div>
         </div>
         <div class="lg:col-span-5">
-          <Image
-            src={portraitImg}
-            alt={home.portrait_alt}
-            widths={[320, 480, 640]}
-            sizes="(min-width: 1024px) 380px, 70vw"
-            loading="eager"
-            fetchpriority="high"
-            class="mx-auto aspect-square w-full max-w-[18rem] rounded-full object-cover ring-2 ring-jedi/70 ring-offset-4 ring-offset-void lg:max-w-[24rem]"
-          />
+          <!-- El retrato como una luna con su anillo orbital: la mitad de atrás pasa por detrás de la foto y la de delante por encima -->
+          <div class="relative mx-auto w-full max-w-[18rem] lg:max-w-[24rem]">
+            <svg aria-hidden="true" viewBox="0 0 300 100" class="absolute top-[66%] left-1/2 w-[142%] -translate-1/2 -rotate-[10deg]" fill="none">
+              <path d="M4,50 A146,34 0 0 1 296,50" stroke="var(--color-dim)" stroke-opacity="0.45" stroke-width="2"></path>
+              <path d="M22,50 A128,26 0 0 1 278,50" stroke="var(--color-jedi)" stroke-opacity="0.35" stroke-width="1"></path>
+            </svg>
+            <Image
+              src={portraitImg}
+              alt={home.portrait_alt}
+              widths={[320, 480, 640]}
+              sizes="(min-width: 1024px) 380px, 70vw"
+              loading="eager"
+              fetchpriority="high"
+              class="relative aspect-square w-full rounded-full object-cover ring-2 ring-jedi/70 ring-offset-4 ring-offset-void"
+            />
+            <svg aria-hidden="true" viewBox="0 0 300 100" class="absolute top-[66%] left-1/2 w-[142%] -translate-1/2 -rotate-[10deg]" fill="none">
+              <path d="M4,50 A146,34 0 0 0 296,50" stroke="var(--color-dim)" stroke-opacity="0.7" stroke-width="2"></path>
+              <path d="M22,50 A128,26 0 0 0 278,50" stroke="var(--color-jedi)" stroke-opacity="0.5" stroke-width="1"></path>
+            </svg>
+          </div>
         </div>
       </div>
     </div>

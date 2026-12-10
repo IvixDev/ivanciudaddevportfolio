@@ -13,26 +13,27 @@
  * Se para fuera de pantalla y con prefers-reduced-motion es un fotograma quieto.
  * Tamaños: --ship es el ancho de cada nave y --amp la altura de la S; la franja mide lo justo para los dos.
  */
-const top = "calc(var(--ship) / 4 - var(--amp) - 2px)";
-const bottom = "calc(var(--ship) / 4 + var(--amp) - 2px)";
+// --mid es la altura del morro dentro de cada nave (la negra es más alta que ancha en proporción).
+const top = "calc(var(--mid) - var(--amp) - 2px)";
+const bottom = "calc(var(--mid) + var(--amp) - 2px)";
 const ships = {
   black: { weave: "-1s", bolt: "var(--color-sith)", shots: [["-1s", top], ["-0.85s", top], ["0s", bottom], ["0.15s", bottom]] },
   white: { weave: "0s", bolt: "var(--color-bolt-green)", shots: [["0s", top], ["0.15s", top], ["-1s", bottom], ["-0.85s", bottom]] },
 } as const;
 const shotClass =
-  "saber-blade absolute left-[calc(var(--ship)-0.5rem)] h-1 w-[clamp(3rem,10cqw,10rem)] origin-left rounded-full opacity-0 animate-shot motion-reduce:animate-none";
+  "saber-blade absolute left-(--muzzle) h-1 w-[clamp(3rem,10cqw,10rem)] origin-left rounded-full opacity-0 animate-shot motion-reduce:animate-none";
 ---
 
 <div
   data-scene
-  class="@container relative h-[calc(var(--ship)/2+2*var(--amp)+1rem)] w-full [--amp:clamp(1.25rem,2.4vw,2.25rem)] [--ship:clamp(3.5rem,6vw,6rem)] [&[data-paused]_*]:[animation-play-state:paused]"
+  class="@container relative h-[calc(var(--ship)*0.75+2*var(--amp)+0.75rem)] w-full [--amp:clamp(1.25rem,2.4vw,2.25rem)] [--ship:clamp(3.5rem,6vw,6rem)] [&[data-paused]_*]:[animation-play-state:paused]"
 >
   <div
     aria-hidden="true"
     class="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
   >
-    <!-- Nave negra: ala delta con aletas -->
-    <div class="absolute top-[calc(50%-var(--ship)/4)] left-0 w-(--ship) animate-chase-black motion-reduce:translate-x-[28cqw] motion-reduce:animate-none">
+    <!-- Nave negra: cabina redonda entre dos alas planas en ángulo (guiño, no copia de ninguna nave real) -->
+    <div class="absolute top-[calc(50%-var(--mid))] left-0 w-[calc(var(--ship)*0.75)] [--mid:calc(var(--ship)*0.375)] [--muzzle:calc(var(--ship)*0.54)] animate-chase-black motion-reduce:translate-x-[28cqw] motion-reduce:animate-none">
       <div class="animate-armed-black motion-reduce:animate-none">
         {
           ships.black.shots.map(([delay, y], i) => (
@@ -44,24 +45,30 @@ const shotClass =
         }
       </div>
       <div class="animate-weave motion-reduce:-translate-y-(--amp) motion-reduce:animate-none" style={`animation-delay: ${ships.black.weave}`}>
-        <svg viewBox="0 0 120 60" class="w-full -scale-x-100" fill="none">
-        <defs>
-        <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
-        <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
-        <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
-        </filter>
-        </defs>
-        <polygon points="6,30 60,15 104,6 94,30 104,54 60,45" fill="#07080b" stroke="#4a515d" stroke-width="1.5" stroke-linejoin="round"></polygon>
-        <polygon points="22,30 62,20 88,17 82,30 88,43 62,40" fill="#15181e"></polygon>
-        <rect x="26" y="28" width="16" height="4" rx="2" fill="var(--color-sith)"></rect>
-        <circle cx="100" cy="20" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
-        <circle cx="100" cy="40" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
+        <svg viewBox="30 0 60 60" class="w-full" fill="none">
+          <defs>
+            <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
+              <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+            </filter>
+          </defs>
+          <!-- Dos alas planas en ángulo, unidas a la cabina por un mástil -->
+          <rect x="56" y="10" width="8" height="40" fill="#15181e"></rect>
+          <polygon points="38,2 86,2 76,12 46,12" fill="#07080b" stroke="#4a515d" stroke-width="1.5" stroke-linejoin="round"></polygon>
+          <polygon points="46,48 76,48 86,58 38,58" fill="#07080b" stroke="#4a515d" stroke-width="1.5" stroke-linejoin="round"></polygon>
+          <line x1="50" y1="7" x2="72" y2="7" stroke="#2a2f38" stroke-width="1.5"></line>
+          <line x1="50" y1="53" x2="72" y2="53" stroke="#2a2f38" stroke-width="1.5"></line>
+          <!-- Cabina redonda con la ventana roja; los motores, detrás -->
+          <circle cx="60" cy="30" r="13" fill="#07080b" stroke="#4a515d" stroke-width="1.5"></circle>
+          <circle cx="64" cy="30" r="5.5" fill="#15181e" stroke="var(--color-sith)" stroke-width="1.5"></circle>
+          <circle cx="46" cy="26" r="2.5" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter="url(#glow-red)"></circle>
+          <circle cx="46" cy="34" r="2.5" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter="url(#glow-red)"></circle>
         </svg>
       </div>
     </div>
 
-    <!-- Nave blanca: dardo con las alas hacia atrás -->
-    <div class="absolute top-[calc(50%-var(--ship)/4)] left-0 w-(--ship) animate-chase-white motion-reduce:translate-x-[62cqw] motion-reduce:animate-none">
+    <!-- Nave blanca: alas abiertas en X con cañones en las puntas (guiño, no copia de ninguna nave real) -->
+    <div class="absolute top-[calc(50%-var(--mid))] left-0 w-(--ship) [--mid:calc(var(--ship)/4)] [--muzzle:calc(var(--ship)-0.5rem)] animate-chase-white motion-reduce:translate-x-[62cqw] motion-reduce:animate-none">
       <div class="animate-armed-white motion-reduce:hidden">
         {
           ships.white.shots.map(([delay, y]) => (
