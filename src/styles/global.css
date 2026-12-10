@@ -528,9 +528,11 @@
   @media (prefers-reduced-motion: no-preference) {
     main > section[aria-labelledby] {
       transform-origin: 50% 100%;
-      animation:
-        section-crawl-in linear both,
-        section-crawl-out linear forwards;
+      /* Por propiedades sueltas y sin animation-duration: si están todas, el minificado del build las funde en el
+         atajo `animation` con view() dentro, que Chrome no acepta, y la animación desaparece en producción. */
+      animation-name: section-crawl-in, section-crawl-out;
+      animation-timing-function: linear;
+      animation-fill-mode: both, forwards;
       animation-timeline: view(), view();
       animation-range:
         entry 0% entry min(55vh, 100%),
@@ -657,6 +659,8 @@
 
 /* Cielo: tres capas de estrellas con mosaicos de tamaño primo entre sí para que no se vea la repetición. */
 @utility starfield {
+  /* Contexto de apilamiento propio: la capa .starfield::before (z-index -1) queda sobre este fondo y bajo el contenido. */
+  isolation: isolate;
   background-color: var(--color-void);
   background-image:
     radial-gradient(1.6px 1.6px at 37px 58px, #fff, transparent),
@@ -688,6 +692,30 @@
     977px 977px,
     977px 977px,
     977px 977px;
+}
+
+/* Una capa fija más de estrellas detrás de todo el contenido (z-index -1 dentro del contexto que abre starfield). En móvil el cielo
+   apenas enseña una repetición de cada capa de starfield, así que allí el mosaico es más pequeño y más denso. */
+.starfield::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.8px 1.8px at 23px 41px, rgb(255 255 255 / 0.95), transparent),
+    radial-gradient(2.2px 2.2px at 118px 19px, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 197px 96px, rgb(255 255 255 / 0.85), transparent),
+    radial-gradient(2.0px 2.0px at 61px 147px, rgb(190 220 255 / 0.95), transparent),
+    radial-gradient(1.6px 1.6px at 162px 188px, rgb(255 255 255 / 0.80), transparent),
+    radial-gradient(1.8px 1.8px at 9px 223px, rgb(255 230 230 / 0.95), transparent),
+    radial-gradient(1.6px 1.6px at 131px 251px, rgb(255 255 255 / 0.75), transparent);
+  background-size: 361px 406px;
+}
+@media (width < 48rem) {
+  .starfield::before {
+    background-size: 241px 271px;
+  }
 }
 
 /* Botones: sables de neón (azul el principal, rojo el secundario con .neon-sith) y, dentro de los hologramas,
