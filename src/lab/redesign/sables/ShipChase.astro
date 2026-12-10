@@ -8,8 +8,8 @@ import ShipWhite from "./ShipWhite.astro";
  * Vuelta, un poco después: la negra huye de derecha a izquierda y la blanca la persigue disparando en verde.
  *
  * Vuelan recto y esquivan de golpe al otro carril. Primero esquiva la de delante y 0.3 s después la de detrás,
- * que la sigue. La de detrás dispara dos tiros mientras aún comparten carril; la de delante se aparta y los tiros
- * pasan por donde estaba.
+ * que la sigue, 1.4 s por detrás. Dispara dos tiros mientras aún comparten carril; la de delante se aparta y los tiros
+ * cruzan la página de lado a lado por donde estaba. Los tiros solo se activan con la que persigue ya en pantalla.
  *
  * Cada pasada es una copia propia de cada nave (cuatro en total), así el papel de delante o detrás no depende
  * de la otra pasada. Tiempos (ver `pass-*`, `armed-*`, `weave`, `bank` y `shot` en sables.css): bucle de 10.4 s;

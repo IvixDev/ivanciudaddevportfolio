@@ -31,10 +31,10 @@
   }
 
   /* Franja bajo el hero (ShipChase.astro): persecución en bucle de 10.4 s a todo el ancho, con una copia de cada
-     nave por pasada. Ida (0–4.6 s): la blanca delante de izquierda a derecha, la negra detrás. Vuelta (5.2–9.8 s):
+     nave por pasada. Ida (0–5 s): la blanca delante de izquierda a derecha, la negra 1.4 s detrás. Vuelta (5.4–10.4 s):
      la negra delante de derecha a izquierda, la blanca detrás. Recorridos en cqw (la franja es el contenedor).
      Vuelo en tramos: recto 0.84 s, esquiva rápida de 0.36 s al otro carril, recto, esquiva de vuelta (2.4 s).
-     La de detrás hace lo mismo 0.3 s más tarde: primero esquiva la de delante y luego la sigue la de detrás. */
+     La de detrás cambia de carril 0.3 s más tarde: primero esquiva la de delante y luego la sigue la de detrás. */
   --animate-pass-a-lead: pass-a-lead 10.4s linear infinite;
   --animate-pass-a-chase: pass-a-chase 10.4s linear infinite;
   --animate-pass-b-lead: pass-b-lead 10.4s linear infinite;
@@ -45,7 +45,7 @@
   --animate-bank: bank 2.4s infinite;
   --animate-shot: shot 2.4s linear infinite;
 
-  /* Ida, de izquierda a derecha: delante de 0 a 3.6 s, detrás de 1 a 4.6 s. Fuera de escena el resto del bucle. */
+  /* Ida, de izquierda a derecha: delante de 0 a 3.6 s, detrás de 1.4 a 5 s. Fuera de escena el resto del bucle. */
   @keyframes pass-a-lead {
     0% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw));
@@ -57,44 +57,44 @@
   }
   @keyframes pass-a-chase {
     0%,
-    9.62% {
+    13.46% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw));
     }
-    44.23%,
+    48.08%,
     100% {
       transform: translateX(104cqw);
     }
   }
-  /* Vuelta, de derecha a izquierda y mirando a la izquierda: delante de 5.2 a 8.8 s, detrás de 6.2 a 9.8 s. */
+  /* Vuelta, de derecha a izquierda y mirando a la izquierda: delante de 5.4 a 9 s, detrás de 6.8 a 10.4 s. */
   @keyframes pass-b-lead {
     0%,
-    50% {
+    51.92% {
       transform: translateX(104cqw) scaleX(-1);
     }
-    84.62%,
+    86.54%,
     100% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(-1);
     }
   }
   @keyframes pass-b-chase {
     0%,
-    59.62% {
+    65.38% {
       transform: translateX(104cqw) scaleX(-1);
     }
-    94.23%,
     100% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(-1);
     }
   }
-  /* Los tiros solo se ven mientras la que persigue está en pantalla. */
+  /* Los tiros solo se ven con la que persigue ya en pantalla: se activan justo antes de su primer tiro
+     (1.92 s en la ida, 7.92 s en la vuelta), así ninguno aparece a medio camino. */
   @keyframes armed-a {
     0% {
       opacity: 0;
     }
-    9.62% {
+    17.79% {
       opacity: 1;
     }
-    44.23% {
+    50.96% {
       opacity: 0;
     }
   }
@@ -102,11 +102,8 @@
     0% {
       opacity: 0;
     }
-    59.62% {
+    75% {
       opacity: 1;
-    }
-    94.23% {
-      opacity: 0;
     }
   }
   /* Carril de arriba, esquiva hacia abajo, carril de abajo, esquiva hacia arriba. */
@@ -142,7 +139,7 @@
       animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
     }
   }
-  /* Un disparo cruza ~60 cqw en 0.56 s y se apaga hasta el siguiente ciclo. */
+  /* Un disparo cruza la página de lado a lado (110 cqw en 1 s) y se apaga hasta el siguiente ciclo. */
   @keyframes shot {
     0% {
       opacity: 0;
@@ -151,14 +148,14 @@
     1% {
       opacity: 1;
     }
-    23% {
+    42% {
       opacity: 1;
-      transform: translateX(60cqw) scaleX(1);
+      transform: translateX(110cqw) scaleX(1);
     }
-    26%,
+    43%,
     100% {
       opacity: 0;
-      transform: translateX(66cqw) scaleX(1);
+      transform: translateX(110cqw) scaleX(1);
     }
   }
 }
