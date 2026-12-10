@@ -7,7 +7,8 @@
         "new_tab": "(opens in a new tab)",
         "page_index": "On this page",
         "saber_on": "Lightsaber on: {label}",
-        "station_fire": "Fire the station's beam"
+        "station_fire": "Fire the station's beam",
+        "back_to_top": "Back to top"
     },
     "nav": {
         "home_url": "/en",
