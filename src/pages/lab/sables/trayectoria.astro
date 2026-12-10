@@ -49,8 +49,8 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
         Más de cuatro años en la misma tienda online, de MasMovil a Orange: empecé en el backend, pasé al frontend y hoy trabajo también en la plataforma. Construyo con agentes de IA y me oriento a ser ingeniero de producto: entender qué hay que construir antes de construirlo. Esta página hace de currículum.
       </p>
       <div class="mt-8 flex flex-wrap gap-3 enter [animation-delay:120ms]">
-        <a href={career.cv_url} class="btn btn-primary">{common.download_cv_pdf}</a>
-        <a href={linkedinUrl} class="btn btn-secondary">{common.view_linkedin}</a>
+        <a href={career.cv_url} class="btn btn-saber">{common.download_cv_pdf}</a>
+        <a href={linkedinUrl} class="btn btn-saber neon-sith">{common.view_linkedin}</a>
       </div>
     </div>
     <Image src={suitImg} alt={career.portrait_alt} widths={[320, 560]} sizes="(min-width: 1024px) 28vw, 60vw" loading="eager" class="aspect-[4/5] w-56 rounded-md object-cover lg:col-span-4 lg:w-full lg:max-w-80 lg:justify-self-end" />
@@ -61,8 +61,8 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
     <ol class="flex flex-wrap gap-x-8 gap-y-2 border-y border-rail py-4">
       {toc.map((item, index) => (
         <li>
-          <a href={`#${item.id}`} class="group inline-flex min-h-11 items-center gap-3 font-condensed text-xl font-bold hover:text-crawl">
-            <span class="min-w-[2ch] text-[0.8em] text-dim group-hover:text-crawl">{toRoman(index + 1)}</span>
+          <a href={`#${item.id}`} class="group inline-flex min-h-11 items-center gap-3 font-condensed text-xl font-bold hover:neon">
+            <span class="min-w-[2ch] text-[0.8em] text-dim">{toRoman(index + 1)}</span>
             {item.label}
           </a>
         </li>
@@ -161,11 +161,11 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
       </p>
     </div>
     <p class="mt-4 type-meta">
-      Harnesses que uso: Claude Code, <a class="underline underline-offset-4 hover:text-crawl" href={aiLinks.omp}>OMP</a> y OpenCode.
+      Harnesses que uso: Claude Code, <a class="underline underline-offset-4 hover:neon" href={aiLinks.omp}>OMP</a> y OpenCode.
     </p>
     <div class="mt-14 grid gap-16 lg:grid-cols-2">
       <div>
-        <h3 class="font-condensed text-3xl font-bold">El método, paso a paso</h3>
+        <h3 class="font-condensed text-3xl font-bold neon-sith">El método, paso a paso</h3>
         <div class="mt-8">
           <SaberLine label="Método de trabajo con agentes" color="sith" stations={method} vertical delayMs={150} />
         </div>

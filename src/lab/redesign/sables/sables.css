@@ -298,9 +298,16 @@
   ::selection {
     @apply bg-crawl text-void;
   }
-  /* Todos los títulos en el amarillo de apertura (los hologramas los tiñen de azul, ver holo-card). */
-  main :is(h2, h3, h4) {
+  /* Títulos de página y de sección en el amarillo de apertura; subtítulos en blanco con neón de sable
+     (azul por defecto, rojo con .neon-sith). Los hologramas los tiñen de azul claro (holo-card). */
+  main h2 {
     color: var(--color-crawl);
+  }
+  main :is(h3, h4) {
+    color: var(--color-core);
+    text-shadow:
+      0 0 2px color-mix(in oklab, var(--neon, var(--color-jedi)) 70%, transparent),
+      0 0 14px color-mix(in oklab, var(--neon, var(--color-jedi)) 55%, transparent);
   }
   h1,
   h2,
@@ -374,6 +381,33 @@
   letter-spacing: -0.01em;
   @media (width >= 48rem) {
     font-size: 2.25rem;
+  }
+}
+
+/* Neón de sable para hovers y navegación: texto blanco con resplandor azul (rojo con .neon-sith). */
+@utility neon {
+  color: var(--color-core);
+  text-shadow:
+    0 0 2px color-mix(in oklab, var(--neon, var(--color-jedi)) 70%, transparent),
+    0 0 12px color-mix(in oklab, var(--neon, var(--color-jedi)) 70%, transparent);
+}
+@utility neon-sith {
+  --neon: var(--color-sith);
+}
+/* Página actual en el menú: una hoja de sable fina bajo el enlace en lugar del subrayado. */
+@utility saber-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.5rem;
+    height: 2px;
+    border-radius: 9999px;
+    background: var(--color-core);
+    box-shadow:
+      0 0 4px var(--color-jedi),
+      0 0 10px var(--color-jedi);
   }
 }
 
@@ -467,6 +501,7 @@
     box-shadow 200ms ease;
   & :is(h2, h3) {
     color: #e6f2ff;
+    text-shadow: none;
   }
   &::after {
     content: "";
@@ -565,8 +600,8 @@
     977px 977px;
 }
 
-/* Botones de la paleta: el principal en el amarillo de los títulos, el secundario en contorno amarillo y,
-   dentro de los hologramas, contorno azul. Forma común en .btn. El azul queda para sables, hologramas y foco. */
+/* Botones: sables de neón (azul el principal, rojo el secundario con .neon-sith) y, dentro de los hologramas,
+   contorno azul. Forma común en .btn. */
 @utility btn {
   display: inline-flex;
   min-height: 3rem;
@@ -578,26 +613,30 @@
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
+    box-shadow 150ms ease,
     color 150ms ease,
     transform 120ms var(--ease-out-expo);
   &:active {
     transform: scale(0.97);
   }
 }
-@utility btn-primary {
-  background-color: var(--color-crawl);
-  color: var(--color-void);
+/* Botón sable: contorno de núcleo blanco con resplandor azul (o rojo con .neon-sith), texto blanco con neón.
+   Al pasar el ratón la hoja brilla más y se tiñe el interior. */
+@utility btn-saber {
+  border-color: color-mix(in oklab, var(--color-core) 80%, var(--neon, var(--color-jedi)));
+  background-color: color-mix(in oklab, var(--neon, var(--color-jedi)) 8%, transparent);
+  color: var(--color-core);
+  text-shadow: 0 0 10px color-mix(in oklab, var(--neon, var(--color-jedi)) 80%, transparent);
+  box-shadow:
+    0 0 4px var(--neon, var(--color-jedi)),
+    0 0 14px color-mix(in oklab, var(--neon, var(--color-jedi)) 55%, transparent),
+    inset 0 0 8px color-mix(in oklab, var(--neon, var(--color-jedi)) 40%, transparent);
   &:hover {
-    background-color: #ffe682;
-  }
-}
-@utility btn-secondary {
-  border-color: rgb(255 210 63 / 0.7);
-  color: var(--color-crawl);
-  &:hover {
-    border-color: var(--color-crawl);
-    background-color: var(--color-crawl);
-    color: var(--color-void);
+    background-color: color-mix(in oklab, var(--neon, var(--color-jedi)) 22%, transparent);
+    box-shadow:
+      0 0 6px var(--neon, var(--color-jedi)),
+      0 0 28px color-mix(in oklab, var(--neon, var(--color-jedi)) 75%, transparent),
+      inset 0 0 14px color-mix(in oklab, var(--neon, var(--color-jedi)) 60%, transparent);
   }
 }
 @utility btn-holo {

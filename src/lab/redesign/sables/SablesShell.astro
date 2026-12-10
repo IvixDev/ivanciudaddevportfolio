@@ -29,7 +29,7 @@ const pages = [
   <header class="border-b border-rail">
     <div class="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-8 gap-y-1 px-5 py-3 md:px-10">
       <a href="/lab/sables" class="group inline-flex min-h-11 items-center gap-3 font-condensed text-xl font-extrabold" aria-current={current === "home" ? "page" : undefined}>
-        <Logo class="size-8 text-chalk transition-colors duration-150 group-hover:text-crawl" />
+        <Logo class="size-8 text-chalk transition-[color,filter] duration-150 group-hover:text-core group-hover:drop-shadow-[0_0_6px_var(--color-jedi)]" />
         Iván Ciudad Espinar
       </a>
       <nav aria-label={m.a11y.main_nav}>
@@ -37,7 +37,7 @@ const pages = [
           {pages.map((page) => (
             <li>
               <a
-                class:list={["inline-flex min-h-11 items-center underline-offset-[6px] hover:text-crawl", current === page.id && "underline decoration-crawl decoration-2"]}
+                class:list={["inline-flex min-h-11 items-center underline-offset-[6px] hover:neon", current === page.id && "saber-underline"]}
                 href={page.href}
                 aria-current={current === page.id ? "page" : undefined}
               >
@@ -45,7 +45,7 @@ const pages = [
               </a>
             </li>
           ))}
-          <li><a class="inline-flex min-h-11 items-center hover:text-crawl" href="/en" lang="en">EN</a></li>
+          <li><a class="inline-flex min-h-11 items-center hover:neon" href="/en" lang="en">EN</a></li>
         </ul>
       </nav>
     </div>
@@ -59,10 +59,10 @@ const pages = [
     <div class="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 md:px-10">
       <p class="flex items-center gap-3 type-meta"><Logo class="size-6 text-dim" />© 2026 Iván Ciudad Espinar</p>
       <ul class="flex flex-wrap gap-x-6 font-semibold">
-        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-crawl" href={`mailto:${email}`}>{email}</a></li>
-        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-crawl" href={linkedinUrl}>LinkedIn</a></li>
-        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-crawl" href={githubUrl}>GitHub</a></li>
-        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-crawl" href={m.career.cv_url}>CV (PDF)</a></li>
+        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:neon" href={`mailto:${email}`}>{email}</a></li>
+        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:neon" href={linkedinUrl}>LinkedIn</a></li>
+        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:neon" href={githubUrl}>GitHub</a></li>
+        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:neon" href={m.career.cv_url}>CV (PDF)</a></li>
       </ul>
     </div>
   </footer>
