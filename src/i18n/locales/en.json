@@ -53,7 +53,7 @@
     "home": {
         "title": "Iván Ciudad Espinar - AI Software Developer & Telematics Engineer",
         "description": "Portfolio of Iván Ciudad Espinar, AI Software Developer and Telematics Engineer. Applications built with agentic AI, professional career and what I do away from the keyboard.",
-        "image_url": "https://www.ivanciudad.com/trayectoria-profesional.webp",
+        "image_url": "https://www.ivanciudad.com/og-trayectoria.jpg",
         "image_alt": "Iván Ciudad Espinar in a suit, AI Software Developer and Telematics Engineer",
         "eyebrow": "AI Software Developer · Telematics Engineer",
         "eyebrow_short": "AI Software Developer",
@@ -194,7 +194,7 @@
         "title": "Iván Ciudad Espinar - My Professional Career and CV",
         "description": "Professional career of Iván Ciudad Espinar, AI Software Developer: experience, education, tech stack from frontend to Kubernetes and agentic AI, and a downloadable CV.",
         "url": "https://www.ivanciudad.com/en/career",
-        "image_url": "https://www.ivanciudad.com/trayectoria-profesional.webp",
+        "image_url": "https://www.ivanciudad.com/og-trayectoria.jpg",
         "image_alt": "Iván Ciudad Espinar in a suit, AI Software Developer and Telematics Engineer",
         "updated": "Updated {date}",
         "updated_date": "October 2026",
@@ -482,8 +482,6 @@
     "error_404": {
         "title": "Page Not Found - Iván Ciudad Espinar",
         "description": "Sorry, the page you are looking for does not exist. Return to the home page to continue exploring.",
-        "url": "/en/404",
-        "image": "https://www.ivanciudad.com/trayectoria-profesional.webp",
         "heading": "404 - Page not found",
         "body": "Sorry, the page you are looking for does not exist.",
         "return_home": "Return to home page",
@@ -492,8 +490,6 @@
     "error_500": {
         "title": "Internal Server Error - Iván Ciudad Espinar",
         "description": "Sorry, an internal server error has occurred. Please try again later.",
-        "url": "/en/500",
-        "image": "https://www.ivanciudad.com/trayectoria-profesional.webp",
         "heading": "500 - Internal Server Error",
         "body": "Sorry, an internal server error has occurred. Please try again later.",
         "return_home": "Return to home page",

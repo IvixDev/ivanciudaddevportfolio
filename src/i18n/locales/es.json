@@ -53,7 +53,7 @@
     "home": {
         "title": "Iván Ciudad Espinar - AI Software Developer e Ingeniero Telemático",
         "description": "Portfolio de Iván Ciudad Espinar, AI Software Developer e Ingeniero Telemático. Aplicaciones hechas con IA agéntica, trayectoria profesional y lo que hago fuera del código.",
-        "image_url": "https://www.ivanciudad.com/trayectoria-profesional.webp",
+        "image_url": "https://www.ivanciudad.com/og-trayectoria.jpg",
         "image_alt": "Iván Ciudad Espinar en traje, AI Software Developer e Ingeniero Telemático",
         "eyebrow": "AI Software Developer · Ingeniero Telemático",
         "eyebrow_short": "AI Software Developer",
@@ -194,7 +194,7 @@
         "title": "Iván Ciudad Espinar - Mi Trayectoria Profesional y CV",
         "description": "Trayectoria profesional de Iván Ciudad Espinar, AI Software Developer: experiencia, estudios, stack técnico de frontend a Kubernetes e IA agéntica, y CV descargable.",
         "url": "https://www.ivanciudad.com/trayectoria-profesional",
-        "image_url": "https://www.ivanciudad.com/trayectoria-profesional.webp",
+        "image_url": "https://www.ivanciudad.com/og-trayectoria.jpg",
         "image_alt": "Iván Ciudad Espinar en traje, AI Software Developer e Ingeniero Telemático",
         "updated": "Actualizado en {date}",
         "updated_date": "octubre de 2026",
@@ -482,8 +482,6 @@
     "error_404": {
         "title": "Página no encontrada - Iván Ciudad Espinar",
         "description": "Lo sentimos, la página que estás buscando no existe. Vuelve a la página principal para continuar explorando.",
-        "url": "/404",
-        "image": "https://www.ivanciudad.com/trayectoria-profesional.webp",
         "heading": "404 - Página no encontrada",
         "body": "Lo sentimos, la página que estás buscando no existe.",
         "return_home": "Volver a la página principal",
@@ -492,8 +490,6 @@
     "error_500": {
         "title": "Error interno del servidor - Iván Ciudad Espinar",
         "description": "Lo sentimos, ha ocurrido un error en el servidor. Por favor, vuelve a intentarlo más tarde.",
-        "url": "/500",
-        "image": "https://www.ivanciudad.com/trayectoria-profesional.webp",
         "heading": "500 - Error interno del servidor",
         "body": "Lo sentimos, ha ocurrido un error en el servidor. Por favor, vuelve a intentarlo más tarde.",
         "return_home": "Volver a la página principal",
