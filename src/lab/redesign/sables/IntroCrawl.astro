@@ -51,7 +51,9 @@
     let seen = false;
     try {
       seen = sessionStorage.getItem("sables-intro") === "seen";
-    } catch {}
+    } catch {
+      // Sin sessionStorage (algunos modos privados): la intro sale en cada visita.
+    }
     if (intro && (forced || (!seen && !reduce))) {
       intro.hidden = false;
       document.documentElement.style.overflow = "hidden";
@@ -81,7 +83,9 @@
       closed = true;
       try {
         sessionStorage.setItem("sables-intro", "seen");
-      } catch {}
+      } catch {
+        // Sin sessionStorage no se recuerda; no impide cerrar la intro.
+      }
       intro.toggleAttribute("data-leaving", true);
       document.documentElement.style.overflow = "";
       replay(".enter");
