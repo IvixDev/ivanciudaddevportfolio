@@ -22,20 +22,20 @@ const linkedin = socialMediaLinks.find((link) => link.name === "linkedin");
     sizes="(min-width: 1024px) 340px, (min-width: 768px) 220px, 72px"
     loading="eager"
     fetchpriority="high"
-    class="animate-up col-start-1 row-start-1 aspect-square w-[72px] rounded-card-sm border border-line bg-surface object-cover tablet:col-start-2 tablet:row-span-2 tablet:row-start-1 tablet:aspect-[4/5] tablet:w-[220px] tablet:self-end tablet:rounded-card laptop:row-span-4 laptop:row-start-1 laptop:w-[340px] laptop:rounded-card-lg"
-    style="animation-delay: 250ms"
+    class="animate-rise col-start-1 row-start-1 aspect-square w-[72px] rounded-card-sm border border-line bg-surface object-cover tablet:col-start-2 tablet:row-span-2 tablet:row-start-1 tablet:aspect-[4/5] tablet:w-[220px] tablet:self-end tablet:rounded-card laptop:row-span-4 laptop:row-start-1 laptop:w-[340px] laptop:rounded-card-lg"
+    style="animation-delay: 240ms"
   />
 
   <h1
-    class="animate-up col-span-2 row-start-2 font-display text-[46px] leading-none font-extrabold tracking-[-0.035em] text-fg tablet:col-span-1 tablet:row-start-1 tablet:text-[72px] tablet:leading-[0.98] laptop:text-[clamp(46px,6.4vw,90px)]"
-    style="animation-delay: 100ms"
+    class="animate-rise col-span-2 row-start-2 font-display text-[46px] leading-none font-extrabold tracking-[-0.035em] text-fg tablet:col-span-1 tablet:row-start-1 tablet:text-[72px] tablet:leading-[0.98] laptop:text-[clamp(46px,6.4vw,90px)]"
+    style="animation-delay: 60ms"
   >
     {career.heading}
   </h1>
 
   <p
     class="animate-up col-span-2 row-start-3 max-w-[600px] text-[17px] text-muted tablet:col-span-1 tablet:row-start-2 tablet:text-lg laptop:text-[clamp(17px,1.5vw,20px)]"
-    style="animation-delay: 200ms"
+    style="animation-delay: 120ms"
   >
     <span class="hidden tablet:inline">{career.intro}</span>
     <span class="tablet:hidden">{career.intro_short}</span>
@@ -43,7 +43,7 @@ const linkedin = socialMediaLinks.find((link) => link.name === "linkedin");
 
   <div
     class="animate-up col-span-2 row-start-4 flex flex-col gap-3 self-start tablet:row-start-3 tablet:flex-row tablet:flex-wrap tablet:items-start laptop:col-span-1"
-    style="animation-delay: 300ms"
+    style="animation-delay: 180ms"
   >
     <Button href={career.cv_url} fileType="application/pdf" hreflang="es" class="justify-center tablet:justify-start">
       <IconDownload width={18} height={18} stroke-width={2.2} aria-hidden="true" />
@@ -64,7 +64,7 @@ const linkedin = socialMediaLinks.find((link) => link.name === "linkedin");
   <!-- Fecha del CV: junto a la miniatura en móvil, bajo los botones desde tablet. -->
   <p
     class="animate-up col-start-2 row-start-1 self-center text-sm text-subtle tabular-nums tablet:col-span-2 tablet:col-start-1 tablet:row-start-4 tablet:self-start laptop:col-span-1"
-    style="animation-delay: 300ms"
+    style="animation-delay: 180ms"
   >
     <span class="hidden tablet:inline">{format(career.updated, { date: career.updated_date })}</span>
     <span class="tablet:hidden">{format(career.updated, { date: career.updated_date_short })}</span>
