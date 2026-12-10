@@ -16,7 +16,7 @@ const { educations } = getMessages(Astro.currentLocale).career;
           aria-hidden="true"
           class={index === 0 ? "hidden text-accent laptop:block" : "hidden text-brand laptop:block"}
         />
-        <p class="font-mono text-xs text-subtle tablet:text-[13px]">
+        <p class="font-mono text-xs text-subtle tabular-nums tablet:text-[13px]">
           {education.date} · {education.institution}
         </p>
         <h3 class="text-lg leading-[1.3] font-semibold text-fg tablet:text-xl laptop:text-[21px]">{education.title}</h3>

@@ -121,6 +121,26 @@
     }
   }
 
+  /* Titulares equilibrados y párrafos sin viudas. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  /* Toque en móvil: destello con el color de marca en vez del gris del navegador, y sin espera de doble toque. */
+  a,
+  button {
+    -webkit-tap-highlight-color: rgb(34 211 238 / 0.15);
+    touch-action: manipulation;
+  }
+
   body {
     @apply min-h-screen antialiased;
     background-color: var(--color-ink);

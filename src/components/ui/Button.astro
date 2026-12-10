@@ -39,8 +39,9 @@ const {
 const m = getMessages(Astro.currentLocale);
 
 const variants = {
-  primary: "min-h-11 px-6 py-[15px] bg-accent text-ink font-bold rounded-full hover:brightness-110",
-  light: "min-h-11 px-6 py-3 bg-fg text-ink font-semibold rounded-full hover:brightness-95",
+  // Mismo alto en las tres variantes con relleno: todas llevan borde de 1px (del color del fondo si no se distingue).
+  primary: "min-h-11 px-6 py-3 border border-accent bg-accent text-ink font-bold rounded-full hover:brightness-110",
+  light: "min-h-11 px-6 py-3 border border-fg bg-fg text-ink font-semibold rounded-full hover:brightness-95",
   secondary:
     "min-h-11 px-6 py-3 border border-line-strong text-fg font-semibold rounded-full hover:bg-surface",
   link: "min-h-11 font-semibold",
