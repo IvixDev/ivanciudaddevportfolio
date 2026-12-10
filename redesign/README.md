@@ -186,3 +186,7 @@ Screens: `screens/sables-{home,trayectoria,proyectos,sobre-mi}-{desktop,mobile}{
 - Type scale in three body roles (`type-lead` 18/20 px, `type-prose` 18 px, `type-meta` 15 px, all with roomy leading for light-on-dark), one size per heading level (`type-h2`, `type-h3-lg`), paragraphs capped near 65 characters, and a lighter `body` grey for running text so `dim` is left for dates and secondary data.
 - Date ranges in lab-only copy use an en dash; ranges that come from the shared i18n files keep the em dash.
 - Screens: `sables-type-{home,trayectoria,trayectoria-2,proyectos,sobre-mi}.png`, `sables-d20-crit.png`.
+
+### Career page puts experience first
+
+Iván felt the page leaned too much on how he works with agents. Order now: experience (one entry per job, newest first, on a lit blue saber rail, with each job's technologies as chips), education, stack (chips per group), and only then a compact "Cómo trabajo con agentes" with the method saber; the AI journey folds into a `<details>`. The `#metodo` anchor from the home page still lands there. Screens: `sables-type-trayectoria.png`, `sables-trayectoria-mobile.png`.

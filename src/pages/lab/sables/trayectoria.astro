@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import SablesShell from "../../../lab/redesign/sables/SablesShell.astro";
 import SaberLine from "../../../lab/redesign/sables/SaberLine.astro";
 import SectionHead from "../../../lab/redesign/sables/SectionHead.astro";
-import { aiJourney, aiLinks, companyPhases, currentWork, method, providers } from "../../../lab/redesign/sables/copy";
+import { aiJourney, aiLinks, currentWork, method, providers } from "../../../lab/redesign/sables/copy";
 import { getMessages } from "../../../i18n/utils";
 import { linkedinUrl } from "../../../lab/redesign/links";
 import suitImg from "../../../assets/trayectoria-profesional.webp";
@@ -11,6 +11,20 @@ import suitImg from "../../../assets/trayectoria-profesional.webp";
 const m = getMessages("es");
 const { career, common } = m;
 const [orange, ...capgemini] = career.experiences;
+
+/** Un apartado por trabajo, del más reciente al más antiguo. El primero sale del rediseño (aún no está en es.json). */
+const jobs = [
+  {
+    date: "Dic 2026 – hoy",
+    company: "Orange",
+    title: "AI Software Developer",
+    description: "Sigo en la misma tienda online, ahora construyendo con agentes de IA en el centro del proceso.",
+    points: currentWork,
+    tags: [] as string[],
+  },
+  { ...orange, date: "Nov 2024 – Nov 2026", company: "MasOrange, hoy Orange", points: [] },
+  ...capgemini.map((exp) => ({ ...exp, date: exp.date.replace(" — ", " – "), points: [] })),
+];
 
 const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href: aiLinks.orca, external: true } : step));
 ---
@@ -34,105 +48,117 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
     <Image src={suitImg} alt={career.portrait_alt} widths={[320, 560]} sizes="(min-width: 1024px) 28vw, 60vw" loading="eager" class="aspect-[4/5] w-56 rounded-md object-cover lg:col-span-4 lg:w-full lg:max-w-80 lg:justify-self-end" />
   </section>
 
-  <!-- Experiencia: la empresa manda -->
+  <!-- Experiencia: un apartado por trabajo sobre un sable encendido, del más reciente al más antiguo -->
   <section aria-labelledby="exp-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
     <SectionHead id="exp-title" title={career.experience_title} />
-
-    <article class="mt-10 grid gap-8 lg:grid-cols-12">
-      <div class="lg:col-span-4">
-        <h3 class="type-h3-lg">Orange</h3>
-        <p class="mt-3 text-lg font-semibold">AI Software Developer</p>
-        <p class="mt-1 type-meta tabular-nums">Dic 2026 – hoy</p>
-        <p class="mt-3 font-semibold text-dim">{orange.title}</p>
-        <p class="mt-1 type-meta tabular-nums">Nov 2024 – Nov 2026</p>
-      </div>
-      <div class="lg:col-span-8">
-        <p class="max-w-[65ch] type-prose">La misma empresa con tres nombres: primero fue mi cliente desde Capgemini, entré en plantilla cuando ya era MasOrange y hoy es Orange.</p>
-        <div class="mt-8">
-          <SaberLine label="Nombres de la empresa" color="jedi" stations={companyPhases} delayMs={150} />
-        </div>
-        <ul class="mt-10 grid gap-6 border-t border-rail pt-6 md:grid-cols-3">
-          {currentWork.map((item) => (
-            <li>
-              <h4 class="font-condensed text-2xl font-bold">{item.name}</h4>
-              <p class="mt-1.5 type-meta">{item.note}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </article>
-
-    <article class="mt-16 grid gap-8 border-t border-rail pt-10 lg:grid-cols-12">
-      <div class="lg:col-span-4">
-        <h3 class="type-h3-lg">Capgemini</h3>
-        <p class="mt-3 type-meta tabular-nums">Feb 2022 – Oct 2024</p>
-      </div>
-      <ol class="grid gap-8 lg:col-span-8">
-        {capgemini.map((exp) => (
-          <li>
-            <p class="text-dim tabular-nums">{exp.date}</p>
-            <h4 class="mt-1 font-condensed text-2xl font-bold">{exp.title}</h4>
-            <p class="mt-2 max-w-[65ch] type-prose">{exp.description}</p>
+    <p class="mt-4 max-w-[65ch] type-prose">{career.experience_intro}</p>
+    <ol class="relative mt-10 grid gap-12 pl-8 md:pl-10">
+      <span aria-hidden="true" class="saber-blade absolute top-2 bottom-2 left-[3px] w-1.5 rounded-full [--blade:var(--color-jedi)]"></span>
+      {
+        jobs.map((job, index) => (
+          <li class="relative grid gap-x-10 gap-y-2 lg:grid-cols-12">
+            <span
+              aria-hidden="true"
+              class:list={[
+                "absolute top-1.5 -left-[2.15rem] size-4 rounded-full border-2 md:-left-[2.65rem]",
+                index === 0 ? "border-core bg-jedi" : "border-rail bg-void",
+              ]}
+            ></span>
+            <div class="lg:col-span-4">
+              <p class:list={["font-semibold tabular-nums", index === 0 ? "text-jedi" : "text-dim"]}>{job.date}</p>
+              <p class="mt-1 type-meta">{job.company}</p>
+            </div>
+            <div class="lg:col-span-8">
+              <h3 class="type-h3-lg">{job.title}</h3>
+              <p class="mt-3 max-w-[65ch] type-prose">{job.description}</p>
+              {job.points.length > 0 && (
+                <ul class="mt-5 grid gap-4 md:grid-cols-3">
+                  {job.points.map((point) => (
+                    <li>
+                      <h4 class="font-condensed text-xl font-bold">{point.name}</h4>
+                      <p class="mt-1 type-meta">{point.note}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {job.tags.length > 0 && (
+                <ul aria-label={m.a11y.technologies} class="mt-4 flex flex-wrap gap-2" translate="no">
+                  {job.tags.map((tag) => (
+                    <li class="rounded-sm border border-rail px-2 py-0.5 text-sm text-dim">{tag}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </li>
-        ))}
-      </ol>
-    </article>
+        ))
+      }
+    </ol>
   </section>
 
-  <!-- Método y evolución: los dos sables -->
-  <section aria-labelledby="metodo" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
-    <SectionHead id="metodo" title="Cómo construyo con agentes" />
-    <div class="mt-6 grid gap-x-10 gap-y-6 type-prose lg:grid-cols-2">
-      <p>
-        Usar agentes no es pedirle algo a un chat. Antes de que un agente escriba una línea, defino el producto: requisitos, viabilidad, tecnologías, proceso y arquitectura. Después preparo skills para cada tecnología y escribo especificaciones con el contexto del proyecto.
-      </p>
-      <p>
-        Trabajo con varios proveedores ({providers.join(", ")}) y reparto el trabajo según la dificultad: Fable u Opus para planificar lo complejo, Sonnet para implementar y Haiku para las tareas pequeñas. El objetivo es un buen producto gastando los tokens justos.
-      </p>
-    </div>
-
-    <div class="mt-14 grid gap-16 lg:grid-cols-2">
-      <div>
-        <h3 class="font-condensed text-3xl font-bold">El método, paso a paso</h3>
-        <div class="mt-8">
-          <SaberLine label="Método de trabajo con agentes" color="sith" stations={method} vertical delayMs={150} />
-        </div>
-      </div>
-      <div>
-        <h3 class="font-condensed text-3xl font-bold">Cómo he llegado aquí</h3>
-        <div class="mt-8">
-          <SaberLine label="Evolución de mi trabajo con IA" color="jedi" stations={journey} vertical delayMs={350} />
-        </div>
-        <p class="mt-6 type-meta">
-          Harnesses que uso: Claude Code, <a class="underline underline-offset-4 hover:text-jedi" href={aiLinks.omp}>OMP</a> y OpenCode.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Estudios y stack -->
+  <!-- Estudios -->
   <section aria-labelledby="edu-title" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
     <SectionHead id="edu-title" title={career.education_title} />
-    <ul class="mt-8 grid gap-8 md:grid-cols-2">
+    <ul class="mt-8 grid gap-10 md:grid-cols-2">
       {career.educations.map((edu) => (
-        <li>
-          <p class="text-dim tabular-nums">{edu.date} · {edu.institution}</p>
-          <h3 class="mt-1 font-condensed text-2xl font-bold">{edu.title}</h3>
-          <p class="mt-1.5 text-dim">{edu.description}</p>
+        <li class="border-t border-rail pt-6">
+          <p class="font-semibold text-dim tabular-nums">{edu.date.replace(" — ", " – ")} · {edu.institution}</p>
+          <h3 class="mt-2 type-h3-lg">{edu.title}</h3>
+          <p class="mt-3 max-w-[60ch] type-prose">{edu.description}</p>
         </li>
       ))}
     </ul>
   </section>
 
-  <section aria-labelledby="stack-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
+  <!-- Tecnologías -->
+  <section aria-labelledby="stack-title" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
     <SectionHead id="stack-title" title={career.stack_title} />
-    <dl class="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
+    <p class="mt-4 max-w-[65ch] type-prose">{career.stack_intro}</p>
+    <dl class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
       {career.stack.map((group) => (
-        <div>
-          <dt class="font-condensed text-xl font-bold">{group.name}</dt>
-          <dd class="mt-1 type-meta" translate="no">{group.items.join(" · ")}</dd>
+        <div class="border-t border-rail pt-5">
+          <dt class="font-condensed text-2xl font-bold">{group.name}</dt>
+          <dd class="mt-3" translate="no">
+            <ul class="flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li class="rounded-sm border border-rail px-2 py-0.5 text-[15px] text-body">{item}</li>
+              ))}
+            </ul>
+          </dd>
         </div>
       ))}
     </dl>
+  </section>
+
+  <!-- Cómo trabajo con agentes: al final y compacto; el detalle de cómo he llegado aquí va plegado -->
+  <section aria-labelledby="metodo" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="metodo" title="Cómo trabajo con agentes" />
+    <div class="mt-8 grid gap-12 lg:grid-cols-2">
+      <div class="space-y-4 type-prose">
+        <p>
+          Antes de que un agente escriba una línea, defino el producto: requisitos, viabilidad, tecnologías, proceso y arquitectura. Después preparo skills para cada tecnología y escribo especificaciones con el contexto del proyecto.
+        </p>
+        <p>
+          Trabajo con varios proveedores ({providers.join(", ")}) y reparto el trabajo según la dificultad: Fable u Opus para planificar lo complejo, Sonnet para implementar y Haiku para las tareas pequeñas.
+        </p>
+        <p class="type-meta">
+          Harnesses que uso: Claude Code, <a class="underline underline-offset-4 hover:text-jedi" href={aiLinks.omp}>OMP</a> y OpenCode.
+        </p>
+        <details class="group border-t border-rail pt-4">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 font-condensed text-2xl font-bold hover:text-jedi [&::-webkit-details-marker]:hidden">
+            <span aria-hidden="true" class="text-jedi transition-transform duration-200 ease-out group-open:rotate-90 motion-reduce:transition-none">›</span>
+            Cómo he llegado aquí
+          </summary>
+          <div class="mt-6">
+            <SaberLine label="Evolución de mi trabajo con IA" color="jedi" stations={journey} vertical delayMs={150} />
+          </div>
+        </details>
+      </div>
+      <div>
+        <h3 class="font-condensed text-2xl font-bold">El método, paso a paso</h3>
+        <div class="mt-6">
+          <SaberLine label="Método de trabajo con agentes" color="sith" stations={method} vertical delayMs={150} />
+        </div>
+      </div>
+    </div>
   </section>
 </SablesShell>
