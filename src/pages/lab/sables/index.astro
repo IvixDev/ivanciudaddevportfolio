@@ -6,7 +6,8 @@ import SectionHead from "../../../lab/redesign/sables/SectionHead.astro";
 import { hero, methodShort, providers, currentWork, projectOverrides } from "../../../lab/redesign/sables/copy";
 import { getMessages } from "../../../i18n/utils";
 import { getLocalizedProjects } from "../../../content/projects";
-import HeroScene from "../../../lab/redesign/sables/HeroScene.astro";
+import ShipChase from "../../../lab/redesign/sables/ShipChase.astro";
+import portraitImg from "../../../assets/ivan-ciudad-hero.webp";
 import japanImg from "../../../assets/ivan-japon.webp";
 import diceImg from "../../../assets/juegos-de-mesa-dados.webp";
 import legoImg from "../../../assets/legos.webp";
@@ -36,9 +37,10 @@ const photos = [
   description="Iván Ciudad Espinar, AI Software Developer e Ingeniero Telemático: aplicaciones completas con agentes de IA, más de cuatro años en la tienda online multimarca de MasMovil, hoy Orange, proyectos propios y lo que hace fuera del código."
 >
   <!-- Hero -->
-  <section class="relative overflow-x-clip lg:flex lg:min-h-[calc(100svh-69px)] lg:items-center">
-    <div class="relative mx-auto w-full max-w-[1320px] px-5 pt-10 md:px-10 md:pt-16 lg:py-12">
-      <div class="grid items-center gap-10 lg:grid-cols-12">
+  <section class="relative overflow-x-clip lg:flex lg:min-h-[calc(100svh-69px)] lg:flex-col">
+    <ShipChase />
+    <div class="relative mx-auto w-full max-w-[1320px] px-5 pt-4 md:px-10 lg:flex lg:flex-1 lg:items-center lg:pt-0 lg:pb-12">
+      <div class="grid w-full items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <h1 class="max-w-[16ch] font-condensed text-[clamp(2.75rem,5.6vw,5.25rem)] leading-[0.92] font-extrabold tracking-[-0.01em]">{hero.title}</h1>
           <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-dim">{hero.lead}</p>
@@ -47,8 +49,16 @@ const photos = [
             <a href={career.cv_url} class="btn-press inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void">{common.download_cv_pdf}</a>
           </div>
         </div>
-        <div class="mx-auto w-full max-w-[22rem] lg:col-span-5 lg:max-w-none">
-          <HeroScene alt={home.portrait_alt} />
+        <div class="lg:col-span-5">
+          <Image
+            src={portraitImg}
+            alt={home.portrait_alt}
+            widths={[320, 480, 640]}
+            sizes="(min-width: 1024px) 380px, 70vw"
+            loading="eager"
+            fetchpriority="high"
+            class="mx-auto aspect-square w-full max-w-[18rem] rounded-full object-cover ring-2 ring-jedi/70 ring-offset-4 ring-offset-void lg:max-w-[24rem]"
+          />
         </div>
       </div>
     </div>

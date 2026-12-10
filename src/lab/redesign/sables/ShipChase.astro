@@ -1,56 +1,52 @@
 ---
-import { Image } from "astro:assets";
 import IconPause from "@tabler/icons/outline/player-pause.svg";
 import IconPlay from "@tabler/icons/outline/player-play.svg";
-import portraitImg from "../../../assets/ivan-ciudad-hero.webp";
 
 /**
- * Escena del hero: sobre el retrato, una persecución. La nave blanca (dispara en verde) huye haciendo eses
- * y la negra (dispara en rojo) la sigue por la misma trayectoria, disparando cada vez que llega a un extremo de la S.
- * Los disparos rojos pasan por donde estaba la blanca, nunca por donde está: siempre esquiva.
+ * Franja del hero, a todo el ancho de la pantalla: una persecución entre dos naves de diseño propio.
+ * La blanca huye haciendo eses; la negra la sigue por la misma trayectoria 1.2 s por detrás y dispara en rojo
+ * en cada extremo de la S. Los disparos pasan por donde estaba la blanca, nunca por donde está: siempre esquiva.
  * - Movimiento continuo > 5 s: lleva botón de pausa (WCAG 2.2.2) y se para fuera de pantalla.
- * - prefers-reduced-motion: un fotograma quieto de la persecución, con un disparo rojo pasando por encima de la blanca.
+ * - prefers-reduced-motion: un fotograma quieto, con un disparo rojo pasando por encima de la blanca.
  *
- * Tiempos (ver `chase`, `weave` y `shot` en sables.css): la blanca empieza a mitad de escena (-3.94 s),
- * la negra 1.8 s más tarde (-2.14 s). Un disparo sale en el extremo superior (fase 0) o inferior (fase 2.1 s) de la S.
+ * Tiempos (ver `chase`, `weave` y `shot` en sables.css): una pasada son 5 s cruzando + 1.25 s fuera (6.25 s)
+ * y una S completa 2.8 s. La blanca empieza a mitad de pantalla (-3.125 s) y la negra 1.2 s después (-1.925 s).
+ * El disparo de arriba sale en la fase 0 de la S de la negra y el de abajo 1.4 s después.
+ * Tamaños: --ship es el ancho de cada nave y --amp la altura de la S; la franja mide lo justo para los dos.
  */
-interface Props {
-  alt: string;
-}
-
-const { alt } = Astro.props;
-
-const white = "-3.94s";
-const black = "-2.14s";
-const blackShots = [
-  { top: "-0.95cqw", delay: black, still: true },
-  { top: "11.05cqw", delay: "-4.24s", still: false },
+const white = "-3.125s";
+const black = "-1.925s";
+const shots = [
+  { top: "calc(var(--ship) / 4 - var(--amp) - 2px)", delay: black, still: true },
+  { top: "calc(var(--ship) / 4 + var(--amp) - 2px)", delay: "-3.325s", still: false },
 ];
 ---
 
-<div data-scene class="@container relative mx-auto aspect-square w-full max-w-[34rem] [&[data-paused]_*]:[animation-play-state:paused]">
-  <!-- Franja de vuelo: por encima del retrato, con los bordes fundidos para que las naves entren y salgan sin corte -->
+<div
+  data-scene
+  class="@container relative h-[calc(var(--ship)/2+2*var(--amp)+1.5rem)] w-full [--amp:clamp(2.25rem,4.4vw,4rem)] [--ship:clamp(4.5rem,8vw,7.5rem)] [&[data-paused]_*]:[animation-play-state:paused]"
+>
   <div
     aria-hidden="true"
-    class="absolute inset-x-0 top-0 h-[30%] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+    class="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
   >
     <!-- Nave negra, detrás: ala delta con aletas, morro a la derecha -->
     <div
-      class="absolute top-[9.5cqw] left-0 w-[22cqw] animate-chase motion-reduce:translate-x-[18cqw] motion-reduce:animate-none"
+      class="absolute top-[calc(50%-var(--ship)/4)] left-0 w-(--ship) animate-chase motion-reduce:translate-x-[28cqw] motion-reduce:animate-none"
       style={`animation-delay: ${black}`}
     >
       {
-        blackShots.map((shot) => (
+        shots.map((shot) => (
           <span
             class:list={[
-              "saber-blade absolute left-[20cqw] h-[0.9cqw] w-[11cqw] origin-left rounded-full opacity-0 animate-shot motion-reduce:animate-none",
-              shot.still ? "motion-reduce:translate-x-[24cqw] motion-reduce:opacity-100" : "motion-reduce:hidden",
+              "saber-blade absolute left-[calc(var(--ship)-0.5rem)] h-1 w-[clamp(3rem,10cqw,10rem)] origin-left rounded-full opacity-0 animate-shot motion-reduce:animate-none",
+              shot.still ? "motion-reduce:translate-x-[22cqw] motion-reduce:opacity-100" : "motion-reduce:hidden",
             ]}
             style={`--blade: var(--color-sith); top: ${shot.top}; animation-delay: ${shot.delay}`}
           />
         ))
       }
-      <div class="animate-weave motion-reduce:-translate-y-[6cqw] motion-reduce:animate-none" style={`animation-delay: ${black}`}>
+      <div class="animate-weave motion-reduce:-translate-y-(--amp) motion-reduce:animate-none" style={`animation-delay: ${black}`}>
         <svg viewBox="0 0 120 60" class="w-full -scale-x-100" fill="none">
           <defs>
             <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
@@ -67,16 +63,12 @@ const blackShots = [
       </div>
     </div>
 
-    <!-- Nave blanca, delante: dardo con las alas hacia atrás, morro a la derecha -->
+    <!-- Nave blanca, delante: dardo con las alas hacia atrás, morro a la derecha. No dispara: huye. -->
     <div
-      class="absolute top-[9.5cqw] left-0 w-[22cqw] animate-chase motion-reduce:translate-x-[62cqw] motion-reduce:animate-none"
+      class="absolute top-[calc(50%-var(--ship)/4)] left-0 w-(--ship) animate-chase motion-reduce:translate-x-[62cqw] motion-reduce:animate-none"
       style={`animation-delay: ${white}`}
     >
-      <span
-        class="saber-blade absolute top-[-0.95cqw] left-[20cqw] h-[0.9cqw] w-[11cqw] origin-left rounded-full opacity-0 animate-shot motion-reduce:hidden"
-        style={`--blade: var(--color-bolt-green); animation-delay: ${white}`}
-      ></span>
-      <div class="animate-weave motion-reduce:translate-y-[5cqw] motion-reduce:animate-none" style={`animation-delay: ${white}`}>
+      <div class="animate-weave motion-reduce:translate-y-(--amp) motion-reduce:animate-none" style={`animation-delay: ${white}`}>
         <svg viewBox="0 0 120 60" class="w-full" fill="none">
           <defs>
             <filter id="glow-green" x="-100%" y="-100%" width="300%" height="300%">
@@ -97,23 +89,13 @@ const blackShots = [
     </div>
   </div>
 
-  <Image
-    src={portraitImg}
-    alt={alt}
-    widths={[320, 480, 640]}
-    sizes="(min-width: 1024px) 300px, 60vw"
-    loading="eager"
-    fetchpriority="high"
-    class="absolute top-[34%] left-[21%] size-[58%] rounded-full object-cover ring-2 ring-jedi/70 ring-offset-4 ring-offset-void"
-  />
-
   <button
     type="button"
     data-scene-toggle
     aria-pressed="false"
-    class="group absolute bottom-0 left-0 z-30 inline-flex size-11 items-center justify-center rounded-full border border-rail bg-void/80 text-dim transition-colors duration-150 hover:text-chalk motion-reduce:hidden"
+    class="group absolute right-5 bottom-0 z-10 inline-flex size-11 items-center justify-center rounded-full border border-rail bg-void/80 text-dim transition-colors duration-150 hover:text-chalk md:right-10 motion-reduce:hidden"
   >
-    <span class="sr-only">Pausar la animación de fondo</span>
+    <span class="sr-only">Pausar la animación de las naves</span>
     <IconPause width={18} height={18} aria-hidden="true" class="group-aria-pressed:hidden" />
     <IconPlay width={18} height={18} aria-hidden="true" class="hidden group-aria-pressed:block" />
   </button>
