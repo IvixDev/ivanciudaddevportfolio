@@ -51,7 +51,7 @@
         "portrait_alt": "Portrait of Iván Ciudad Espinar",
         "projects_title": "Things I've built",
         "about_title": "Dice, LEGO and hand-built PCs",
-        "about_text": "I started in high school with a Scratch game and a grade calculator. Today I unwind with World of Warcraft, tabletop role-playing, Star Wars LEGO and metal in the background.",
+        "about_text": "I started in high school with a Scratch game and a grade calculator. Today I unwind with World of Warcraft, tabletop role-playing, Star Wars LEGO and lots of metal.",
         "hero_title": "Hi, I'm Iván. I build software with AI agents.",
         "hero_lead": "Telematics Engineer and AI Software Developer at Orange since December 2026. I design and build complete applications, from product requirements to production, with AI agents at the centre of the process. I've spent more than four years on its online store for 11 brands.",
         "method_title": "How I build with agents",
@@ -576,6 +576,10 @@
                     {
                         "name": "Metalcore",
                         "note": "What I play most lately."
+                    },
+                    {
+                        "name": "Anime lofi",
+                        "note": "While I code."
                     }
                 ]
             }
@@ -598,17 +602,17 @@
             "My favourite LEGO set of the ones I own is the mini Venator.",
             "Star Wars and The Lord of the Rings: a fan through and through.",
             "Harry Potter at Christmas is a mandatory marathon.",
-            "I code with rock and heavy metal in the background.",
+            "While I code I usually put on lofi from anime series.",
             "Lately what I listen to most is metalcore.",
-            "What I liked most about Japan: the toilet's water jet.",
-            "In Japan I had egg sandwich and Famichiki for breakfast.",
+            "In Japan, an old Japanese man invited me to lunch at his home with his wife and then drove me to the station, in the middle of a mountain.",
+            "In Japan I saw the snow monkeys and dipped my feet in their waters.",
             "In Kyoto I took a photo with the golden Kinkaku-ji temple behind me.",
             "My favourite plan: a table with friends and board games.",
             "To make up for so much screen time: walking and the gym.",
             "I'm a Telematics Engineer.",
             "A natural 20: as a good rogue, I know how to appreciate a critical hit."
         ],
-        "everyday": "While I code I listen to **rock**, **heavy metal** and, lately, a lot of **metalcore**. And from **Japan** I'll keep two things: the toilet's water jet and breakfasts of egg sandwich and Famichiki."
+        "everyday": "I really like **rock**, **heavy metal** and, lately, **metalcore**, although while I code I usually put on **lofi from anime series**. From **Japan** I keep an old Japanese man who invited me to lunch at his home with his wife and then drove me to the station, in the middle of a mountain. I also saw the snow monkeys there and dipped my feet in their waters."
     },
     "error_404": {
         "title": "Page Not Found - Iván Ciudad Espinar",

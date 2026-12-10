@@ -51,7 +51,7 @@
         "portrait_alt": "Retrato de Iván Ciudad Espinar",
         "projects_title": "Cosas que he construido",
         "about_title": "Dados, LEGO y PCs montados a mano",
-        "about_text": "Empecé en el instituto con un juego en Scratch y una calculadora de notas. Hoy desconecto con World of Warcraft, partidas de rol, LEGO de Star Wars y metal de fondo.",
+        "about_text": "Empecé en el instituto con un juego en Scratch y una calculadora de notas. Hoy desconecto con World of Warcraft, partidas de rol, LEGO de Star Wars y mucho metal.",
         "hero_title": "Hola, soy Iván. Construyo software con agentes de IA.",
         "hero_lead": "Ingeniero Telemático y AI Software Developer en Orange desde diciembre de 2026. Diseño y construyo aplicaciones completas, de los requisitos de producto a producción, con agentes de IA en el centro del proceso. Llevo más de cuatro años en su tienda online de 11 marcas.",
         "method_title": "Cómo construyo con agentes",
@@ -576,6 +576,10 @@
                     {
                         "name": "Metalcore",
                         "note": "Lo que más suena últimamente."
+                    },
+                    {
+                        "name": "Lofi de anime",
+                        "note": "Mientras programo."
                     }
                 ]
             }
@@ -598,17 +602,17 @@
             "Mi LEGO favorito de los que tengo es el Venator en miniatura.",
             "Star Wars y El Señor de los Anillos: fan incondicional.",
             "Harry Potter en Navidad es maratón obligatorio.",
-            "Programo con rock y heavy metal de fondo.",
+            "Mientras programo suelo poner lofi de series de anime.",
             "Últimamente lo que más escucho es metalcore.",
-            "Lo que más me gustó de Japón: el chorrito del baño.",
-            "En Japón desayunaba sándwich de huevo y Famichiki.",
+            "En Japón, un yayo japonés me invitó a comer a su casa con su mujer y luego me llevó en coche hasta la estación, en medio de una montaña.",
+            "En Japón vi a los monos de las nieves y metí los pies en sus aguas.",
             "En Kioto me hice una foto con el templo dorado Kinkaku-ji de fondo.",
             "Mi plan favorito: una mesa con amigos y juegos de mesa.",
             "Para compensar tanta pantalla: caminar y el gym.",
             "Soy Ingeniero Telemático.",
             "Un 20 natural: como buen pícaro, sé apreciar un crítico."
         ],
-        "everyday": "Mientras programo suena **rock**, **heavy metal** y, últimamente, mucho **metalcore**. Y de **Japón** me quedo con dos cosas: el chorrito del baño y desayunar sándwich de huevo y Famichiki."
+        "everyday": "Me gusta mucho el **rock**, el **heavy metal** y, últimamente, el **metalcore**, aunque mientras programo suelo poner **lofi de series de anime**. De **Japón** me quedo con un yayo japonés que me invitó a comer a su casa con su mujer y luego me llevó en coche hasta la estación, en medio de una montaña. Allí también vi a los monos de las nieves y metí los pies en sus aguas."
     },
     "error_404": {
         "title": "Página no encontrada - Iván Ciudad Espinar",
