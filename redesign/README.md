@@ -191,6 +191,4 @@ Screens: `screens/sables-{home,trayectoria,proyectos,sobre-mi}-{desktop,mobile}{
 
 Iván felt the page leaned too much on how he works with agents. Order now: experience (one entry per job, newest first, on a lit blue saber rail, with each job's technologies as chips), education, stack (chips per group), and only then a compact "Cómo trabajo con agentes" with the method saber; the AI journey folds into a `<details>`. The `#metodo` anchor from the home page still lands there. Screens: `sables-type-trayectoria.png`, `sables-trayectoria-mobile.png`.
 
-### Home intro crawl
-
-An own nod to the films' opening text: yellow text (`--color-crawl`) rising up a tilted plane over the starfield and fading into the distance (IntroCrawl.astro). Iván's own copy, no logo and no film lines. Shows once per browser session, 18 s, skippable with the focused "Saltar intro" button, Esc or a click anywhere; it then focuses the page's h1 and replays the hero entrance and the station's shot. Not shown without JS or under reduced motion. `?intro` forces it for review. Screens: `sables-intro-{1,2,3}.png`.
+- Follow-up: the experience list now hangs from a real saber (hilt you can toggle, blade that ignites on view; `SaberLine` takes children when it has no stations), an index after the hero jumps to each section (smooth unless reduced motion), and "Mi evolución con la IA" is shown open next to the method saber. The home crawl intro was tried and removed at Iván's request.

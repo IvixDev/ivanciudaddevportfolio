@@ -26,6 +26,13 @@ const jobs = [
   ...capgemini.map((exp) => ({ ...exp, date: exp.date.replace(" — ", " – "), points: [] })),
 ];
 
+const toc = [
+  { id: "exp-title", label: career.experience_title },
+  { id: "edu-title", label: career.education_title },
+  { id: "stack-title", label: career.stack_title },
+  { id: "metodo", label: "Cómo trabajo con agentes" },
+];
+
 const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href: aiLinks.orca, external: true } : step));
 ---
 
@@ -48,51 +55,62 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
     <Image src={suitImg} alt={career.portrait_alt} widths={[320, 560]} sizes="(min-width: 1024px) 28vw, 60vw" loading="eager" class="aspect-[4/5] w-56 rounded-md object-cover lg:col-span-4 lg:w-full lg:max-w-80 lg:justify-self-end" />
   </section>
 
-  <!-- Experiencia: un apartado por trabajo sobre un sable encendido, del más reciente al más antiguo -->
+  <!-- Índice: salta a cada sección de la página -->
+  <nav aria-label="En esta página" class="mx-auto mt-16 max-w-[1320px] px-5 md:px-10">
+    <ol class="flex flex-wrap gap-x-8 gap-y-2 border-y border-rail py-4">
+      {toc.map((item, index) => (
+        <li>
+          <a href={`#${item.id}`} class="group inline-flex min-h-11 items-center gap-3 font-condensed text-xl font-bold hover:text-jedi">
+            <span class="text-[0.8em] text-dim tabular-nums group-hover:text-jedi">{String(index + 1).padStart(2, "0")}</span>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  <!-- Experiencia: un apartado por trabajo colgando de un sable, del más reciente al más antiguo -->
   <section aria-labelledby="exp-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
     <SectionHead id="exp-title" title={career.experience_title} />
     <p class="mt-4 max-w-[65ch] type-prose">{career.experience_intro}</p>
-    <ol class="relative mt-10 grid gap-12 pl-8 md:pl-10">
-      <span aria-hidden="true" class="saber-blade absolute top-2 bottom-2 left-[3px] w-1.5 rounded-full [--blade:var(--color-jedi)]"></span>
-      {
-        jobs.map((job, index) => (
-          <li class="relative grid gap-x-10 gap-y-2 lg:grid-cols-12">
-            <span
-              aria-hidden="true"
-              class:list={[
-                "absolute top-1.5 -left-[2.15rem] size-4 rounded-full border-2 md:-left-[2.65rem]",
-                index === 0 ? "border-core bg-jedi" : "border-rail bg-void",
-              ]}
-            ></span>
-            <div class="lg:col-span-4">
-              <p class:list={["font-semibold tabular-nums", index === 0 ? "text-jedi" : "text-dim"]}>{job.date}</p>
-              <p class="mt-1 type-meta">{job.company}</p>
-            </div>
-            <div class="lg:col-span-8">
-              <h3 class="type-h3-lg">{job.title}</h3>
-              <p class="mt-3 max-w-[65ch] type-prose">{job.description}</p>
-              {job.points.length > 0 && (
-                <ul class="mt-5 grid gap-4 md:grid-cols-3">
-                  {job.points.map((point) => (
-                    <li>
-                      <h4 class="font-condensed text-xl font-bold">{point.name}</h4>
-                      <p class="mt-1 type-meta">{point.note}</p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {job.tags.length > 0 && (
-                <ul aria-label={m.a11y.technologies} class="mt-4 flex flex-wrap gap-2" translate="no">
-                  {job.tags.map((tag) => (
-                    <li class="rounded-sm border border-rail px-2 py-0.5 text-sm text-dim">{tag}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+    <div class="mt-10">
+      <SaberLine label={career.experience_title} color="jedi" vertical delayMs={150}>
+        <ol class="grid gap-12">
+          {
+            jobs.map((job, index) => (
+              <li class="relative grid gap-x-10 gap-y-2 lg:grid-cols-12">
+                <span aria-hidden="true" class="absolute top-3 -left-[37px] h-px w-8 bg-dim/60" />
+                <div class="lg:col-span-4">
+                  <p class:list={["font-semibold tabular-nums", index === 0 ? "text-jedi" : "text-dim"]}>{job.date}</p>
+                  <p class="mt-1 type-meta">{job.company}</p>
+                </div>
+                <div class="lg:col-span-8">
+                  <h3 class="type-h3-lg">{job.title}</h3>
+                  <p class="mt-3 max-w-[65ch] type-prose">{job.description}</p>
+                  {job.points.length > 0 && (
+                    <ul class="mt-5 grid gap-4 md:grid-cols-3">
+                      {job.points.map((point) => (
+                        <li>
+                          <h4 class="font-condensed text-xl font-bold">{point.name}</h4>
+                          <p class="mt-1 type-meta">{point.note}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {job.tags.length > 0 && (
+                    <ul aria-label={m.a11y.technologies} class="mt-4 flex flex-wrap gap-2" translate="no">
+                      {job.tags.map((tag) => (
+                        <li class="rounded-sm border border-rail px-2 py-0.5 text-sm text-dim">{tag}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </SaberLine>
+    </div>
   </section>
 
   <!-- Estudios -->
@@ -129,34 +147,31 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
     </dl>
   </section>
 
-  <!-- Cómo trabajo con agentes: al final y compacto; el detalle de cómo he llegado aquí va plegado -->
+  <!-- Cómo trabajo con agentes: al final, con el método y mi evolución con la IA -->
   <section aria-labelledby="metodo" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
     <SectionHead id="metodo" title="Cómo trabajo con agentes" />
-    <div class="mt-8 grid gap-12 lg:grid-cols-2">
-      <div class="space-y-4 type-prose">
-        <p>
-          Antes de que un agente escriba una línea, defino el producto: requisitos, viabilidad, tecnologías, proceso y arquitectura. Después preparo skills para cada tecnología y escribo especificaciones con el contexto del proyecto.
-        </p>
-        <p>
-          Trabajo con varios proveedores ({providers.join(", ")}) y reparto el trabajo según la dificultad: Fable u Opus para planificar lo complejo, Sonnet para implementar y Haiku para las tareas pequeñas.
-        </p>
-        <p class="type-meta">
-          Harnesses que uso: Claude Code, <a class="underline underline-offset-4 hover:text-jedi" href={aiLinks.omp}>OMP</a> y OpenCode.
-        </p>
-        <details class="group border-t border-rail pt-4">
-          <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 font-condensed text-2xl font-bold hover:text-jedi [&::-webkit-details-marker]:hidden">
-            <span aria-hidden="true" class="text-jedi transition-transform duration-200 ease-out group-open:rotate-90 motion-reduce:transition-none">›</span>
-            Cómo he llegado aquí
-          </summary>
-          <div class="mt-6">
-            <SaberLine label="Evolución de mi trabajo con IA" color="jedi" stations={journey} vertical delayMs={150} />
-          </div>
-        </details>
+    <div class="mt-6 grid gap-x-10 gap-y-4 type-prose lg:grid-cols-2">
+      <p>
+        Antes de que un agente escriba una línea, defino el producto: requisitos, viabilidad, tecnologías, proceso y arquitectura. Después preparo skills para cada tecnología y escribo especificaciones con el contexto del proyecto.
+      </p>
+      <p>
+        Trabajo con varios proveedores ({providers.join(", ")}) y reparto el trabajo según la dificultad: Fable u Opus para planificar lo complejo, Sonnet para implementar y Haiku para las tareas pequeñas.
+      </p>
+    </div>
+    <p class="mt-4 type-meta">
+      Harnesses que uso: Claude Code, <a class="underline underline-offset-4 hover:text-jedi" href={aiLinks.omp}>OMP</a> y OpenCode.
+    </p>
+    <div class="mt-14 grid gap-16 lg:grid-cols-2">
+      <div>
+        <h3 class="font-condensed text-3xl font-bold">El método, paso a paso</h3>
+        <div class="mt-8">
+          <SaberLine label="Método de trabajo con agentes" color="sith" stations={method} vertical delayMs={150} />
+        </div>
       </div>
       <div>
-        <h3 class="font-condensed text-2xl font-bold">El método, paso a paso</h3>
-        <div class="mt-6">
-          <SaberLine label="Método de trabajo con agentes" color="sith" stations={method} vertical delayMs={150} />
+        <h3 class="font-condensed text-3xl font-bold">Mi evolución con la IA</h3>
+        <div class="mt-8">
+          <SaberLine label="Mi evolución con la IA" color="jedi" stations={journey} vertical delayMs={350} />
         </div>
       </div>
     </div>

@@ -13,25 +13,12 @@
   --color-bolt-green: #4be37f;
   /* Texto corrido: más claro que dim para separar lo que se lee de los datos secundarios. */
   --color-body: #c9d0db;
-  /* Amarillo de la intro de la home (guiño propio al texto de apertura de las películas). */
-  --color-crawl: #ffd23f;
 
   --font-sign: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
   --animate-ignite: ignite 760ms var(--ease-out-expo) both;
   --animate-twinkle: twinkle 4.5s ease-in-out infinite;
-  /* Intro de la home (IntroCrawl.astro): el texto sube por el plano inclinado y se pierde al fondo en 18 s. */
-  --animate-crawl: crawl 18s linear both;
-
-  @keyframes crawl {
-    from {
-      transform: rotateX(28deg) translateY(0);
-    }
-    to {
-      transform: rotateX(28deg) translateY(-340%);
-    }
-  }
 
   @keyframes ignite {
     from {
@@ -315,6 +302,15 @@
   }
   p {
     text-wrap: pretty;
+  }
+  /* Saltos del índice: suaves salvo con movimiento reducido, y con aire sobre el título. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  h2[id] {
+    scroll-margin-top: 2rem;
   }
   :focus-visible {
     @apply rounded-sm outline-3 outline-offset-4 outline-jedi;

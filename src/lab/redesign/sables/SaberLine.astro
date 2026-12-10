@@ -6,6 +6,7 @@ import Hilt from "./Hilt.astro";
  * Vertical por debajo de `lg`; horizontal desde `lg` salvo que `vertical` lo fije.
  * La hoja se enciende la primera vez que entra en pantalla (desactivado con prefers-reduced-motion).
  * La empuñadura es un botón: al pulsarla la hoja se recoge y, al pulsarla otra vez, vuelve a salir.
+ * Sin `stations`, lo que se pase como hijo cuelga de la hoja (p. ej. la experiencia de Trayectoria).
  * El apagado usa la propiedad `scale` (transición) y el encendido inicial `transform` (animación), así no se pisan.
  */
 interface Station {
@@ -16,14 +17,14 @@ interface Station {
 }
 
 interface Props {
-  stations: Station[];
+  stations?: Station[];
   color: "jedi" | "sith";
   label: string;
   vertical?: boolean;
   delayMs?: number;
 }
 
-const { stations, color, label, vertical = false, delayMs = 0 } = Astro.props;
+const { stations = [], color, label, vertical = false, delayMs = 0 } = Astro.props;
 const blade = color === "jedi" ? "var(--color-jedi)" : "var(--color-sith)";
 const h = (cls: string) => (vertical ? "" : cls);
 ---
@@ -53,6 +54,11 @@ const h = (cls: string) => (vertical ? "" : cls);
     style={`animation-delay: ${delayMs}ms`}
   ></span>
 
+  {Astro.slots.has("default") ? (
+    <div class="pt-28 pl-14">
+      <slot />
+    </div>
+  ) : (
   <ol aria-label={label} class:list={["grid gap-y-7 pt-28 pl-14", h("lg:grid-flow-col lg:auto-cols-fr lg:gap-x-6 lg:pt-10 lg:pl-[98px]")]}>
     {
       stations.map((station) => (
@@ -77,6 +83,7 @@ const h = (cls: string) => (vertical ? "" : cls);
       ))
     }
   </ol>
+  )}
 </div>
 
 <script>
