@@ -11,14 +11,15 @@ const { class: className } = Astro.props;
 const { terminal } = getMessages(Astro.currentLocale).home;
 
 // Secuencia de la sesión: cada paso entra después del anterior, una sola vez al cargar.
-const STEP_START_MS = 1100;
-const STEP_GAP_MS = 380;
+const STEP_START_MS = 700;
+const STEP_GAP_MS = 260;
 const delay = (index: number) => `animation-delay: ${STEP_START_MS + index * STEP_GAP_MS}ms`;
 const lastIndex = terminal.steps.length;
 ---
 
 <!-- Sesión real de un agente sobre esta misma web (el cambio de perfil del PR #20). -->
 <div
+  data-terminal
   role="group"
   aria-label={terminal.label}
   class:list={[
@@ -26,12 +27,7 @@ const lastIndex = terminal.steps.length;
     className,
   ]}
 >
-  <div class="mb-2.5 flex items-center gap-1.5" aria-hidden="true">
-    <span class="size-2.5 rounded-full bg-line-strong"></span>
-    <span class="size-2.5 rounded-full bg-line-strong"></span>
-    <span class="size-2.5 rounded-full bg-line-strong"></span>
-    <span class="ml-auto text-xs text-subtle">{terminal.window_title}</span>
-  </div>
+  <p class="mb-2.5 text-xs text-subtle" aria-hidden="true">{terminal.window_title}</p>
 
   <p>
     <span aria-hidden="true"><span class="text-brand">~</span> <span class="text-muted">$</span></span>

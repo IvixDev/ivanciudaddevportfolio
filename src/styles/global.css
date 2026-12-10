@@ -40,33 +40,30 @@
   --radius-card: 24px;
   --radius-card-lg: 28px;
   --radius-block: 32px;
-  --shadow-lift: 0 24px 48px -24px rgb(167 139 250 / 0.45);
   --shadow-float: 0 24px 60px -20px rgb(0 0 0 / 0.7);
 
   /* Movimiento */
-  --ease-out-soft: cubic-bezier(.2, .7, .2, 1);
-  --duration-fast: 200ms;
-  --duration-base: 350ms;
+  /* Una sola curva: ease-out fuerte (arranca rápido y frena suave). Sustituye también al ease-out de Tailwind. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 180ms;
+  --duration-zoom: 400ms;
   --duration-slow: 700ms;
-  --duration-enter: 900ms;
-  --animate-up: up 900ms var(--ease-out-soft) both;
-  /* Como `up` pero sin opacidad: para el LCP (retrato del hero), que debe pintarse desde el primer frame. */
-  --animate-rise: rise 900ms var(--ease-out-soft) both;
-  --animate-drop: drop 500ms var(--ease-out-soft) both;
-  --animate-fade: fade 450ms var(--ease-out-soft) both;
-  --animate-spin-slow: spin 7s linear infinite;
+  --duration-enter: 600ms;
+  /* Entrada del hero de cada página (la única entrada de la página), escalonada de 60 en 60 ms. */
+  --animate-up: up 600ms var(--ease-out) both;
+  /* Como `up` pero sin opacidad: para el h1 y la imagen principal, que se ven desde el primer frame. */
+  --animate-rise: rise 600ms var(--ease-out) both;
+  --animate-drop: drop 500ms var(--ease-out) both;
+  --animate-fade: fade 300ms var(--ease-out) both;
   --animate-blink: blink 1s steps(1) infinite;
-  --animate-marquee: marquee 30s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-pulse-ring: pulse-ring 2s ease-out infinite;
 
   @keyframes up {
-    from { opacity: 0; transform: translateY(28px); }
+    from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: none; }
   }
 
   @keyframes rise {
-    from { transform: translateY(28px); }
+    from { transform: translateY(16px); }
     to { transform: none; }
   }
 
@@ -80,27 +77,10 @@
     to { opacity: 1; transform: none; }
   }
 
-  @keyframes spin {
-    to { transform: rotate(1turn); }
-  }
-
   @keyframes blink {
     50% { opacity: 0; }
   }
 
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
-
-  @keyframes float {
-    50% { transform: translateY(-10px); }
-  }
-
-  @keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 rgb(34 211 238 / .5); }
-    70% { box-shadow: 0 0 0 12px rgb(34 211 238 / 0); }
-    100% { box-shadow: 0 0 0 0 rgb(34 211 238 / 0); }
-  }
 }
 
 @layer base {
@@ -173,65 +153,35 @@
 }
 
 @layer utilities {
-  /* Degradado solo en palabras destacadas (una por titular como máximo) */
-  .text-gradient {
-    background-image: linear-gradient(90deg, var(--color-brand), var(--color-accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  @media (forced-colors: active) {
-    .text-gradient {
-      background-image: none;
-      color: CanvasText;
-    }
-  }
-
-  /* Entrada al hacer scroll; sin soporte, el contenido se ve sin animar */
-  @supports (animation-timeline: view()) {
-    /* Solo desplazamiento, sin opacidad: el texto mantiene siempre su contraste real (WCAG 1.4.3). */
-    @keyframes reveal-up {
-      from { transform: translateY(32px); }
-      to { transform: none; }
-    }
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-  }
-
-  /* Tarjetas: elevan en hover. Solo con puntero que hace hover (como las variantes hover: de Tailwind 4):
+  /* Tarjetas enlazadas (toda la tarjeta es clicable): suben 2px y se ilumina el borde.
+     Solo en tarjetas que son enlaces, y solo con puntero que hace hover (como las variantes hover: de Tailwind 4):
      en pantallas táctiles un toque activa :hover y deja el elemento "seleccionado". */
   .lift {
     transition:
-      transform var(--duration-base) var(--ease-out-soft),
-      border-color var(--duration-fast) ease,
-      box-shadow var(--duration-base) var(--ease-out-soft);
+      transform var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
   }
 
-  /* Imagen de tarjeta: zoom dentro de .lift */
+  /* Imagen de tarjeta: zoom suave dentro de .lift */
   .zoom {
-    transition: transform var(--duration-slow) var(--ease-out-soft);
+    transition: transform var(--duration-zoom) var(--ease-out);
   }
 
   @media (hover: hover) {
     .lift:hover {
-      transform: translateY(-6px);
+      transform: translateY(-2px);
       border-color: var(--color-line-hover);
-      box-shadow: var(--shadow-lift);
     }
 
     .lift:hover .zoom {
-      transform: scale(1.05);
+      transform: scale(1.03);
     }
   }
 
   /* Flecha que se desplaza al hacer hover en el enlace o botón padre.
      Sin `display`: los SVG ya son block por preflight y así `hidden`/`laptop:block` siguen funcionando. */
   .arrow {
-    transition: transform var(--duration-fast) var(--ease-out-soft);
+    transition: transform var(--duration-fast) var(--ease-out);
   }
 
   :is(a, button):hover > .arrow {
@@ -259,13 +209,30 @@
   }
 }
 
-/* Movimiento reducido: sin animaciones, transiciones ni desplazamientos de hover */
+/* Movimiento reducido: nada se desplaza, pero el feedback se mantiene.
+   Las entradas pasan a un fundido corto, los bucles se paran y los hover conservan color, borde y opacidad. */
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
+  .animate-up,
+  .animate-fade,
+  .animate-drop {
+    animation-name: fade-in;
+    animation-duration: 200ms;
+  }
+
+  .animate-rise,
+  .animate-blink {
+    animation: none;
+  }
+
+  .lift,
+  .zoom,
+  .arrow,
+  .skip-link {
+    transition-property: color, background-color, border-color, opacity;
   }
 
   .lift:hover,
@@ -273,14 +240,38 @@
   :is(a, button):hover > .arrow {
     transform: none;
   }
+
+  /* View Transitions: el fundido (opacidad) se queda; el desplazamiento de los grupos no. */
+  ::view-transition-group(*) {
+    animation: none;
+  }
 }
 
 /* Navegación en cliente (data-nav lo pone Layout.astro).
    Fuera de capas para ganar a las utilidades animate-*. */
 
-/* El logo solo se anima en la primera carga, no en cada cambio de página. */
-html[data-nav] .animate-drop {
+/* El logo y la sesión del terminal solo se animan en la primera carga, no en cada cambio de página. */
+html[data-nav] .animate-drop,
+html[data-nav] [data-terminal] .animate-fade {
   animation: none;
+}
+
+/* Cambio de página: entrada más corta y sin opacidad, para que el contenido esté ahí nada más hacer clic. */
+@keyframes rise-short {
+  from { transform: translateY(12px); }
+}
+
+html[data-nav="page"] .animate-up,
+html[data-nav="page"] .animate-rise {
+  animation-name: rise-short;
+  animation-duration: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-nav="page"] .animate-up,
+  html[data-nav="page"] .animate-rise {
+    animation: none;
+  }
 }
 
 /* Cambio de idioma: misma página, solo cambia el texto. Sin entradas ni fundido de la vista. */
