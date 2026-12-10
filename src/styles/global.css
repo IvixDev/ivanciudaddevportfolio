@@ -506,37 +506,42 @@
   color: var(--color-crawl);
 }
 
-/* Secciones al hacer scroll, como el texto de las películas: cada sección entra inclinada desde abajo y,
-   cuando ya casi ha salido por arriba, se inclina y se aleja. Solo en los bordes de la pantalla: mientras
-   se lee, la sección está recta y quieta (la entrada dura los primeros 55vh de scroll, o hasta que la sección
-   está entera en pantalla si es más baja, para que las últimas de la página lleguen a asentarse; la salida empieza
-   cuando su final está a 45vh del borde de arriba). Atado al scroll, sin JS. Sin soporte (Firefox) o con
-   movimiento reducido las secciones están quietas. Los héroes (secciones sin aria-labelledby) no se mueven. */
-@keyframes section-crawl-in {
+/* Contenido al hacer scroll, como el texto de las películas: cada bloque (títulos, párrafos, imágenes, tarjetas y
+   elementos de lista sin bloques dentro) entra algo inclinado desde abajo y, al salir por arriba, se inclina y se
+   apaga. Por bloques y no por secciones enteras: al bajar siempre hay algo llegando o yéndose, sin saltos tras un
+   rato quieto. Suave: 22° y 3rem como mucho. La entrada acaba cuando el bloque ya está entero y 12vh por encima
+   del borde de abajo (así los últimos de la página llegan a asentarse sobre el pie) y la salida empieza 12vh antes de
+   tocar el borde de arriba. Atado al scroll, sin JS. Sin soporte (Firefox) o con movimiento reducido todo está
+   quieto. Los héroes (secciones sin aria-labelledby) no se mueven, y lo que va dentro de una tarjeta (article) o del
+   d20 se mueve con su caja, no por separado. */
+@keyframes crawl-in {
   from {
     opacity: 0;
-    transform: perspective(50rem) rotateX(40deg) translateY(10rem) scale(0.92);
+    transform: perspective(50rem) rotateX(22deg) translateY(3rem) scale(0.96);
   }
 }
-@keyframes section-crawl-out {
+@keyframes crawl-out {
   to {
     opacity: 0;
-    transform: perspective(50rem) rotateX(40deg) translateY(-6rem) scale(0.8);
+    transform: perspective(50rem) rotateX(22deg) translateY(-2rem) scale(0.95);
   }
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    main > section[aria-labelledby] {
+    :is(main > section[aria-labelledby], main > div)
+      :is(h2, h3, h4, p, figure, img, article, dt, dd, [data-d20], li:not(:has(h3, h4, p, img, li, a, article))):not(
+        :is(article, [data-d20]) *
+      ) {
       transform-origin: 50% 100%;
       /* Por propiedades sueltas y sin animation-duration: si están todas, el minificado del build las funde en el
          atajo `animation` con view() dentro, que Chrome no acepta, y la animación desaparece en producción. */
-      animation-name: section-crawl-in, section-crawl-out;
-      animation-timing-function: linear;
+      animation-name: crawl-in, crawl-out;
+      animation-timing-function: var(--ease-out-expo), linear;
       animation-fill-mode: both, forwards;
       animation-timeline: view(), view();
       animation-range:
-        entry 0% entry min(55vh, 100%),
-        exit calc(100% - 45vh) exit 100%;
+        entry 0% entry calc(100% + 12vh),
+        exit calc(0% - 12vh) exit 100%;
     }
   }
 }
@@ -550,31 +555,29 @@
   }
 }
 ::view-transition-old(root) {
-  animation: hyper-out 420ms cubic-bezier(0.77, 0, 0.175, 1) both;
+  animation: hyper-out 360ms cubic-bezier(0.77, 0, 0.175, 1) both;
 }
 ::view-transition-new(root) {
-  animation: hyper-in 760ms var(--ease-out-expo) 240ms both;
+  animation: hyper-in 620ms var(--ease-out-expo) 160ms both;
 }
 @keyframes hyper-out {
   to {
     opacity: 0;
-    transform: scale(1.45);
-    filter: brightness(1.8) blur(2px);
+    transform: scale(1.2);
+    filter: brightness(1.3);
   }
 }
 @keyframes hyper-in {
   from {
     opacity: 0;
-    transform: scale(0.72);
-    filter: blur(3px);
+    transform: scale(0.88);
   }
 }
 .hyperspace {
   background:
-    radial-gradient(circle at 50% 50%, rgb(245 250 255 / 0.9) 0 2%, rgb(61 165 255 / 0.45) 9%, transparent 26%),
-    repeating-conic-gradient(from 3deg at 50% 50%, rgb(245 250 255 / 0.95) 0deg 0.5deg, transparent 0.5deg 5.3deg),
-    repeating-conic-gradient(from 1deg at 50% 50%, rgb(61 165 255 / 0.85) 0deg 0.4deg, transparent 0.4deg 3.1deg),
-    rgb(4 6 12 / 0.55);
+    radial-gradient(circle at 50% 50%, rgb(245 250 255 / 0.6) 0 1.5%, rgb(61 165 255 / 0.25) 7%, transparent 20%),
+    repeating-conic-gradient(from 3deg at 50% 50%, rgb(245 250 255 / 0.8) 0deg 0.4deg, transparent 0.4deg 6.3deg),
+    repeating-conic-gradient(from 1deg at 50% 50%, rgb(61 165 255 / 0.65) 0deg 0.3deg, transparent 0.3deg 4.1deg);
   mask-image: radial-gradient(circle at 50% 50%, black 0 4%, black 30%, rgb(0 0 0 / 0.9) 70%, transparent 100%);
 }
 
@@ -663,9 +666,24 @@
 
 /* Cielo: tres capas de estrellas con mosaicos de tamaño primo entre sí para que no se vea la repetición. */
 @utility starfield {
-  /* Contexto de apilamiento propio: la capa .starfield::before (z-index -1) queda sobre este fondo y bajo el contenido. */
+  /* Contexto de apilamiento propio: el cielo (.starfield::before, z-index -1) queda sobre este color y bajo el contenido. */
   isolation: isolate;
   background-color: var(--color-void);
+}
+
+/* El cielo entero es una capa fija del alto grande de la pantalla (100lvh): no se desplaza con el scroll ni cambia
+   de tamaño cuando el navegador del móvil esconde o enseña su barra. En móvil la última capa usa un mosaico más pequeño
+   para que haya más estrellas. */
+.starfield::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+  transform: translateZ(0);
   background-image:
     radial-gradient(1.6px 1.6px at 37px 58px, #fff, transparent),
     radial-gradient(1.2px 1.2px at 151px 112px, rgb(255 255 255 / 0.85), transparent),
@@ -680,7 +698,14 @@
     radial-gradient(1px 1px at 120px 640px, rgb(255 255 255 / 0.6), transparent),
     radial-gradient(1.4px 1.4px at 700px 90px, rgb(200 225 255 / 0.85), transparent),
     radial-gradient(1px 1px at 640px 520px, rgb(255 255 255 / 0.6), transparent),
-    radial-gradient(1.8px 1.8px at 860px 330px, #fff, transparent);
+    radial-gradient(1.8px 1.8px at 860px 330px, #fff, transparent),
+    radial-gradient(1.8px 1.8px at 23px 41px, rgb(255 255 255 / 0.95), transparent),
+    radial-gradient(2.2px 2.2px at 118px 19px, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 197px 96px, rgb(255 255 255 / 0.85), transparent),
+    radial-gradient(2.0px 2.0px at 61px 147px, rgb(190 220 255 / 0.95), transparent),
+    radial-gradient(1.6px 1.6px at 162px 188px, rgb(255 255 255 / 0.80), transparent),
+    radial-gradient(1.8px 1.8px at 9px 223px, rgb(255 230 230 / 0.95), transparent),
+    radial-gradient(1.6px 1.6px at 131px 251px, rgb(255 255 255 / 0.75), transparent);
   background-size:
     397px 397px,
     397px 397px,
@@ -695,30 +720,39 @@
     613px 613px,
     977px 977px,
     977px 977px,
-    977px 977px;
-}
-
-/* Una capa fija más de estrellas detrás de todo el contenido (z-index -1 dentro del contexto que abre starfield). En móvil el cielo
-   apenas enseña una repetición de cada capa de starfield, así que allí el mosaico es más pequeño y más denso. */
-.starfield::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1.8px 1.8px at 23px 41px, rgb(255 255 255 / 0.95), transparent),
-    radial-gradient(2.2px 2.2px at 118px 19px, #fff, transparent),
-    radial-gradient(1.6px 1.6px at 197px 96px, rgb(255 255 255 / 0.85), transparent),
-    radial-gradient(2.0px 2.0px at 61px 147px, rgb(190 220 255 / 0.95), transparent),
-    radial-gradient(1.6px 1.6px at 162px 188px, rgb(255 255 255 / 0.80), transparent),
-    radial-gradient(1.8px 1.8px at 9px 223px, rgb(255 230 230 / 0.95), transparent),
-    radial-gradient(1.6px 1.6px at 131px 251px, rgb(255 255 255 / 0.75), transparent);
-  background-size: 361px 406px;
+    977px 977px,
+    361px 406px,
+    361px 406px,
+    361px 406px,
+    361px 406px,
+    361px 406px,
+    361px 406px,
+    361px 406px;
 }
 @media (width < 48rem) {
   .starfield::before {
-    background-size: 241px 271px;
+    background-size:
+      397px 397px,
+      397px 397px,
+      397px 397px,
+      397px 397px,
+      397px 397px,
+      397px 397px,
+      613px 613px,
+      613px 613px,
+      613px 613px,
+      613px 613px,
+      613px 613px,
+      977px 977px,
+      977px 977px,
+      977px 977px,
+      241px 271px,
+      241px 271px,
+      241px 271px,
+      241px 271px,
+      241px 271px,
+      241px 271px,
+      241px 271px;
   }
 }
 

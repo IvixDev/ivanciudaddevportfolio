@@ -104,12 +104,11 @@ const enUrl = toAbsolute(lang === "en" ? currentUrl : otherUrl);
         if (!event.viewTransition) return;
         document.querySelector("[data-hyperspace]")?.animate(
           [
-            { opacity: 0, transform: "scale(0.2)" },
-            { opacity: 1, transform: "scale(0.9)", offset: 0.35 },
-            { opacity: 0.9, transform: "scale(1.6)", offset: 0.6 },
-            { opacity: 0, transform: "scale(3.4)" },
+            { opacity: 0, transform: "scale(0.3)" },
+            { opacity: 0.85, transform: "scale(0.9)", offset: 0.35 },
+            { opacity: 0, transform: "scale(2.6)" },
           ],
-          { duration: 1100, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+          { duration: 850, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
         );
       });
 
