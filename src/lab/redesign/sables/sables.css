@@ -386,7 +386,7 @@
 }
 
 /* Neón de sable: texto blanco con resplandor azul (rojo con .neon-sith). Por defecto en lo que va en blanco
-   (subtítulos, nombres de estaciones, palabras resaltadas, pies de foto) y en hovers y navegación. */
+   (titulares y palabras resaltadas) y en hovers y navegación; el resto de textos solo brilla al pasar el ratón. */
 @utility neon {
   color: var(--color-core);
   text-shadow:

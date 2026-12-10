@@ -26,9 +26,9 @@ const companies = [
 ];
 
 const photos = [
-  { img: japanImg, alt: about.japan_alt, caption: home.about_photos.japan_caption },
-  { img: diceImg, alt: about.dice_alt, caption: home.about_photos.dice_caption },
-  { img: legoImg, alt: about.lego_alt, caption: home.about_photos.lego_caption },
+  { img: japanImg, alt: about.japan_alt },
+  { img: diceImg, alt: about.dice_alt },
+  { img: legoImg, alt: about.lego_alt },
 ];
 ---
 
@@ -125,7 +125,6 @@ const photos = [
         <li>
           <figure>
             <Image src={photo.img} alt={photo.alt} widths={[360, 640]} sizes="(min-width: 640px) 30vw, 100vw" class="glow-ease aspect-[4/3] w-full rounded-md object-cover hover:glow-ring" />
-            <figcaption class="mt-2 font-semibold neon">{photo.caption}</figcaption>
           </figure>
         </li>
       ))}
