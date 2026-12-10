@@ -41,11 +41,13 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
     <article class="mt-10 grid gap-8 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <h3 class="font-condensed text-5xl leading-none font-extrabold md:text-6xl">Orange</h3>
-        <p class="mt-3 text-lg font-semibold">{orange.title}</p>
-        <p class="mt-1 text-dim tabular-nums">{orange.date}</p>
+        <p class="mt-3 text-lg font-semibold">AI Software Developer</p>
+        <p class="mt-1 text-dim tabular-nums">Dic 2026 — hoy</p>
+        <p class="mt-3 font-semibold text-dim">{orange.title}</p>
+        <p class="mt-1 text-dim tabular-nums">Nov 2024 — Nov 2026</p>
       </div>
       <div class="lg:col-span-8">
-        <p class="text-lg leading-relaxed text-dim">La misma empresa con tres nombres. Entré cuando era MasMovil y sigo en ella.</p>
+        <p class="text-lg leading-relaxed text-dim">La misma empresa con tres nombres: primero fue mi cliente desde Capgemini, entré en plantilla cuando ya era MasOrange y hoy es Orange.</p>
         <div class="mt-8">
           <SaberLine label="Nombres de la empresa" color="jedi" stations={companyPhases} delayMs={150} />
         </div>

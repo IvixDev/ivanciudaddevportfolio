@@ -28,6 +28,68 @@
       transform: scale(0.6);
     }
   }
+
+  /* Escena del hero (HeroScene.astro). Distancias en cqw: la escena es un contenedor de tamaño. */
+  --animate-arrive-left: arrive-left 1100ms var(--ease-out-expo) 250ms both;
+  --animate-arrive-right: arrive-right 1100ms var(--ease-out-expo) 550ms both;
+  --animate-hover: hover 6s ease-in-out infinite alternate;
+  --animate-bolt-right: bolt-right 5.2s linear infinite;
+  --animate-bolt-left: bolt-left 5.2s linear infinite;
+
+  @keyframes arrive-left {
+    from {
+      opacity: 0;
+      transform: translate(-70cqw, 22cqw) rotate(-10deg);
+    }
+  }
+  @keyframes arrive-right {
+    from {
+      opacity: 0;
+      transform: translate(70cqw, -18cqw) rotate(10deg);
+    }
+  }
+  @keyframes hover {
+    to {
+      transform: translateY(-2cqw);
+    }
+  }
+  /* Un disparo dura ~15% del ciclo; el resto del tiempo la hoja está apagada. */
+  @keyframes bolt-right {
+    0% {
+      opacity: 0;
+      transform: translateX(0) scaleX(0.4);
+    }
+    2% {
+      opacity: 1;
+    }
+    15% {
+      opacity: 1;
+      transform: translateX(78cqw) scaleX(1);
+    }
+    17%,
+    100% {
+      opacity: 0;
+      transform: translateX(84cqw) scaleX(1);
+    }
+  }
+  @keyframes bolt-left {
+    0% {
+      opacity: 0;
+      transform: translateX(0) scaleX(0.4);
+    }
+    2% {
+      opacity: 1;
+    }
+    15% {
+      opacity: 1;
+      transform: translateX(-78cqw) scaleX(1);
+    }
+    17%,
+    100% {
+      opacity: 0;
+      transform: translateX(-84cqw) scaleX(1);
+    }
+  }
 }
 
 @layer base {

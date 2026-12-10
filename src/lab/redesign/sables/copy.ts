@@ -7,7 +7,7 @@
 export const hero = {
   title: "Hola, soy Iván. Construyo software con agentes de IA.",
   role: "AI Software Developer · Ingeniero Telemático",
-  lead: "Desarrollo aplicaciones completas de principio a fin, desde los requisitos hasta producción, cada vez más como ingeniero de producto. Llevo más de cuatro años en la tienda online multimarca de MasMovil, hoy Orange, y trabajo con agentes de Claude, Gemini y GPT para construir mejor producto gastando los tokens justos.",
+  lead: "Diseño y construyo aplicaciones completas con agentes de IA, desde los requisitos de producto hasta producción. Más de cuatro años en la tienda online de 11 marcas de MasOrange, hoy Orange, donde desde diciembre soy AI Software Developer.",
 };
 
 /** Lo que hago en la empresa actual, contado por encima (sin detalle de la arquitectura interna). */
@@ -67,8 +67,8 @@ export const aiLinks = {
 
 /** La empresa actual en sus tres nombres. */
 export const companyPhases = [
-  { name: "MasMovil", note: "Nov 2024: me contratan tras dos años como consultor." },
-  { name: "MasOrange", note: "Tres meses después, la empresa cambia de nombre." },
+  { name: "MasMovil", note: "2023 — 2024: cliente, cuando era consultor externo de Capgemini." },
+  { name: "MasOrange", note: "Nov 2024: entro en plantilla." },
   { name: "Orange", note: "Septiembre de 2026: pasa a llamarse Orange." },
 ];
 

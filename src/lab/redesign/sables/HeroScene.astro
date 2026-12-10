@@ -1,0 +1,145 @@
+---
+import { Image } from "astro:assets";
+import IconPause from "@tabler/icons/outline/player-pause.svg";
+import IconPlay from "@tabler/icons/outline/player-play.svg";
+import portraitImg from "../../../assets/ivan-ciudad-hero.webp";
+
+/**
+ * Escena del hero: el retrato con dos naves (diseño propio) que se cruzan disparos por detrás.
+ * - Primera visita de la sesión: las naves entran volando. Después flotan y disparan cada ~5 s.
+ * - Movimiento continuo > 5 s: lleva botón de pausa (WCAG 2.2.2) y se para fuera de pantalla.
+ * - prefers-reduced-motion: todo quieto, con los disparos congelados a medio camino.
+ */
+interface Props {
+  alt: string;
+}
+
+const { alt } = Astro.props;
+
+// Disparos: cada uno sale del morro de su nave. `delay` desfasa los ciclos (5.2 s).
+const blueBolts = [
+  { top: "25.4%", delay: "1.5s" },
+  { top: "27.6%", delay: "1.68s" },
+];
+const redBolts = [
+  { top: "62.6%", delay: "2.9s" },
+  { top: "64.8%", delay: "3.08s" },
+];
+---
+
+<script is:inline>
+  // La entrada de las naves solo se ve la primera vez en cada sesión.
+  try {
+    if (sessionStorage.getItem("sables-intro")) document.documentElement.dataset.introSeen = "";
+    else sessionStorage.setItem("sables-intro", "1");
+  } catch {
+    /* sin sessionStorage la entrada se ve siempre */
+  }
+</script>
+
+<div data-scene class="@container relative mx-auto aspect-square w-full max-w-[34rem] [&[data-paused]_*]:[animation-play-state:paused]">
+  <!-- Disparos: detrás del retrato -->
+  <div aria-hidden="true">
+    {
+      blueBolts.map((bolt) => (
+        <span
+          class="saber-blade absolute left-[31%] h-[0.9cqw] w-[11cqw] origin-left rounded-full opacity-0 animate-bolt-right motion-reduce:translate-x-[16cqw] motion-reduce:animate-none motion-reduce:opacity-100"
+          style={`--blade: var(--color-jedi); top: ${bolt.top}; animation-delay: ${bolt.delay}`}
+        />
+      ))
+    }
+    {
+      redBolts.map((bolt) => (
+        <span
+          class="saber-blade absolute left-[60%] h-[0.9cqw] w-[11cqw] origin-right rounded-full opacity-0 animate-bolt-left motion-reduce:-translate-x-[16cqw] motion-reduce:animate-none motion-reduce:opacity-100"
+          style={`--blade: var(--color-sith); top: ${bolt.top}; animation-delay: ${bolt.delay}`}
+        />
+      ))
+    }
+  </div>
+
+  <Image
+    src={portraitImg}
+    alt={alt}
+    widths={[320, 480, 640]}
+    sizes="(min-width: 1024px) 300px, 60vw"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute top-[21%] left-[21%] z-10 size-[58%] rounded-full object-cover ring-2 ring-jedi/70 ring-offset-4 ring-offset-void"
+  />
+
+  <!-- Nave azul: dardo con dos alas, morro a la derecha -->
+  <div
+    aria-hidden="true"
+    class="absolute top-[17%] left-0 z-20 w-[32%] animate-arrive-left motion-reduce:animate-none [[data-intro-seen]_&]:animate-none"
+  >
+    <svg viewBox="0 0 120 60" class="w-full animate-hover motion-reduce:animate-none" fill="none">
+      <defs>
+        <filter id="glow-blue" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
+          <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+        </filter>
+      </defs>
+      <polygon points="40,22 60,4 70,6 58,24" fill="#9aa2ae"></polygon>
+      <polygon points="40,38 60,56 70,54 58,36" fill="#9aa2ae"></polygon>
+      <polygon points="12,30 30,19 92,24 116,30 92,36 30,41" fill="#d4d8de"></polygon>
+      <polygon points="34,25 82,27 82,33 34,35" fill="#5c6370"></polygon>
+      <ellipse cx="90" cy="30" rx="9" ry="3.6" fill="#1f242d"></ellipse>
+      <rect x="62" y="5" width="9" height="2" fill="var(--color-jedi)"></rect>
+      <rect x="62" y="53" width="9" height="2" fill="var(--color-jedi)"></rect>
+      <circle cx="12" cy="30" r="5" fill="#eaf5ff" stroke="var(--color-jedi)" stroke-width="2" filter="url(#glow-blue)"></circle>
+    </svg>
+  </div>
+
+  <!-- Nave roja: ala delta con aletas, morro a la izquierda -->
+  <div
+    aria-hidden="true"
+    class="absolute top-[55%] right-0 z-20 w-[30%] animate-arrive-right motion-reduce:animate-none [[data-intro-seen]_&]:animate-none"
+  >
+    <svg viewBox="0 0 120 60" class="w-full animate-hover motion-reduce:animate-none [animation-delay:-3s]" fill="none">
+      <defs>
+        <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
+          <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+        </filter>
+      </defs>
+      <polygon points="6,30 60,15 104,6 94,30 104,54 60,45" fill="#2b3039"></polygon>
+      <polygon points="22,30 62,20 88,17 82,30 88,43 62,40" fill="#464d59"></polygon>
+      <rect x="26" y="28" width="16" height="4" rx="2" fill="var(--color-sith)"></rect>
+      <circle cx="100" cy="20" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
+      <circle cx="100" cy="40" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
+    </svg>
+  </div>
+
+  <button
+    type="button"
+    data-scene-toggle
+    aria-pressed="false"
+    class="group absolute bottom-0 left-0 z-30 inline-flex size-11 items-center justify-center rounded-full border border-rail bg-void/80 text-dim transition-colors duration-150 hover:text-chalk motion-reduce:hidden"
+  >
+    <span class="sr-only">Pausar la animación de fondo</span>
+    <IconPause width={18} height={18} aria-hidden="true" class="group-aria-pressed:hidden" />
+    <IconPlay width={18} height={18} aria-hidden="true" class="hidden group-aria-pressed:block" />
+  </button>
+</div>
+
+<script>
+  for (const scene of document.querySelectorAll<HTMLElement>("[data-scene]")) {
+    const toggle = scene.querySelector<HTMLButtonElement>("[data-scene-toggle]");
+    let pausedByUser = false;
+    let visible = true;
+    const apply = () => scene.toggleAttribute("data-paused", pausedByUser || !visible);
+
+    toggle?.addEventListener("click", () => {
+      pausedByUser = !pausedByUser;
+      toggle.setAttribute("aria-pressed", String(pausedByUser));
+      apply();
+    });
+
+    // Fuera de pantalla no hace falta gastar GPU ni batería.
+    new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? true;
+      apply();
+    }).observe(scene);
+  }
+</script>
