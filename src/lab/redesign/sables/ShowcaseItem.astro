@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+/** Una pieza del escaparate: la captura manda; título, categoría, texto y acción debajo. */
+interface Props {
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  image: ImageMetadata;
+  alt: string;
+  href: string;
+  cta: string;
+  external: boolean;
+  featured?: boolean;
+}
+
+const { title, category, description, tags, image, alt, href, cta, external, featured = false } = Astro.props;
+---
+
+<article class:list={["group", featured && "lg:col-span-2 lg:grid lg:grid-cols-12 lg:items-end lg:gap-10"]}>
+  <div class:list={["overflow-hidden rounded-lg border border-rail bg-void-raised", featured && "lg:col-span-8"]}>
+    <Image
+      src={image}
+      alt={alt}
+      widths={featured ? [640, 960, 1280] : [480, 720, 960]}
+      sizes={featured ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 45vw, 100vw"}
+      class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+    />
+  </div>
+  <div class:list={["mt-5", featured && "lg:col-span-4 lg:mt-0"]}>
+    <p class="text-sm font-semibold text-dim">{category}</p>
+    <h2 class:list={["mt-1 font-condensed leading-none font-extrabold", featured ? "text-5xl md:text-6xl" : "text-4xl"]}>{title}</h2>
+    <p class="mt-3 max-w-[60ch] leading-relaxed text-dim">{description}</p>
+    <p class="mt-3 text-sm text-dim" translate="no">{tags.join(" · ")}</p>
+    <a
+      href={href}
+      class="mt-5 inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void"
+      {...(external ? { target: "_blank", rel: "noopener" } : {})}
+    >
+      {cta}<span class="sr-only">: {title}{external && " (se abre en una pestaña nueva)"}</span>
+    </a>
+  </div>
+</article>

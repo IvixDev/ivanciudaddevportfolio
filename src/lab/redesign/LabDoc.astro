@@ -8,9 +8,10 @@ interface Props {
   title: string;
   fontsHref: string;
   bodyClass?: string;
+  description?: string;
 }
 
-const { title, fontsHref, bodyClass } = Astro.props;
+const { title, fontsHref, bodyClass, description } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,6 +24,7 @@ const { title, fontsHref, bodyClass } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href={fontsHref} />
+    {description && <meta name="description" content={description} />}
     <title>{title}</title>
   </head>
   <body class={bodyClass}>

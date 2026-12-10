@@ -1,0 +1,51 @@
+---
+import SablesShell from "../../../lab/redesign/sables/SablesShell.astro";
+import ShowcaseItem from "../../../lab/redesign/sables/ShowcaseItem.astro";
+import Stars from "../../../lab/redesign/sables/Stars.astro";
+import { projectOverrides } from "../../../lab/redesign/sables/copy";
+import { getMessages } from "../../../i18n/utils";
+import { getLocalizedProjects } from "../../../content/projects";
+
+const m = getMessages("es");
+const { projects: p, common } = m;
+const projects = getLocalizedProjects("es").map((project) => ({ ...project, ...projectOverrides[project.id] }));
+---
+
+<SablesShell
+  current="projects"
+  title="Proyectos · Iván Ciudad Espinar"
+  description="Escaparate de proyectos de Iván Ciudad Espinar: eShop Cache Lab, GymTracker, Tabla de Tipos Pokémon y Buscaminas, con Next.js, React y TypeScript."
+>
+  <section class="relative">
+    <Stars />
+    <div class="relative mx-auto max-w-[1320px] px-5 pt-10 md:px-10 md:pt-16">
+      <h1 class="max-w-[14ch] font-condensed text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] font-extrabold">Cosas que he construido</h1>
+      <p class="mt-6 max-w-[60ch] text-lg leading-relaxed text-dim md:text-xl">{p.intro}</p>
+    </div>
+  </section>
+
+  <div class="mx-auto mt-14 grid max-w-[1320px] gap-x-10 gap-y-20 px-5 md:px-10 lg:grid-cols-2">
+    {projects.map((project) => (
+      <ShowcaseItem
+        title={project.title}
+        category={p.categories[project.category]}
+        description={project.description}
+        tags={project.tags}
+        image={project.image}
+        alt={project.img_alt}
+        href={project.href}
+        cta={common[project.ctaKey]}
+        external={project.external}
+        featured={project.featured}
+      />
+    ))}
+  </div>
+
+  <section aria-labelledby="idea-title" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
+    <div class="border-t-2 border-chalk pt-6">
+      <h2 id="idea-title" class="font-condensed text-4xl font-extrabold md:text-5xl">{p.idea_title}</h2>
+      <p class="mt-3 text-lg text-dim">{p.idea_text}</p>
+      <a href={`mailto:${common.email_address}`} class="mt-6 inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{common.write_me}</a>
+    </div>
+  </section>
+</SablesShell>

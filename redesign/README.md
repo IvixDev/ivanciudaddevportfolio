@@ -121,3 +121,39 @@ If he prefers a clean break from dark, or a calmer register, **C** is the safest
 - The `lab` routes are built by `astro build` and would land in the sitemap if this branch were merged. They are noindex, but this is not a branch to merge as is.
 - Motion was deliberately left out: none of the prototypes animate. The "one authored moment" would be decided after the direction is chosen. For B the natural one is drawing the L1 line once on load.
 - `pnpm lint`, `astro check` and `pnpm test` pass.
+
+---
+
+## B3 · Sables, as a four-page site (`/lab/sables`)
+
+Iván chose the lightsaber variant and asked for visible sabers and stars, a per-page role, new copy and less detail about his current employer's setup. This is the most developed prototype: all four pages, ES only.
+
+| Route | Role | What it shows |
+|---|---|---|
+| `/lab/sables` | Indexable summary of the other three pages | Hero, method summary (red saber), employers (blue saber) and three areas of current work, four projects, three photos. Each section links to its page; real `<h2>`s and a meta description. |
+| `/lab/sables/trayectoria` | The CV | Employers first: **Orange** (MasMovil → MasOrange → Orange as a saber) and **Capgemini** (three roles). Current work at a high level only: multibrand online store, connectivity (Nginx, proxies), brand configuration and component preview platform. The full agentic method (red, nine steps), the AI journey from 2024 to Orca (blue), education, stack. |
+| `/lab/sables/proyectos` | Showcase | Large screenshots. The featured lab spans the width. No filter (4 projects). |
+| `/lab/sables/sobre-mi` | Geekier and warmer | Kyoto photo, a **d20 roll** that reveals a real fact (a 20 is a critical that links to email), "En la mesa", "Construir con las manos", all favourites visible (no tabs), "¿Hablamos de código… o de rol?" |
+
+**Sabers.** `sables/Hilt.astro` is a generic hilt drawn as SVG, which doesn't replicate any film prop. `SaberLine.astro` is the hilt plus a blade with a white core and a halo in the blade's colour (`saber-blade` utility). Stations hang from the blade on ticks. The blade is vertical on mobile, horizontal from `lg`, and always vertical for long lists. It ignites once on load (760 ms, expo ease-out); `prefers-reduced-motion` switches this off. The colours mean something: **blue = production and career**, **red = the agentic method**. No logos, lettering or recognisable franchise elements.
+
+**Stars.** A static three-layer starfield on the body (`starfield` utility, tiles of 397/613/977 px so the repeat doesn't show). The heroes add ten brighter stars that twinkle slowly (`Stars.astro`), also off under reduced motion.
+
+**Copy.** New copy lives in `src/lab/redesign/sables/copy.ts`, not in `es.json`, and all of it is a **draft for Iván to review**. Facts come from what he said on 2026-12-10:
+- Providers: Claude, Gemini, GPT.
+- The method: requirements → viability and strategy → technologies → process and architecture → skills → specifications → plans with Fable or Opus → implementation with Sonnet → small tasks with Haiku, minimising tokens.
+- He is aiming to become a product engineer ("ingeniero de producto").
+- The AI journey: autocomplete and ChatGPT (2024), chat plugins, the Claude Code / OMP / OpenCode harnesses, MCP, skills and subagents, Orca with parallel worktrees.
+- The employer renames: MasMovil from Nov 2024, MasOrange three months later, Orange since September 2026.
+
+The eShop Cache Lab description was rewritten so it no longer mentions the employer. The d20 facts are all from `es.json`.
+
+**Open points for Iván**
+- The Orange role still says "Senior Frontend Developer" (from `es.json`). Should it change?
+- "Hace 2 años" was written as 2024.
+- The MasOrange rename date is written as "tres meses después" (three months later), without a month.
+- Capgemini descriptions still name the MasMovil brands (from `es.json`).
+
+**Caveat found while building.** The dev server did not generate Tailwind classes for files created after it started. Restart `astro dev` after adding new lab files, or check with `astro build`.
+
+Screens: `screens/sables-{home,trayectoria,proyectos,sobre-mi}-{desktop,mobile}{,-fold}.png`

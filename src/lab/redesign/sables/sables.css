@@ -1,0 +1,105 @@
+/* Dirección B3 · "Sables": la línea de metro hecha sables de luz, sobre espacio. Solo para /lab/sables. */
+@import "tailwindcss";
+
+@theme {
+  --color-void: #04060c;
+  --color-void-raised: #0b0f19;
+  --color-chalk: #eef2f8;
+  --color-dim: #a9b1bf;
+  --color-rail: #232937;
+  --color-jedi: #3da5ff;
+  --color-sith: #ff453a;
+  --color-core: #f5faff;
+
+  --font-sign: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-ignite: ignite 760ms var(--ease-out-expo) both;
+  --animate-twinkle: twinkle 4.5s ease-in-out infinite;
+
+  @keyframes ignite {
+    from {
+      transform: scale(var(--ignite-x, 1), var(--ignite-y, 1));
+    }
+  }
+  @keyframes twinkle {
+    50% {
+      opacity: 0.25;
+      transform: scale(0.6);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+    scrollbar-color: var(--color-rail) var(--color-void);
+  }
+  body {
+    @apply bg-void font-sign text-chalk antialiased;
+  }
+  ::selection {
+    @apply bg-jedi text-void;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    @apply rounded-sm outline-3 outline-offset-4 outline-jedi;
+  }
+}
+
+@utility font-condensed {
+  font-stretch: 72%;
+}
+
+/* Hoja del sable: núcleo casi blanco y halo del color de la hoja. --blade lo pone cada sable. */
+@utility saber-blade {
+  background: var(--color-core);
+  box-shadow:
+    0 0 2px 1px #fff,
+    0 0 7px 2px var(--blade),
+    0 0 18px 4px var(--blade),
+    0 0 44px 6px color-mix(in oklab, var(--blade) 45%, transparent);
+}
+
+/* Cielo: tres capas de estrellas con mosaicos de tamaño primo entre sí para que no se vea la repetición. */
+@utility starfield {
+  background-color: var(--color-void);
+  background-image:
+    radial-gradient(1.6px 1.6px at 37px 58px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 151px 112px, rgb(255 255 255 / 0.85), transparent),
+    radial-gradient(2px 2px at 262px 213px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 331px 38px, rgb(190 220 255 / 0.9), transparent),
+    radial-gradient(1.4px 1.4px at 84px 268px, rgb(255 255 255 / 0.8), transparent),
+    radial-gradient(1px 1px at 203px 337px, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 47px 512px, rgb(255 230 230 / 0.85), transparent),
+    radial-gradient(2.2px 2.2px at 388px 141px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 512px 433px, rgb(255 255 255 / 0.75), transparent),
+    radial-gradient(1px 1px at 289px 571px, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(1px 1px at 120px 640px, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(1.4px 1.4px at 700px 90px, rgb(200 225 255 / 0.85), transparent),
+    radial-gradient(1px 1px at 640px 520px, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(1.8px 1.8px at 860px 330px, #fff, transparent);
+  background-size:
+    397px 397px,
+    397px 397px,
+    397px 397px,
+    397px 397px,
+    397px 397px,
+    397px 397px,
+    613px 613px,
+    613px 613px,
+    613px 613px,
+    613px 613px,
+    613px 613px,
+    977px 977px,
+    977px 977px,
+    977px 977px;
+}

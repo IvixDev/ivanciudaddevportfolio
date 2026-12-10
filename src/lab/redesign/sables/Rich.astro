@@ -1,0 +1,10 @@
+---
+/** Como `ui/RichText` pero con el color de esta dirección: **texto** pasa a <strong> en tiza. */
+interface Props {
+  text: string;
+}
+
+const parts = Astro.props.text.split(/\*\*(.+?)\*\*/g);
+---
+
+{parts.map((part, i) => (i % 2 === 1 ? <strong class="font-semibold text-chalk">{part}</strong> : part))}

@@ -1,0 +1,44 @@
+---
+import IconDice from "@tabler/icons/outline/dice-5.svg";
+import { d20Facts } from "./copy";
+
+/**
+ * Tirada de d20: cada tirada enseña un dato real de Iván. Un 20 es crítico y lleva al contacto.
+ * Sin JS se ve el primer dato; el resultado se anuncia con aria-live.
+ */
+const email = "ivanciudad98@gmail.com";
+---
+
+<div class="rounded-lg border border-rail bg-void-raised p-6 md:p-8" data-d20 data-facts={JSON.stringify(d20Facts)}>
+  <div class="flex flex-wrap items-center gap-6">
+    <button
+      type="button"
+      data-d20-roll
+      class="inline-flex min-h-12 items-center gap-2 rounded-md bg-sith px-5 font-bold text-void hover:bg-chalk active:scale-[0.97] motion-reduce:active:scale-100"
+    >
+      <IconDice width={22} height={22} aria-hidden="true" />
+      Tira un d20
+    </button>
+    <p class="font-condensed text-6xl leading-none font-extrabold tabular-nums" aria-hidden="true" data-d20-number>—</p>
+  </div>
+  <p class="mt-5 min-h-[3.5em] max-w-[52ch] text-lg leading-snug" aria-live="polite" data-d20-fact>
+    {d20Facts[0]}
+  </p>
+  <a href={`mailto:${email}`} class="hidden font-semibold underline underline-offset-4 hover:text-jedi" data-d20-crit>¡Crítico! Escríbeme y lo celebramos</a>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-d20]")) {
+    const facts: string[] = JSON.parse(root.dataset.facts ?? "[]");
+    const button = root.querySelector<HTMLButtonElement>("[data-d20-roll]");
+    const number = root.querySelector<HTMLElement>("[data-d20-number]");
+    const fact = root.querySelector<HTMLElement>("[data-d20-fact]");
+    const crit = root.querySelector<HTMLElement>("[data-d20-crit]");
+    button?.addEventListener("click", () => {
+      const roll = 1 + Math.floor(Math.random() * 20);
+      if (number) number.textContent = String(roll);
+      if (fact) fact.textContent = `Has sacado un ${roll}. ${facts[roll % facts.length]}`;
+      crit?.classList.toggle("hidden", roll !== 20);
+    });
+  }
+</script>

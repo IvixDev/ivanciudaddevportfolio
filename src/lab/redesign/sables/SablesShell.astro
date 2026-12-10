@@ -1,0 +1,64 @@
+---
+import LabDoc from "../LabDoc.astro";
+import { getMessages } from "../../../i18n/utils";
+import { githubUrl, linkedinUrl } from "../links";
+import "./sables.css";
+
+/** Cabecera, pie y documento compartidos por las cuatro páginas de la dirección B3. */
+interface Props {
+  title: string;
+  description: string;
+  current: "home" | "projects" | "career" | "about";
+}
+
+const { title, description, current } = Astro.props;
+const m = getMessages("es");
+const email = m.common.email_address;
+const fonts = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap";
+const pages = [
+  { id: "projects", label: m.header.projects, href: "/lab/sables/proyectos" },
+  { id: "career", label: m.header.career, href: "/lab/sables/trayectoria" },
+  { id: "about", label: m.header.about, href: "/lab/sables/sobre-mi" },
+] as const;
+---
+
+<LabDoc title={title} description={description} fontsHref={fonts} bodyClass="starfield">
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:bg-chalk focus:px-4 focus:py-2 focus:text-void">{m.a11y.skip_to_content}</a>
+  <header class="border-b border-rail">
+    <div class="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-8 gap-y-1 px-5 py-3 md:px-10">
+      <a href="/lab/sables" class="inline-flex min-h-11 items-center font-condensed text-xl font-extrabold" aria-current={current === "home" ? "page" : undefined}>Iván Ciudad</a>
+      <nav aria-label={m.a11y.main_nav}>
+        <ul class="flex flex-wrap gap-x-6 text-[15px] font-semibold">
+          {pages.map((page) => (
+            <li>
+              <a
+                class:list={["inline-flex min-h-11 items-center underline-offset-[6px] hover:text-jedi", current === page.id && "underline decoration-jedi decoration-2"]}
+                href={page.href}
+                aria-current={current === page.id ? "page" : undefined}
+              >
+                {page.label}
+              </a>
+            </li>
+          ))}
+          <li><a class="inline-flex min-h-11 items-center hover:text-jedi" href="/en" lang="en">EN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <slot />
+  </main>
+
+  <footer class="mt-24 border-t border-rail">
+    <div class="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 md:px-10">
+      <p class="text-sm text-dim">© 2026 Iván Ciudad Espinar</p>
+      <ul class="flex flex-wrap gap-x-6 font-semibold">
+        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-jedi" href={`mailto:${email}`}>{email}</a></li>
+        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-jedi" href={linkedinUrl}>LinkedIn</a></li>
+        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-jedi" href={githubUrl}>GitHub</a></li>
+        <li><a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-jedi" href={m.career.cv_url}>CV (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</LabDoc>

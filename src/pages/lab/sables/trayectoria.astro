@@ -1,0 +1,136 @@
+---
+import { Image } from "astro:assets";
+import SablesShell from "../../../lab/redesign/sables/SablesShell.astro";
+import SaberLine from "../../../lab/redesign/sables/SaberLine.astro";
+import SectionHead from "../../../lab/redesign/sables/SectionHead.astro";
+import { aiJourney, aiLinks, companyPhases, currentWork, method, providers } from "../../../lab/redesign/sables/copy";
+import { getMessages } from "../../../i18n/utils";
+import { linkedinUrl } from "../../../lab/redesign/links";
+import suitImg from "../../../assets/trayectoria-profesional.webp";
+
+const m = getMessages("es");
+const { career, common } = m;
+const [orange, ...capgemini] = career.experiences;
+
+const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href: aiLinks.orca, external: true } : step));
+---
+
+<SablesShell
+  current="career"
+  title="Trayectoria y CV · Iván Ciudad Espinar"
+  description="Trayectoria de Iván Ciudad Espinar: Capgemini y MasMovil, hoy Orange; cómo construye software con agentes de IA (Claude, Gemini, GPT), estudios, stack y CV en PDF."
+>
+  <section class="mx-auto grid max-w-[1320px] gap-10 px-5 pt-10 md:px-10 md:pt-16 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      <h1 class="font-condensed text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] font-extrabold">Trayectoria</h1>
+      <p class="mt-6 max-w-[60ch] text-lg leading-relaxed text-dim md:text-xl">
+        Más de cuatro años en la misma tienda online, de MasMovil a Orange: del backend al frontend y a la plataforma. Hoy construyo con agentes de IA y con la mirada puesta en ser ingeniero de producto. Esta página hace de currículum.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={career.cv_url} class="inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{common.download_cv_pdf}</a>
+        <a href={linkedinUrl} class="inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void">{common.view_linkedin}</a>
+      </div>
+    </div>
+    <Image src={suitImg} alt={career.portrait_alt} widths={[320, 560]} sizes="(min-width: 1024px) 28vw, 60vw" loading="eager" class="aspect-[4/5] w-56 rounded-md object-cover lg:col-span-4 lg:w-full lg:max-w-80 lg:justify-self-end" />
+  </section>
+
+  <!-- Experiencia: la empresa manda -->
+  <section aria-labelledby="exp-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="exp-title" title={career.experience_title} />
+
+    <article class="mt-10 grid gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h3 class="font-condensed text-5xl leading-none font-extrabold md:text-6xl">Orange</h3>
+        <p class="mt-3 text-lg font-semibold">{orange.title}</p>
+        <p class="mt-1 text-dim tabular-nums">{orange.date}</p>
+      </div>
+      <div class="lg:col-span-8">
+        <p class="text-lg leading-relaxed text-dim">La misma empresa con tres nombres. Entré cuando era MasMovil y sigo en ella.</p>
+        <div class="mt-8">
+          <SaberLine label="Nombres de la empresa" color="jedi" stations={companyPhases} delayMs={150} />
+        </div>
+        <ul class="mt-10 grid gap-6 border-t border-rail pt-6 md:grid-cols-3">
+          {currentWork.map((item) => (
+            <li>
+              <h4 class="font-condensed text-2xl font-bold">{item.name}</h4>
+              <p class="mt-1.5 leading-snug text-dim">{item.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+
+    <article class="mt-16 grid gap-8 border-t border-rail pt-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h3 class="font-condensed text-5xl leading-none font-extrabold md:text-6xl">Capgemini</h3>
+        <p class="mt-3 text-dim tabular-nums">Feb 2022 — Oct 2024</p>
+      </div>
+      <ol class="grid gap-8 lg:col-span-8">
+        {capgemini.map((exp) => (
+          <li>
+            <p class="text-dim tabular-nums">{exp.date}</p>
+            <h4 class="mt-1 font-condensed text-2xl font-bold">{exp.title}</h4>
+            <p class="mt-2 max-w-[68ch] leading-relaxed text-dim">{exp.description}</p>
+          </li>
+        ))}
+      </ol>
+    </article>
+  </section>
+
+  <!-- Método y evolución: los dos sables -->
+  <section aria-labelledby="metodo" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="metodo" title="Cómo construyo con agentes" />
+    <div class="mt-6 grid gap-x-10 gap-y-6 text-lg leading-relaxed text-dim lg:grid-cols-2">
+      <p>
+        Usar agentes no es pedirle algo a un chat. Antes de que un agente escriba una línea, defino el producto: requisitos, viabilidad, tecnologías, proceso y arquitectura. Después preparo skills para cada tecnología y escribo especificaciones con el contexto del proyecto.
+      </p>
+      <p>
+        Trabajo con varios proveedores ({providers.join(", ")}) y reparto el trabajo según la dificultad: Fable u Opus para planificar lo complejo, Sonnet para implementar y Haiku para las tareas pequeñas. El objetivo es un buen producto gastando los tokens justos.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-16 lg:grid-cols-2">
+      <div>
+        <h3 class="font-condensed text-3xl font-bold">El método, paso a paso</h3>
+        <div class="mt-8">
+          <SaberLine label="Método de trabajo con agentes" color="sith" stations={method} vertical delayMs={150} />
+        </div>
+      </div>
+      <div>
+        <h3 class="font-condensed text-3xl font-bold">Cómo he llegado aquí</h3>
+        <div class="mt-8">
+          <SaberLine label="Evolución de mi trabajo con IA" color="jedi" stations={journey} vertical delayMs={350} />
+        </div>
+        <p class="mt-6 text-[15px] text-dim">
+          Harnesses que uso: Claude Code, <a class="underline underline-offset-4 hover:text-jedi" href={aiLinks.omp}>OMP</a> y OpenCode.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estudios y stack -->
+  <section aria-labelledby="edu-title" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="edu-title" title={career.education_title} />
+    <ul class="mt-8 grid gap-8 md:grid-cols-2">
+      {career.educations.map((edu) => (
+        <li>
+          <p class="text-dim tabular-nums">{edu.date} · {edu.institution}</p>
+          <h3 class="mt-1 font-condensed text-2xl font-bold">{edu.title}</h3>
+          <p class="mt-1.5 text-dim">{edu.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="stack-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="stack-title" title={career.stack_title} />
+    <dl class="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
+      {career.stack.map((group) => (
+        <div>
+          <dt class="font-condensed text-xl font-bold">{group.name}</dt>
+          <dd class="mt-1 leading-relaxed text-dim" translate="no">{group.items.join(" · ")}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</SablesShell>

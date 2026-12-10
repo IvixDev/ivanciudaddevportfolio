@@ -1,0 +1,117 @@
+---
+import { Image } from "astro:assets";
+import SablesShell from "../../../lab/redesign/sables/SablesShell.astro";
+import SaberLine from "../../../lab/redesign/sables/SaberLine.astro";
+import SectionHead from "../../../lab/redesign/sables/SectionHead.astro";
+import Stars from "../../../lab/redesign/sables/Stars.astro";
+import { hero, methodShort, providers, currentWork, projectOverrides } from "../../../lab/redesign/sables/copy";
+import { getMessages } from "../../../i18n/utils";
+import { getLocalizedProjects } from "../../../content/projects";
+import portraitImg from "../../../assets/ivan-ciudad-hero.webp";
+import japanImg from "../../../assets/ivan-japon.webp";
+import diceImg from "../../../assets/juegos-de-mesa-dados.webp";
+import legoImg from "../../../assets/legos.webp";
+
+const m = getMessages("es");
+const { home, common, career, about } = m;
+const email = common.email_address;
+const projects = getLocalizedProjects("es").map((project) => ({ ...project, ...projectOverrides[project.id] }));
+
+const companies = [
+  { name: "Capgemini", note: "2022 — 2024 · Prácticas de backend y consultoría para MasMovil." },
+  { name: "MasMovil", note: "Nov 2024 · Me contratan para seguir con la plataforma multimarca." },
+  { name: "MasOrange", note: "Tres meses después, nuevo nombre." },
+  { name: "Orange", note: "Desde septiembre de 2026, hasta hoy." },
+];
+
+const photos = [
+  { img: japanImg, alt: about.japan_alt, caption: home.about_photos.japan_caption },
+  { img: diceImg, alt: about.dice_alt, caption: home.about_photos.dice_caption },
+  { img: legoImg, alt: about.lego_alt, caption: home.about_photos.lego_caption },
+];
+---
+
+<SablesShell
+  current="home"
+  title="Iván Ciudad Espinar · AI Software Developer e Ingeniero Telemático"
+  description="Iván Ciudad Espinar, AI Software Developer e Ingeniero Telemático: aplicaciones completas con agentes de IA, más de cuatro años en la tienda online multimarca de MasMovil, hoy Orange, proyectos propios y lo que hace fuera del código."
+>
+  <!-- Hero -->
+  <section class="relative">
+    <Stars />
+    <div class="relative mx-auto max-w-[1320px] px-5 pt-10 md:px-10 md:pt-16">
+      <div class="flex flex-col-reverse gap-8 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-lg font-semibold text-dim">{hero.role}</p>
+          <h1 class="mt-3 max-w-[14ch] font-condensed text-[clamp(3rem,8.4vw,7.5rem)] leading-[0.9] font-extrabold tracking-[-0.01em]">{hero.title}</h1>
+        </div>
+        <Image src={portraitImg} alt={home.portrait_alt} widths={[208, 416]} sizes="(min-width: 768px) 208px, 112px" loading="eager" fetchpriority="high" class="size-28 rounded-full object-cover ring-2 ring-jedi/70 md:size-52" />
+      </div>
+      <p class="mt-8 max-w-[62ch] text-lg leading-relaxed text-dim md:text-xl">{hero.lead}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={`mailto:${email}`} class="inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{email}</a>
+        <a href={career.cv_url} class="inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void">{common.download_cv_pdf}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo trabajo: el sable rojo -->
+  <section aria-labelledby="method-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:mt-28 md:px-10">
+    <SectionHead id="method-title" title="Cómo construyo con agentes" href="/lab/sables/trayectoria#metodo" linkLabel="El método completo" />
+    <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-dim">
+      Primero producto y arquitectura; después, agentes. Trabajo con varios proveedores ({providers.join(", ")}) y elijo el modelo según lo difícil que sea cada paso.
+    </p>
+    <div class="mt-10">
+      <SaberLine label="Método de trabajo con agentes, resumido" color="sith" stations={methodShort} delayMs={200} />
+    </div>
+  </section>
+
+  <!-- Trayectoria: el sable azul con las empresas -->
+  <section aria-labelledby="career-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:mt-28 md:px-10">
+    <SectionHead id="career-title" title="Trayectoria" href="/lab/sables/trayectoria" linkLabel="Ver trayectoria y CV" />
+    <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-dim">{career.experience_intro}</p>
+    <div class="mt-10">
+      <SaberLine label="Empresas en las que he trabajado" color="jedi" stations={companies} delayMs={450} />
+    </div>
+    <ul class="mt-12 grid gap-6 border-t border-rail pt-8 md:grid-cols-3">
+      {currentWork.map((item) => (
+        <li>
+          <h3 class="font-condensed text-2xl font-bold">{item.name}</h3>
+          <p class="mt-1.5 leading-snug text-dim">{item.note}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Proyectos -->
+  <section aria-labelledby="projects-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:mt-28 md:px-10">
+    <SectionHead id="projects-title" title={home.projects_title} href="/lab/sables/proyectos" linkLabel={common.view_all_projects} />
+    <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {projects.map((project) => (
+        <li>
+          <a href={project.href} class="group block">
+            <Image src={project.image} alt="" widths={[320, 560]} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" class="aspect-[4/3] w-full rounded-md border border-rail object-cover object-top transition-[border-color] duration-200 group-hover:border-jedi" />
+            <h3 class="mt-3 font-condensed text-2xl font-bold group-hover:text-jedi">{project.title}</h3>
+            <p class="mt-1 text-[15px] leading-snug text-dim">{project.description_short}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Sobre mí -->
+  <section aria-labelledby="about-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:mt-28 md:px-10">
+    <SectionHead id="about-title" title={home.about_title} href="/lab/sables/sobre-mi" linkLabel={common.know_me_better} />
+    <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-dim">{home.about_text}</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+      {photos.map((photo) => (
+        <li>
+          <figure>
+            <Image src={photo.img} alt={photo.alt} widths={[360, 640]} sizes="(min-width: 640px) 30vw, 100vw" class="aspect-[4/3] w-full rounded-md object-cover" />
+            <figcaption class="mt-2 font-semibold">{photo.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+</SablesShell>
