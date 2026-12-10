@@ -10,7 +10,7 @@ const { stack } = getMessages(Astro.currentLocale).career;
     stack.map((group) => (
       <div
         class={[
-          "reveal flex flex-col gap-2.5 border-b border-line-subtle pb-4 tablet:rounded-[22px] tablet:border tablet:p-[22px] laptop:gap-3 laptop:rounded-card laptop:p-6",
+          "flex flex-col gap-2.5 border-b border-line-subtle pb-4 tablet:rounded-[22px] tablet:border tablet:p-[22px] laptop:gap-3 laptop:rounded-card laptop:p-6",
           "wide" in group && group.wide ? "col-span-full tablet:bg-surface" : "",
         ].join(" ")}
       >

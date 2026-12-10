@@ -17,14 +17,13 @@ interface Props {
 
 const { project, index, priority = false } = Astro.props;
 const m = getMessages(Astro.currentLocale);
-const number = String(index + 1).padStart(2, "0");
 ---
 
 <article
   data-project
   data-category={project.category}
   data-reverse={index % 2 === 1 ? "true" : "false"}
-  class="lift reveal flex flex-col overflow-hidden rounded-[24px] border border-line-subtle bg-surface tablet:rounded-card-lg laptop:flex-row laptop:data-[reverse=true]:flex-row-reverse"
+  class="flex flex-col overflow-hidden rounded-[24px] border border-line-subtle bg-surface tablet:rounded-card-lg laptop:flex-row laptop:data-[reverse=true]:flex-row-reverse"
 >
   <div class="relative aspect-[16/10] min-w-0 overflow-hidden bg-line-subtle tablet:aspect-[16/8] laptop:aspect-auto laptop:min-h-80 laptop:flex-[1_1_520px]">
     <Image
@@ -35,14 +34,13 @@ const number = String(index + 1).padStart(2, "0");
       loading={priority ? "eager" : "lazy"}
       fetchpriority={priority ? "high" : undefined}
       decoding={priority ? "sync" : "async"}
-      class="zoom absolute inset-0 size-full object-cover"
+      class="absolute inset-0 size-full object-cover"
     />
   </div>
   <div class="flex min-w-0 flex-col gap-3 p-5 tablet:gap-3.5 tablet:px-8 tablet:pt-7 tablet:pb-8 laptop:flex-[1_1_380px] laptop:gap-4 laptop:p-[clamp(24px,3vw,44px)]">
-    <div class="flex items-center justify-between gap-3 font-mono text-xs tablet:text-[13px]">
-      <span class="text-brand" data-project-number aria-hidden="true">{number}</span>
-      <span class="rounded-full border border-line-strong px-2.5 py-1 text-muted">{m.projects.categories[project.category]}</span>
-    </div>
+    <p class="self-start rounded-full border border-line-strong px-2.5 py-1 text-[13px] text-muted">
+      {m.projects.categories[project.category]}
+    </p>
     <h2 class="font-display text-[26px] leading-[1.1] font-bold text-fg tablet:text-[32px] tablet:tracking-[-0.02em] laptop:text-4xl">
       {project.title}
     </h2>
