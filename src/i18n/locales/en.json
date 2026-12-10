@@ -53,7 +53,7 @@
         "about_title": "Dice, LEGO and hand-built PCs",
         "about_text": "I started in high school with a Scratch game and a grade calculator. Today I unwind with World of Warcraft, tabletop role-playing, Star Wars LEGO and lots of metal.",
         "hero_title": "Hi, I'm Iván. I build software with AI agents.",
-        "hero_lead": "Telematics Engineer and AI Software Developer at Orange. I have worked with AI almost from the start, from the first autocomplete to today’s agents. I design and build complete applications, from product requirements to production, with agents at the centre of the process. I have spent more than four years on Orange’s online store, home to 11 brands.",
+        "hero_lead": "Telematics Engineer and AI Software Developer at Orange. I design and build complete applications, from product requirements to production, with agents at the centre of the process. I have spent more than four years on Orange’s online store, home to 11 brands.",
         "method_title": "How I build with agents",
         "method_link": "The full method",
         "method_text": "I think through the product and the architecture first; the agents come in after that. I work with several providers ({providers}) and pick the model by how hard each step is.",
