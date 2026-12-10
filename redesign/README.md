@@ -74,6 +74,15 @@ Screens: `screens/a-desktop.png`, `screens/a-desktop-fold.png`, `screens/a-mobil
 
 Screens: `screens/b-desktop.png`, `screens/b-desktop-fold.png`, `screens/b-mobile.png`, `screens/b-mobile-fold.png`
 
+### B variants after Iván's colour input
+
+Iván's favourite colours are the blue and purple of the current site, and he likes Star Wars (the blue and red of lightsabers, a space theme). The structure stays the same; the variants only swap tokens. `src/lab/redesign/b/BPage.astro` takes a `theme` prop, and `b.css` overrides the tokens on `<body>`.
+
+- **B2 · azul y morado** (`/lab/redesign/b-azul-morado`): the current navy `#0B1120`, cyan `#22D3EE` for L1 (platform) and violet `#A78BFA` for L2 (agent), on a static starfield. The audit flagged cyan + violet on navy as the archetypal "AI dark theme" (G14). Here each colour names one line, so they carry meaning instead of decorating. The risk is that it still reads closest to the current look.
+- **B3 · sables de luz** (`/lab/redesign/b-sables`): deep space `#05070D`, a static starfield, lightsaber blue `#4DB2FF` for the platform and lightsaber red `#FF4D4D` for the agent. Only the rails and stations get the lightsaber treatment: a near-white core with a halo in the blade's colour. No logos, lettering or recognisable franchise elements, just the colour and the space ambience. The glow goes against the audit's "no glow" rule, but it is the brief's own request and appears on the lines only, never on cards or text.
+
+Screens: `screens/b-azul-morado-{desktop,mobile}{,-fold}.png`, `screens/b-sables-{desktop,mobile}{,-fold}.png`
+
 ---
 
 ## C · Lámina

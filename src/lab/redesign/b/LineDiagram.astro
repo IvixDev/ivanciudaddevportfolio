@@ -17,7 +17,9 @@ interface Props {
 }
 
 const { stations, color, label, vertical = false } = Astro.props;
-const rail = color === "l1" ? "bg-l1" : "bg-l2";
+// El raíl y su brillo salen de variables del tema: en "sabers" el núcleo es blanco y brilla como un sable.
+const rail = color === "l1" ? "bg-(--rail-l1) shadow-(--glow-l1)" : "bg-(--rail-l2) shadow-(--glow-l2)";
+const glow = color === "l1" ? "shadow-(--glow-l1)" : "shadow-(--glow-l2)";
 const ring = color === "l1" ? "border-l1" : "border-l2";
 const h = (cls: string) => (vertical ? "" : cls);
 ---
@@ -38,7 +40,7 @@ const h = (cls: string) => (vertical ? "" : cls);
           />
           <span
             aria-hidden="true"
-            class:list={["absolute top-0 left-0 size-7 rounded-full border-[6px] bg-ground", terminus && "bg-chalk", ring]}
+            class:list={["absolute top-0 left-0 size-7 rounded-full border-[6px] bg-ground", terminus && "bg-chalk", ring, glow]}
           />
           <p class="font-condensed text-2xl leading-tight font-bold md:text-[1.75rem]">
             {station.href ? (

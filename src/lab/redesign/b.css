@@ -40,3 +40,65 @@
 @utility font-condensed {
   font-stretch: 72%;
 }
+
+/* Paletas de la dirección B. Los tokens se sobrescriben en <body>; las utilidades leen var(--color-*). */
+@layer base {
+  body {
+    --rail-l1: var(--color-l1);
+    --rail-l2: var(--color-l2);
+    --glow-l1: 0 0 #0000;
+    --glow-l2: 0 0 #0000;
+  }
+
+  /* B2: el cian y el violeta de la web actual, cada uno con un significado (plataforma / agente). */
+  body.theme-nebula {
+    --color-ground: #0b1120;
+    --color-ground-raised: #121a2b;
+    --color-chalk: #e8ecf4;
+    --color-dim: #a3aec2;
+    --color-rail: #2a3654;
+    --color-l1: #22d3ee;
+    --color-l2: #a78bfa;
+  }
+
+  /* B3: sables de luz. Núcleo casi blanco y halo del color de la hoja, solo en las líneas. */
+  body.theme-sabers {
+    --color-ground: #05070d;
+    --color-ground-raised: #0d111b;
+    --color-chalk: #eef2f8;
+    --color-dim: #a9b1bf;
+    --color-rail: #262b36;
+    --color-l1: #4db2ff;
+    --color-l2: #ff4d4d;
+    --rail-l1: #e6f4ff;
+    --rail-l2: #ffe9e9;
+    --glow-l1: 0 0 3px 1px #4db2ff, 0 0 16px 2px rgb(77 178 255 / 0.6);
+    --glow-l2: 0 0 3px 1px #ff4d4d, 0 0 16px 2px rgb(255 77 77 / 0.6);
+  }
+}
+
+/* Campo de estrellas estático: puntos sueltos en dos mosaicos de tamaño distinto para que no se note la repetición. */
+@utility starfield {
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(1px 1px at 151px 97px, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 262px 213px, rgb(255 255 255 / 0.8), transparent),
+    radial-gradient(1px 1px at 331px 38px, rgb(255 255 255 / 0.4), transparent),
+    radial-gradient(1px 1px at 84px 268px, rgb(255 255 255 / 0.55), transparent),
+    radial-gradient(1px 1px at 203px 337px, rgb(255 255 255 / 0.35), transparent),
+    radial-gradient(1px 1px at 47px 512px, rgb(255 255 255 / 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 388px 141px, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(1px 1px at 512px 433px, rgb(255 255 255 / 0.4), transparent),
+    radial-gradient(1px 1px at 289px 571px, rgb(255 255 255 / 0.45), transparent);
+  background-size:
+    380px 380px,
+    380px 380px,
+    380px 380px,
+    380px 380px,
+    380px 380px,
+    380px 380px,
+    610px 610px,
+    610px 610px,
+    610px 610px,
+    610px 610px;
+}
