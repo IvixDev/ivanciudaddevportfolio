@@ -1,20 +1,25 @@
 ---
+import ShipBlack from "./ShipBlack.astro";
+import ShipWhite from "./ShipWhite.astro";
+
 /**
  * Franja bajo el hero, a todo el ancho de la pantalla: una persecución en bucle entre dos naves de diseño propio.
- * Ida: la blanca huye de izquierda a derecha haciendo eses y la negra la persigue disparando en rojo.
+ * Ida: la blanca huye de izquierda a derecha y la negra la persigue disparando en rojo.
  * Vuelta, un poco después: la negra huye de derecha a izquierda y la blanca la persigue disparando en verde.
- * La que persigue va justo una S (1.4 s) por detrás por la misma trayectoria, así que siempre está a la altura
- * de la otra. Dispara dos tiros en cada extremo de la S, apuntando a donde está la otra; mientras el tiro vuela,
- * la otra se aparta hacia el centro y el tiro pasa rozando por donde estaba: esquiva.
  *
- * Tiempos (ver `chase-*`, `armed-*`, `weave`, `bank` y `shot` en sables.css): bucle de 11.2 s, S de 1.4 s.
- * Las dos naves llevan la S en fase; la inclinación (`bank`) va un cuarto de S adelantada (-0.35 s).
- * `armed-*` deja ver solo los tiros de quien persigue en su turno.
+ * Vuelan recto y esquivan de golpe al otro carril. Primero esquiva la de delante y 0.3 s después la de detrás,
+ * que la sigue. La de detrás dispara dos tiros mientras aún comparten carril; la de delante se aparta y los tiros
+ * pasan por donde estaba.
+ *
+ * Cada pasada es una copia propia de cada nave (cuatro en total), así el papel de delante o detrás no depende
+ * de la otra pasada. Tiempos (ver `pass-*`, `armed-*`, `weave`, `bank` y `shot` en sables.css): bucle de 10.4 s;
+ * ciclo de carriles de 2.4 s (recto 0.84 s, esquiva 0.36 s, recto, esquiva). Tiros a 0.72 s y 0.84 s de cada
+ * carril de la de delante (y 1.2 s después en el otro carril). `armed-*` solo deja ver los tiros durante la pasada.
  * Sin botón de pausa por decisión de Iván: no cumple WCAG 2.2.2 (movimiento de más de 5 s); ver README.
- * Se para fuera de pantalla y con prefers-reduced-motion es un fotograma quieto.
- * Tamaños: --ship es el ancho de cada nave y --amp la altura de la S; la franja mide lo justo para los dos.
+ * Se para fuera de pantalla y con prefers-reduced-motion es un fotograma quieto de la ida.
+ * Tamaños: --ship es el ancho de cada nave y --amp la mitad de la distancia entre carriles.
  */
-// --mid es la altura del morro dentro de cada nave (la negra es más alta que ancha en proporción).
+// --mid es la altura del morro dentro de cada nave (la negra es más alta en proporción).
 const top = "calc(var(--mid) - var(--amp) - 2px)";
 const bottom = "calc(var(--mid) + var(--amp) - 2px)";
 const shots = [
@@ -23,6 +28,21 @@ const shots = [
   ["1.92s", bottom],
   ["2.04s", bottom],
 ] as const;
+const lag = "0.3s";
+
+const passes = [
+  // Ida: delante la blanca, detrás la negra.
+  { ship: "white", pass: "animate-pass-a-lead", lag: "0s", still: "motion-reduce:translate-x-[62cqw]", lane: "motion-reduce:translate-y-(--amp)" },
+  { ship: "black", pass: "animate-pass-a-chase", lag, armed: "animate-armed-a", still: "motion-reduce:translate-x-[28cqw]", lane: "motion-reduce:-translate-y-(--amp)" },
+  // Vuelta: delante la negra, detrás la blanca. Sin fotograma quieto.
+  { ship: "black", pass: "animate-pass-b-lead", lag: "0s" },
+  { ship: "white", pass: "animate-pass-b-chase", lag, armed: "animate-armed-b" },
+] as const;
+
+const shipBox = {
+  white: { box: "w-(--ship) [--mid:calc(var(--ship)/4)] [--muzzle:calc(var(--ship)-0.5rem)]", bolt: "var(--color-bolt-green)" },
+  black: { box: "w-[calc(var(--ship)*0.75)] [--mid:calc(var(--ship)*0.375)] [--muzzle:calc(var(--ship)*0.54)]", bolt: "var(--color-sith)" },
+};
 const shotClass =
   "saber-blade absolute left-(--muzzle) h-1 w-[clamp(3rem,10cqw,10rem)] origin-left rounded-full opacity-0 animate-shot motion-reduce:animate-none";
 ---
@@ -35,88 +55,34 @@ const shotClass =
     aria-hidden="true"
     class="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
   >
-    <!-- Nave negra: cabina redonda entre dos alas planas en ángulo (guiño, no copia de ninguna nave real) -->
-    <div class="absolute top-[calc(50%-var(--mid))] left-0 w-[calc(var(--ship)*0.75)] [--mid:calc(var(--ship)*0.375)] [--muzzle:calc(var(--ship)*0.54)] animate-chase-black motion-reduce:translate-x-[28cqw] motion-reduce:animate-none">
-      <div class="animate-armed-black motion-reduce:animate-none">
-        {
-          shots.map(([delay, y], i) => (
-            <span
-              class:list={[shotClass, i === 0 ? "motion-reduce:translate-x-[22cqw] motion-reduce:opacity-100" : "motion-reduce:hidden"]}
-              style={`--blade: var(--color-sith); top: ${y}; animation-delay: ${delay}`}
-            />
-          ))
-        }
-      </div>
-      <div class="animate-weave motion-reduce:-translate-y-(--amp) motion-reduce:animate-none">
-        <div class="animate-bank motion-reduce:animate-none">
-        <svg viewBox="30 0 60 60" class="w-full" fill="none">
-          <defs>
-            <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
-              <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
-            </filter>
-          </defs>
-          <!-- Dos alas planas en ángulo, unidas a la cabina por un mástil -->
-          <rect x="56" y="10" width="8" height="40" fill="#15181e"></rect>
-          <polygon points="38,2 86,2 76,12 46,12" fill="#07080b" stroke="#4a515d" stroke-width="1.5" stroke-linejoin="round"></polygon>
-          <polygon points="46,48 76,48 86,58 38,58" fill="#07080b" stroke="#4a515d" stroke-width="1.5" stroke-linejoin="round"></polygon>
-          <line x1="50" y1="7" x2="72" y2="7" stroke="#2a2f38" stroke-width="1.5"></line>
-          <line x1="50" y1="53" x2="72" y2="53" stroke="#2a2f38" stroke-width="1.5"></line>
-          <!-- Cabina redonda con la ventana roja; los motores, detrás -->
-          <circle cx="60" cy="30" r="13" fill="#07080b" stroke="#4a515d" stroke-width="1.5"></circle>
-          <circle cx="64" cy="30" r="5.5" fill="#15181e" stroke="var(--color-sith)" stroke-width="1.5"></circle>
-          <circle cx="46" cy="26" r="2.5" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter="url(#glow-red)"></circle>
-          <circle cx="46" cy="34" r="2.5" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter="url(#glow-red)"></circle>
-        </svg>
+    {
+      passes.map((p, i) => (
+        <div
+          class:list={[
+            "absolute top-[calc(50%-var(--mid))] left-0",
+            shipBox[p.ship].box,
+            p.pass,
+            "still" in p ? [p.still, "motion-reduce:animate-none"] : "motion-reduce:hidden",
+          ]}
+        >
+          {"armed" in p && (
+            <div class:list={[p.armed, "motion-reduce:animate-none"]}>
+              {shots.map(([delay, y], n) => (
+                <span
+                  class:list={[shotClass, n === 0 && "still" in p ? "motion-reduce:translate-x-[22cqw] motion-reduce:opacity-100" : "motion-reduce:hidden"]}
+                  style={`--blade: ${shipBox[p.ship].bolt}; top: ${y}; animation-delay: ${delay}`}
+                />
+              ))}
+            </div>
+          )}
+          <div class:list={["animate-weave motion-reduce:animate-none", "lane" in p && p.lane]} style={`animation-delay: ${p.lag}`}>
+            <div class="animate-bank motion-reduce:animate-none" style={`animation-delay: ${p.lag}`}>
+              {p.ship === "white" ? <ShipWhite glowId={`glow-white-${i}`} /> : <ShipBlack glowId={`glow-black-${i}`} />}
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-
-    <!-- Nave blanca: alas abiertas en X con cañones en las puntas (guiño, no copia de ninguna nave real) -->
-    <div class="absolute top-[calc(50%-var(--mid))] left-0 w-(--ship) [--mid:calc(var(--ship)/4)] [--muzzle:calc(var(--ship)-0.5rem)] animate-chase-white motion-reduce:translate-x-[62cqw] motion-reduce:animate-none">
-      <div class="animate-armed-white motion-reduce:hidden">
-        {
-          shots.map(([delay, y]) => (
-            <span class={shotClass} style={`--blade: var(--color-bolt-green); top: ${y}; animation-delay: ${delay}`} />
-          ))
-        }
-      </div>
-      <div class="animate-weave motion-reduce:translate-y-(--amp) motion-reduce:animate-none">
-        <div class="animate-bank motion-reduce:animate-none">
-        <svg viewBox="0 0 120 60" class="w-full" fill="none">
-          <defs>
-            <filter id="glow-xw" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
-              <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
-            </filter>
-          </defs>
-          <!-- Cuatro alas abiertas en X: el par lejano, más oscuro y más abierto; el cercano, claro. Cada punta lleva su cañón. Detalles en rojo; dispara en verde. -->
-          <polygon points="44,27 28,3 38,3 60,27" fill="#9aa2ae"></polygon>
-          <polygon points="44,33 28,57 38,57 60,33" fill="#9aa2ae"></polygon>
-          <rect x="28" y="1.5" width="42" height="2" rx="1" fill="#7d8592"></rect>
-          <rect x="28" y="56.5" width="42" height="2" rx="1" fill="#7d8592"></rect>
-          <polygon points="50,26 40,12 52,12 70,26" fill="#e4e8ee"></polygon>
-          <polygon points="50,34 40,48 52,48 70,34" fill="#e4e8ee"></polygon>
-          <!-- Franjas rojas en las alas cercanas -->
-          <polygon points="45,19 43,16 55,16 58,19" fill="var(--color-sith)"></polygon>
-          <polygon points="45,41 43,44 55,44 58,41" fill="var(--color-sith)"></polygon>
-          <rect x="40" y="10.5" width="46" height="2" rx="1" fill="#c3cad4"></rect>
-          <rect x="40" y="47.5" width="46" height="2" rx="1" fill="#c3cad4"></rect>
-          <rect x="84" y="10.5" width="4" height="2" rx="1" fill="var(--color-sith)"></rect>
-          <rect x="84" y="47.5" width="4" height="2" rx="1" fill="var(--color-sith)"></rect>
-          <!-- Motores en la raíz de las alas -->
-          <rect x="38" y="21.5" width="18" height="5" rx="2.5" fill="#c3cad4"></rect>
-          <rect x="38" y="33.5" width="18" height="5" rx="2.5" fill="#c3cad4"></rect>
-          <circle cx="38" cy="24" r="2.6" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter="url(#glow-xw)"></circle>
-          <circle cx="38" cy="36" r="2.6" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter="url(#glow-xw)"></circle>
-          <!-- Fuselaje largo y estrecho con la cabina atrás -->
-          <polygon points="40,30 50,26 102,28.5 120,30 102,31.5 50,34" fill="#f8fafc"></polygon>
-          <rect x="56" y="29" width="36" height="2" fill="#c3cad4"></rect>
-          <ellipse cx="62" cy="28" rx="7" ry="2.6" fill="#1f242d"></ellipse>
-        </svg>
-        </div>
-      </div>
-    </div>
+      ))
+    }
   </div>
 </div>
 
