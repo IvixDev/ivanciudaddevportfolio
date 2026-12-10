@@ -33,7 +33,7 @@ motion:
 
 ## Overview
 
-The site is a night sky. Every page sits on a fixed starfield (`starfield`) in `void`. Two lightsabers carry the story:
+The site is a night sky. Every page sits on a fixed starfield (`starfield`, one fixed 100lvh layer that never scrolls) in `void`. Two lightsabers carry the story:
 
 - **Blue (`jedi`)** for career and orientation.
 - **Red (`sith`)** for method and play.
@@ -109,11 +109,12 @@ One family, Archivo Variable, self-hosted from `@fontsource-variable/archivo` (`
 
 - **Curve:** `--ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1)` for UI motion. Hover glows use `ease` over 200ms (`glow-ease`).
 - **Hero entrance:** `enter` on the `h1`, the lead and the actions, with a 60ms stagger.
-- **Sections as an opening crawl:** with scroll-driven animations (`animation-timeline: view()`), each section tilts in (`rotateX`) as it enters and recedes as it leaves.
-  - Ranges are capped (`entry 0% entry min(55vh, 100%)`) so the last sections settle.
+- **Content as an opening crawl:** with scroll-driven animations (`animation-timeline: view()`), each block (headings, paragraphs, images, cards, leaf list items) tilts in gently (22°, 3rem) as it enters and recedes as it leaves, so something is always moving while scrolling.
+  - Entry ends 12vh after the block is fully in, so the last blocks settle above the footer; exit starts 12vh before the top edge.
+  - Content inside cards and the d20 moves with its box.
   - Headings keep `scroll-margin-top: 6rem`.
 - **Sabers:** each blade ignites the first time it enters the screen.
-- **Page changes:** a cross-document view transition jumps through hyperspace. The old page zooms out and brightens, the new one arrives from the back, and the `pagereveal` overlay in `Layout.astro` streaks white and blue stars for 1.1s.
+- **Page changes:** a cross-document view transition jumps through hyperspace. The old page zooms out and brightens, the new one arrives from the back, and the `pagereveal` overlay in `Layout.astro` streaks white and blue stars for 0.85s, kept moderate.
 - **Documented exceptions to "no infinite loops":**
   - the ship chase under the home hero, with no pause button by the owner's decision (it does not meet WCAG 2.2.2);
   - a few twinkling stars.
