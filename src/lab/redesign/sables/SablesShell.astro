@@ -66,4 +66,21 @@ const pages = [
       </ul>
     </div>
   </footer>
+
+  <!-- Salto al hiperespacio al llegar desde otra página de /lab/sables (transición de vista entre documentos). -->
+  <div data-hyperspace aria-hidden="true" class="hyperspace pointer-events-none fixed inset-0 z-50 opacity-0"></div>
+  <script is:inline>
+    // pagereveal solo trae viewTransition si la navegación usa la transición (no con movimiento reducido ni en Firefox).
+    addEventListener("pagereveal", (event) => {
+      if (!event.viewTransition) return;
+      document.querySelector("[data-hyperspace]")?.animate(
+        [
+          { opacity: 0, transform: "scale(0.35)" },
+          { opacity: 1, offset: 0.3 },
+          { opacity: 0, transform: "scale(2.6)" },
+        ],
+        { duration: 750, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+      );
+    });
+  </script>
 </LabDoc>

@@ -5,14 +5,15 @@
   --color-void: #04060c;
   --color-void-raised: #0b0f19;
   --color-chalk: #eef2f8;
-  --color-dim: #a9b1bf;
+  /* Arena apagada para datos secundarios (fechas, notas, etiquetas): ~6:1 sobre void. */
+  --color-dim: #9e8e66;
   --color-rail: #232937;
   --color-jedi: #3da5ff;
   --color-sith: #ff453a;
   --color-core: #f5faff;
   --color-bolt-green: #4be37f;
-  /* Texto corrido: más claro que dim para separar lo que se lee de los datos secundarios. */
-  --color-body: #c9d0db;
+  /* Texto corrido en arena clara, de la familia del amarillo de los títulos: ~11:1 sobre void. */
+  --color-body: #d9c9a0;
   /* Amarillo de los títulos: guiño propio al texto de apertura de las películas. */
   --color-crawl: #ffd23f;
 
@@ -315,8 +316,12 @@
   h2[id] {
     scroll-margin-top: 6rem;
   }
+  /* Foco de teclado como una hoja de sable: borde de núcleo claro y resplandor azul. */
   :focus-visible {
-    @apply rounded-sm outline-3 outline-offset-4 outline-jedi;
+    @apply rounded-sm outline-2 outline-offset-4 outline-core;
+    box-shadow:
+      0 0 0 6px color-mix(in oklab, var(--color-jedi) 55%, transparent),
+      0 0 22px 8px color-mix(in oklab, var(--color-jedi) 45%, transparent);
   }
 }
 
@@ -368,26 +373,43 @@
   }
 }
 
-/* Títulos en amarillo: guiño propio al texto de apertura de las películas. */
+/* Títulos en amarillo: guiño propio al texto de apertura de las películas. Encima, «Episodio» con su número
+   romano, contado por página. El texto del contador se oculta a lectores de pantalla (texto alternativo vacío). */
+main {
+  counter-reset: episode;
+}
 @utility title-crawl {
   color: var(--color-crawl);
+  counter-increment: episode;
+  &::before {
+    content: "Episodio " counter(episode, upper-roman) / "";
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-stretch: 100%;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-dim);
+  }
 }
 
 /* Secciones al hacer scroll, como el texto de las películas: cada sección entra inclinada desde abajo y,
    cuando ya casi ha salido por arriba, se inclina y se aleja. Solo en los bordes de la pantalla: mientras
-   se lee, la sección está recta y quieta (la entrada acaba a 35vh del borde de abajo; la salida empieza
-   cuando su final está a 35vh del borde de arriba). Atado al scroll, sin JS. Sin soporte (Firefox) o con
+   se lee, la sección está recta y quieta (la entrada dura los primeros 55vh de scroll; la salida empieza
+   cuando su final está a 45vh del borde de arriba). Atado al scroll, sin JS. Sin soporte (Firefox) o con
    movimiento reducido las secciones están quietas. Los héroes (secciones sin aria-labelledby) no se mueven. */
 @keyframes section-crawl-in {
   from {
     opacity: 0;
-    transform: perspective(60rem) rotateX(22deg) translateY(5rem);
+    transform: perspective(50rem) rotateX(40deg) translateY(10rem) scale(0.92);
   }
 }
 @keyframes section-crawl-out {
   to {
     opacity: 0;
-    transform: perspective(60rem) rotateX(22deg) translateY(-3rem) scale(0.9);
+    transform: perspective(50rem) rotateX(40deg) translateY(-6rem) scale(0.8);
   }
 }
 @supports (animation-timeline: view()) {
@@ -399,8 +421,64 @@
         section-crawl-out linear forwards;
       animation-timeline: view(), view();
       animation-range:
-        entry 0% entry 35vh,
-        exit calc(100% - 35vh) exit 100%;
+        entry 0% entry 55vh,
+        exit calc(100% - 45vh) exit 100%;
+    }
+  }
+}
+
+/* Hiperespacio entre páginas de /lab/sables: la página que sale se acerca y se apaga, la que entra llega
+   desde el fondo y las estrellas se estiran en rayas (capa [data-hyperspace] de SablesShell). Solo con
+   movimiento permitido; donde no hay transiciones entre documentos (Firefox) la navegación es normal. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root) {
+  animation: hyper-out 320ms cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+::view-transition-new(root) {
+  animation: hyper-in 520ms var(--ease-out-expo) 120ms both;
+}
+@keyframes hyper-out {
+  to {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+@keyframes hyper-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+.hyperspace {
+  background:
+    repeating-conic-gradient(from 3deg at 50% 50%, rgb(245 250 255 / 0.85) 0deg 0.35deg, transparent 0.35deg 7.3deg),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgb(61 165 255 / 0.7) 0deg 0.25deg, transparent 0.25deg 4.1deg);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 0 6%, black 40%, transparent 75%);
+}
+
+/* Proyectos como hologramas al pasar el ratón: tinte azul y líneas de barrido sobre la captura.
+   Solo con ratón (en táctil el hover se queda pegado). */
+@utility holo {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      repeating-linear-gradient(to bottom, rgb(61 165 255 / 0.28) 0 1px, transparent 1px 4px),
+      linear-gradient(to bottom, rgb(61 165 255 / 0.25), rgb(61 165 255 / 0.1));
+    mix-blend-mode: screen;
+    transition: opacity 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :where(.group):hover &::after {
+      opacity: 1;
     }
   }
 }
