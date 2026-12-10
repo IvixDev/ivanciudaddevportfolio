@@ -3,12 +3,13 @@
  * Franja bajo el hero, a todo el ancho de la pantalla: una persecución en bucle entre dos naves de diseño propio.
  * Ida: la blanca huye de izquierda a derecha haciendo eses y la negra la persigue disparando en rojo.
  * Vuelta, un poco después: la negra huye de derecha a izquierda y la blanca la persigue disparando en verde.
- * La que persigue va 1 s por detrás por la misma trayectoria y dispara dos tiros en cada extremo de la S;
- * cuando llegan, la otra ya está en el extremo contrario: siempre esquiva.
+ * La que persigue va justo una S (1.4 s) por detrás por la misma trayectoria, así que siempre está a la altura
+ * de la otra. Dispara dos tiros en cada extremo de la S, apuntando a donde está la otra; mientras el tiro vuela,
+ * la otra se aparta hacia el centro y el tiro pasa rozando por donde estaba: esquiva.
  *
- * Tiempos (ver `chase-*`, `armed-*`, `weave` y `shot` en sables.css): bucle de 12 s, S de 2 s.
- * La S de la blanca empieza en 0 s y la de la negra en -1 s; los tiros salen en los extremos de quien persigue
- * (`armed-*` deja ver solo los de esa nave en su turno).
+ * Tiempos (ver `chase-*`, `armed-*`, `weave`, `bank` y `shot` en sables.css): bucle de 11.2 s, S de 1.4 s.
+ * Las dos naves llevan la S en fase; la inclinación (`bank`) va un cuarto de S adelantada (-0.35 s).
+ * `armed-*` deja ver solo los tiros de quien persigue en su turno.
  * Sin botón de pausa por decisión de Iván: no cumple WCAG 2.2.2 (movimiento de más de 5 s); ver README.
  * Se para fuera de pantalla y con prefers-reduced-motion es un fotograma quieto.
  * Tamaños: --ship es el ancho de cada nave y --amp la altura de la S; la franja mide lo justo para los dos.
@@ -16,17 +17,19 @@
 // --mid es la altura del morro dentro de cada nave (la negra es más alta que ancha en proporción).
 const top = "calc(var(--mid) - var(--amp) - 2px)";
 const bottom = "calc(var(--mid) + var(--amp) - 2px)";
-const ships = {
-  black: { weave: "-1s", bolt: "var(--color-sith)", shots: [["-1s", top], ["-0.85s", top], ["0s", bottom], ["0.15s", bottom]] },
-  white: { weave: "0s", bolt: "var(--color-bolt-green)", shots: [["0s", top], ["0.15s", top], ["-1s", bottom], ["-0.85s", bottom]] },
-} as const;
+const shots = [
+  ["0s", top],
+  ["0.1s", top],
+  ["-0.7s", bottom],
+  ["-0.6s", bottom],
+] as const;
 const shotClass =
   "saber-blade absolute left-(--muzzle) h-1 w-[clamp(3rem,10cqw,10rem)] origin-left rounded-full opacity-0 animate-shot motion-reduce:animate-none";
 ---
 
 <div
   data-scene
-  class="@container relative h-[calc(var(--ship)*0.75+2*var(--amp)+0.75rem)] w-full [--amp:clamp(1.25rem,2.4vw,2.25rem)] [--ship:clamp(3.5rem,6vw,6rem)] [&[data-paused]_*]:[animation-play-state:paused]"
+  class="@container relative h-[calc(var(--ship)*0.75+2*var(--amp)+0.75rem)] w-full [--amp:clamp(1.5rem,3vw,2.75rem)] [--ship:clamp(3.5rem,6vw,6rem)] [&[data-paused]_*]:[animation-play-state:paused]"
 >
   <div
     aria-hidden="true"
@@ -36,15 +39,16 @@ const shotClass =
     <div class="absolute top-[calc(50%-var(--mid))] left-0 w-[calc(var(--ship)*0.75)] [--mid:calc(var(--ship)*0.375)] [--muzzle:calc(var(--ship)*0.54)] animate-chase-black motion-reduce:translate-x-[28cqw] motion-reduce:animate-none">
       <div class="animate-armed-black motion-reduce:animate-none">
         {
-          ships.black.shots.map(([delay, y], i) => (
+          shots.map(([delay, y], i) => (
             <span
               class:list={[shotClass, i === 0 ? "motion-reduce:translate-x-[22cqw] motion-reduce:opacity-100" : "motion-reduce:hidden"]}
-              style={`--blade: ${ships.black.bolt}; top: ${y}; animation-delay: ${delay}`}
+              style={`--blade: var(--color-sith); top: ${y}; animation-delay: ${delay}`}
             />
           ))
         }
       </div>
-      <div class="animate-weave motion-reduce:-translate-y-(--amp) motion-reduce:animate-none" style={`animation-delay: ${ships.black.weave}`}>
+      <div class="animate-weave motion-reduce:-translate-y-(--amp) motion-reduce:animate-none">
+        <div class="animate-bank [animation-delay:-0.35s] motion-reduce:animate-none">
         <svg viewBox="30 0 60 60" class="w-full" fill="none">
           <defs>
             <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
@@ -64,6 +68,7 @@ const shotClass =
           <circle cx="46" cy="26" r="2.5" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter="url(#glow-red)"></circle>
           <circle cx="46" cy="34" r="2.5" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter="url(#glow-red)"></circle>
         </svg>
+        </div>
       </div>
     </div>
 
@@ -71,28 +76,42 @@ const shotClass =
     <div class="absolute top-[calc(50%-var(--mid))] left-0 w-(--ship) [--mid:calc(var(--ship)/4)] [--muzzle:calc(var(--ship)-0.5rem)] animate-chase-white motion-reduce:translate-x-[62cqw] motion-reduce:animate-none">
       <div class="animate-armed-white motion-reduce:hidden">
         {
-          ships.white.shots.map(([delay, y]) => (
-            <span class={shotClass} style={`--blade: ${ships.white.bolt}; top: ${y}; animation-delay: ${delay}`} />
+          shots.map(([delay, y]) => (
+            <span class={shotClass} style={`--blade: var(--color-bolt-green); top: ${y}; animation-delay: ${delay}`} />
           ))
         }
       </div>
-      <div class="animate-weave motion-reduce:translate-y-(--amp) motion-reduce:animate-none" style={`animation-delay: ${ships.white.weave}`}>
+      <div class="animate-weave motion-reduce:translate-y-(--amp) motion-reduce:animate-none">
+        <div class="animate-bank [animation-delay:-0.35s] motion-reduce:animate-none">
         <svg viewBox="0 0 120 60" class="w-full" fill="none">
-        <defs>
-        <filter id="glow-green" x="-100%" y="-100%" width="300%" height="300%">
-        <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
-        <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
-        </filter>
-        </defs>
-        <polygon points="74,23 46,4 36,6 54,24" fill="#e4e8ee"></polygon>
-        <polygon points="74,37 46,56 36,54 54,36" fill="#e4e8ee"></polygon>
-        <polygon points="12,30 30,19 92,24 116,30 92,36 30,41" fill="#f8fafc"></polygon>
-        <polygon points="34,25 82,27 82,33 34,35" fill="#c3cad4"></polygon>
-        <ellipse cx="90" cy="30" rx="9" ry="3.6" fill="#1f242d"></ellipse>
-        <rect x="36" y="4" width="10" height="2" fill="var(--color-bolt-green)"></rect>
-        <rect x="36" y="54" width="10" height="2" fill="var(--color-bolt-green)"></rect>
-        <circle cx="12" cy="30" r="5" fill="#eafff1" stroke="var(--color-bolt-green)" stroke-width="2" filter="url(#glow-green)"></circle>
+          <defs>
+            <filter id="glow-green" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
+              <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+            </filter>
+          </defs>
+          <!-- Cuatro alas abiertas en X: el par lejano, más oscuro y más abierto; el cercano, claro. Cada punta lleva su cañón. -->
+          <polygon points="44,27 28,3 38,3 60,27" fill="#9aa2ae"></polygon>
+          <polygon points="44,33 28,57 38,57 60,33" fill="#9aa2ae"></polygon>
+          <rect x="28" y="1.5" width="42" height="2" rx="1" fill="#7d8592"></rect>
+          <rect x="28" y="56.5" width="42" height="2" rx="1" fill="#7d8592"></rect>
+          <polygon points="50,26 40,12 52,12 70,26" fill="#e4e8ee"></polygon>
+          <polygon points="50,34 40,48 52,48 70,34" fill="#e4e8ee"></polygon>
+          <rect x="40" y="10.5" width="46" height="2" rx="1" fill="#c3cad4"></rect>
+          <rect x="40" y="47.5" width="46" height="2" rx="1" fill="#c3cad4"></rect>
+          <rect x="84" y="10.5" width="4" height="2" rx="1" fill="var(--color-bolt-green)"></rect>
+          <rect x="84" y="47.5" width="4" height="2" rx="1" fill="var(--color-bolt-green)"></rect>
+          <!-- Motores en la raíz de las alas -->
+          <rect x="38" y="21.5" width="18" height="5" rx="2.5" fill="#c3cad4"></rect>
+          <rect x="38" y="33.5" width="18" height="5" rx="2.5" fill="#c3cad4"></rect>
+          <circle cx="38" cy="24" r="2.6" fill="#eafff1" stroke="var(--color-bolt-green)" stroke-width="1.5" filter="url(#glow-green)"></circle>
+          <circle cx="38" cy="36" r="2.6" fill="#eafff1" stroke="var(--color-bolt-green)" stroke-width="1.5" filter="url(#glow-green)"></circle>
+          <!-- Fuselaje largo y estrecho con la cabina atrás -->
+          <polygon points="40,30 50,26 102,28.5 120,30 102,31.5 50,34" fill="#f8fafc"></polygon>
+          <rect x="56" y="29" width="36" height="2" fill="#c3cad4"></rect>
+          <ellipse cx="62" cy="28" rx="7" ry="2.6" fill="#1f242d"></ellipse>
         </svg>
+        </div>
       </div>
     </div>
   </div>

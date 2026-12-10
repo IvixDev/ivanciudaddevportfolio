@@ -49,12 +49,8 @@ const photos = [
           </div>
         </div>
         <div class="lg:col-span-5">
-          <!-- El retrato como una luna con su anillo orbital: la mitad de atrás pasa por detrás de la foto y la de delante por encima -->
+          <!-- El retrato como una estación espacial: sombra esférica, una zanja en el ecuador y un plato. Guiño propio, dibujado por encima de la foto con poca opacidad. -->
           <div class="relative mx-auto w-full max-w-[18rem] lg:max-w-[24rem]">
-            <svg aria-hidden="true" viewBox="0 0 300 100" class="absolute top-[66%] left-1/2 w-[142%] -translate-1/2 -rotate-[10deg]" fill="none">
-              <path d="M4,50 A146,34 0 0 1 296,50" stroke="var(--color-dim)" stroke-opacity="0.45" stroke-width="2"></path>
-              <path d="M22,50 A128,26 0 0 1 278,50" stroke="var(--color-jedi)" stroke-opacity="0.35" stroke-width="1"></path>
-            </svg>
             <Image
               src={portraitImg}
               alt={home.portrait_alt}
@@ -64,9 +60,24 @@ const photos = [
               fetchpriority="high"
               class="relative aspect-square w-full rounded-full object-cover ring-2 ring-jedi/70 ring-offset-4 ring-offset-void"
             />
-            <svg aria-hidden="true" viewBox="0 0 300 100" class="absolute top-[66%] left-1/2 w-[142%] -translate-1/2 -rotate-[10deg]" fill="none">
-              <path d="M4,50 A146,34 0 0 0 296,50" stroke="var(--color-dim)" stroke-opacity="0.7" stroke-width="2"></path>
-              <path d="M22,50 A128,26 0 0 0 278,50" stroke="var(--color-jedi)" stroke-opacity="0.5" stroke-width="1"></path>
+            <svg aria-hidden="true" viewBox="0 0 100 100" class="pointer-events-none absolute inset-0 size-full rounded-full">
+              <defs>
+                <radialGradient id="station-shade" cx="0.38" cy="0.34" r="0.7">
+                  <stop offset="0.55" stop-color="#04060c" stop-opacity="0"></stop>
+                  <stop offset="1" stop-color="#04060c" stop-opacity="0.7"></stop>
+                </radialGradient>
+                <radialGradient id="station-dish" cx="0.62" cy="0.62" r="0.7">
+                  <stop offset="0" stop-color="#04060c" stop-opacity="0.75"></stop>
+                  <stop offset="1" stop-color="#04060c" stop-opacity="0.2"></stop>
+                </radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="50" fill="url(#station-shade)"></circle>
+              <!-- Zanja ecuatorial, curvada como si rodeara la esfera; pasa por debajo de la cara -->
+              <path d="M5.5,72 Q50,84 94.5,72" stroke="#04060c" stroke-opacity="0.85" stroke-width="2.4" fill="none"></path>
+              <path d="M5,73.8 Q50,85.8 95,73.8" stroke="#eef2f8" stroke-opacity="0.35" stroke-width="0.5" fill="none"></path>
+              <!-- Plato, arriba a la izquierda, sobre el fondo de roca -->
+              <circle cx="24" cy="27" r="11" fill="url(#station-dish)" stroke="#eef2f8" stroke-opacity="0.4" stroke-width="0.6"></circle>
+              <circle cx="24" cy="27" r="2.2" fill="#04060c" fill-opacity="0.8" stroke="#eef2f8" stroke-opacity="0.4" stroke-width="0.4"></circle>
             </svg>
           </div>
         </div>
