@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import SablesShell from "../../../lab/redesign/sables/SablesShell.astro";
 import SaberLine from "../../../lab/redesign/sables/SaberLine.astro";
 import SectionHead from "../../../lab/redesign/sables/SectionHead.astro";
-import Stars from "../../../lab/redesign/sables/Stars.astro";
 import { hero, methodShort, providers, currentWork, projectOverrides } from "../../../lab/redesign/sables/copy";
 import { getMessages } from "../../../i18n/utils";
 import { getLocalizedProjects } from "../../../content/projects";
@@ -18,10 +17,10 @@ const email = common.email_address;
 const projects = getLocalizedProjects("es").map((project) => ({ ...project, ...projectOverrides[project.id] }));
 
 const companies = [
-  { name: "Capgemini", note: "2022 — 2024 · Prácticas de backend y consultoría para MasMovil." },
-  { name: "MasMovil", note: "2023 — 2024 · Cliente, como consultor externo de Capgemini." },
+  { name: "Capgemini", note: "2022 — 2024 · Empiezo en prácticas y acabo como consultor para MasMovil." },
+  { name: "MasMovil", note: "2023 — 2024 · Mi cliente, como consultor externo de Capgemini." },
   { name: "MasOrange", note: "Nov 2024 · Entro en plantilla." },
-  { name: "Orange", note: "Desde septiembre de 2026, hasta hoy." },
+  { name: "Orange", note: "Sep 2026 · Nuevo nombre. Aquí sigo." },
 ];
 
 const photos = [
@@ -37,17 +36,15 @@ const photos = [
   description="Iván Ciudad Espinar, AI Software Developer e Ingeniero Telemático: aplicaciones completas con agentes de IA, más de cuatro años en la tienda online multimarca de MasMovil, hoy Orange, proyectos propios y lo que hace fuera del código."
 >
   <!-- Hero -->
-  <section class="relative overflow-x-clip">
-    <Stars />
-    <div class="relative mx-auto max-w-[1320px] px-5 pt-10 md:px-10 md:pt-16">
+  <section class="relative overflow-x-clip lg:flex lg:min-h-[calc(100svh-69px)] lg:items-center">
+    <div class="relative mx-auto w-full max-w-[1320px] px-5 pt-10 md:px-10 md:pt-16 lg:py-12">
       <div class="grid items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="text-lg font-semibold text-dim">{hero.role}</p>
-          <h1 class="mt-3 max-w-[16ch] font-condensed text-[clamp(2.75rem,5.6vw,5.25rem)] leading-[0.92] font-extrabold tracking-[-0.01em]">{hero.title}</h1>
+          <h1 class="max-w-[16ch] font-condensed text-[clamp(2.75rem,5.6vw,5.25rem)] leading-[0.92] font-extrabold tracking-[-0.01em]">{hero.title}</h1>
           <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-dim">{hero.lead}</p>
           <div class="mt-8 flex flex-wrap gap-3">
-        <a href={`mailto:${email}`} class="inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{email}</a>
-        <a href={career.cv_url} class="inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void">{common.download_cv_pdf}</a>
+            <a href={`mailto:${email}`} class="btn-press inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{email}</a>
+            <a href={career.cv_url} class="btn-press inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void">{common.download_cv_pdf}</a>
           </div>
         </div>
         <div class="mx-auto w-full max-w-[22rem] lg:col-span-5 lg:max-w-none">
@@ -61,7 +58,7 @@ const photos = [
   <section aria-labelledby="method-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:mt-28 md:px-10">
     <SectionHead id="method-title" title="Cómo construyo con agentes" href="/lab/sables/trayectoria#metodo" linkLabel="El método completo" />
     <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-dim">
-      Primero producto y arquitectura; después, agentes. Trabajo con varios proveedores ({providers.join(", ")}) y elijo el modelo según lo difícil que sea cada paso.
+      Primero pienso el producto y la arquitectura; después entran los agentes. Trabajo con varios proveedores ({providers.join(", ")}) y elijo el modelo según la dificultad de cada paso.
     </p>
     <div class="mt-10">
       <SaberLine label="Método de trabajo con agentes, resumido" color="sith" stations={methodShort} delayMs={200} />

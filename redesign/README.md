@@ -144,15 +144,27 @@ Iván chose the lightsaber variant and asked for visible sabers and stars, a per
 - The method: requirements → viability and strategy → technologies → process and architecture → skills → specifications → plans with Fable or Opus → implementation with Sonnet → small tasks with Haiku, minimising tokens.
 - He is aiming to become a product engineer ("ingeniero de producto").
 - The AI journey: autocomplete and ChatGPT (2024), chat plugins, the Claude Code / OMP / OpenCode harnesses, MCP, skills and subagents, Orca with parallel worktrees.
-- The employer renames: MasMovil from Nov 2024, MasOrange three months later, Orange since September 2026.
+- The employer: MasMovil was his client while he was an external Capgemini consultant (2023–2024); he joined in Nov 2024, already as MasOrange; it is Orange since September 2026. Role: Senior Frontend Developer until Nov 2026, AI Software Developer since Dec 2026.
 
 The eShop Cache Lab description was rewritten so it no longer mentions the employer. The d20 facts are all from `es.json`.
 
+**Hero scene.** Next to the portrait, two original ships (drawn as SVG, not film ships): a white one that fires green and a black one that fires red. They fly in on the first visit of the session (`sessionStorage`), then hover and exchange bolts behind the portrait in a 5.2 s loop. Only `transform`/`opacity`, `cubic-bezier(0.23,1,0.32,1)`. A pause button (WCAG 2.2.2), the loop stops off screen (IntersectionObserver), and under reduced motion the scene is a still frame with the bolts placed where they read. Screens: `screens/sables-hero-t{250,700,1400,1900,3300}.png` (entrance over time) and `screens/sables-home-desktop-reduced-motion.png`.
+
+**Logo.** The header and footer use the current IC/E logo (`src/components/ui/Logo.astro`, without `animated`), in `chalk`, turning saber-blue on hover.
+
+**Copy review (2026-12-10).** Checked against how building with agents is described today (spec and plan before code, one model per kind of task, subagents, review of agent output). Shorter sentences, one idea each, jargon explained for non-developers (skills = reusable instructions per technology; harnesses = agents in the terminal that read, edit and run; Orca = several agents, each in its own copy of the repo). The hero lead now opens with role and employer, and the duplicated role line above the H1 is gone.
+
+**Design reviews applied** (taste, impeccable, emil):
+- Hero fills the first screen on desktop and is centred vertically; the duplicate role line was removed so the H1 leads.
+- Buttons get press feedback (`btn-press`: scale 0.97, 120 ms) and colour transitions; the project image zoom is 300 ms instead of 500 ms.
+- Sabers below the fold now ignite when they enter the viewport instead of on load, where nobody saw them (`saber-wait` + IntersectionObserver; without JS they render lit).
+- Kept on purpose: dark ground and starfield (tech page), no caption under photos, a single accent per meaning (blue = career, red = method, green only for the white ship).
+- Not applied: the taste skill wants one section per screen and stock-like photo counts; that fits a company site, not a personal CV page, so sections keep their natural height.
+
 **Open points for Iván**
-- The Orange role still says "Senior Frontend Developer" (from `es.json`). Should it change?
 - "Hace 2 años" was written as 2024.
-- The MasOrange rename date is written as "tres meses después" (three months later), without a month.
 - Capgemini descriptions still name the MasMovil brands (from `es.json`).
+- All copy in `copy.ts` is a draft until he approves it; then it moves to `es.json`/`en.json`.
 
 **Caveat found while building.** The dev server did not generate Tailwind classes for files created after it started. Restart `astro dev` after adding new lab files, or check with `astro build`.
 

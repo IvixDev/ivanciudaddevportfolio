@@ -26,7 +26,7 @@ const blade = color === "jedi" ? "var(--color-jedi)" : "var(--color-sith)";
 const h = (cls: string) => (vertical ? "" : cls);
 ---
 
-<div class="relative" style={`--blade: ${blade}`}>
+<div class="saber-wait relative" data-saber style={`--blade: ${blade}`}>
   <!-- Empuñadura: vertical en móvil (o siempre si `vertical`), horizontal en escritorio. -->
   <Hilt color={color} vertical class:list={["absolute top-0 left-0", h("lg:hidden")]} />
   {!vertical && <Hilt color={color} class="absolute top-0 left-0 hidden lg:block" />}
@@ -65,3 +65,19 @@ const h = (cls: string) => (vertical ? "" : cls);
     }
   </ol>
 </div>
+
+<script>
+  // Cada sable se enciende la primera vez que entra en pantalla.
+  const sabers = document.querySelectorAll<HTMLElement>("[data-saber]");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.setAttribute("data-lit", "");
+        observer.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "0px 0px -20% 0px" },
+  );
+  for (const saber of sabers) observer.observe(saber);
+</script>

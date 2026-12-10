@@ -1,63 +1,66 @@
 /**
- * Borrador de textos para la dirección B3 (sables), escrito a partir de lo que Iván contó el 2026-12-10.
- * Vive aquí y no en es.json porque es exploración: si la dirección se elige, pasa a las traducciones ES/EN.
- * Todo lo que no sale de es.json está redactado nuevo y pendiente de revisión.
+ * Borrador de textos para la dirección B3 (sables), escrito a partir de lo que Iván contó el 2026-12-10
+ * y revisado con lo que hoy se entiende por desarrollo con agentes (especificación y plan antes del código,
+ * un modelo por tipo de tarea, subagentes). Vive aquí y no en es.json porque es exploración:
+ * si la dirección se elige, pasa a las traducciones ES/EN. Todo lo que no sale de es.json está pendiente de revisión.
+ *
+ * Criterios de la revisión: primera persona, frases cortas, una idea por frase, nada de jerga sin explicar
+ * para quien no programa (auditoría H18) y ningún dato que Iván no haya dado.
  */
 
 export const hero = {
   title: "Hola, soy Iván. Construyo software con agentes de IA.",
-  role: "AI Software Developer · Ingeniero Telemático",
-  lead: "Diseño y construyo aplicaciones completas con agentes de IA, desde los requisitos de producto hasta producción. Más de cuatro años en la tienda online de 11 marcas de MasOrange, hoy Orange, donde desde diciembre soy AI Software Developer.",
+  lead: "Ingeniero Telemático y AI Software Developer en Orange desde diciembre de 2026. Diseño y construyo aplicaciones completas, de los requisitos de producto a producción, con agentes de IA en el centro del proceso. Llevo más de cuatro años en su tienda online de 11 marcas.",
 };
 
 /** Lo que hago en la empresa actual, contado por encima (sin detalle de la arquitectura interna). */
 export const currentWork = [
   {
     name: "Tienda online multimarca",
-    note: "Desarrollo la aplicación que da servicio a las tiendas online de las marcas del grupo.",
+    note: "Desarrollo la aplicación de la que salen las tiendas online de 11 marcas.",
   },
   {
     name: "Conectividad",
-    note: "Nginx, proxies y redirecciones: que cada petición llegue a la aplicación que toca.",
+    note: "Nginx, proxies y redirecciones para que cada visita llegue a la aplicación que le toca.",
   },
   {
     name: "Plataforma de marcas",
-    note: "Configuración de cada marca y previsualización de componentes antes de publicarlos.",
+    note: "Una herramienta para configurar cada marca y previsualizar sus componentes antes de publicarlos.",
   },
 ];
 
 /** El método con agentes, de los requisitos a las tareas pequeñas. */
 export const method = [
-  { name: "Requisitos de producto", note: "Entiendo qué problema resolvemos y para quién." },
-  { name: "Viabilidad y estrategia", note: "Si se puede hacer, cuánto cuesta y cómo abordarlo." },
-  { name: "Tecnologías", note: "Elijo el stack que encaja con el producto, no al revés." },
-  { name: "Proceso y arquitectura", note: "Diseño cómo se construye y cómo encajan las piezas." },
-  { name: "Skills", note: "Uso o genero skills para cada tecnología del proyecto." },
-  { name: "Especificaciones", note: "Describo qué hay que construir; los agentes reciben el contexto del proyecto." },
-  { name: "Planes", note: "Los modelos que más razonan, Fable u Opus, preparan los planes de lo complejo." },
-  { name: "Implementación", note: "Sonnet lleva a cabo los planes." },
-  { name: "Tareas pequeñas", note: "Haiku se encarga de lo sencillo, para no gastar de más." },
+  { name: "Requisitos de producto", note: "Qué problema resolvemos y para quién." },
+  { name: "Viabilidad y estrategia", note: "Si merece la pena, cuánto cuesta y por dónde empezar." },
+  { name: "Tecnologías", note: "El stack que encaja con el producto, no al revés." },
+  { name: "Proceso y arquitectura", note: "Cómo se construye y cómo encajan las piezas." },
+  { name: "Skills", note: "Instrucciones reutilizables para cada tecnología: uso las que existen o escribo las mías." },
+  { name: "Especificaciones", note: "Describo qué hay que construir. Los agentes trabajan con el contexto del proyecto." },
+  { name: "Planes", note: "Fable u Opus, los modelos que más razonan, convierten lo complejo en un plan." },
+  { name: "Implementación", note: "Sonnet ejecuta el plan, repartido entre subagentes cuando se puede." },
+  { name: "Tareas pequeñas", note: "Haiku resuelve lo sencillo y rápido, sin gastar tokens de más." },
 ];
 
 /** Versión corta del método para la home. */
 export const methodShort = [
   { name: "Requisitos", note: "Producto, viabilidad y estrategia." },
   { name: "Arquitectura", note: "Tecnologías, proceso y diseño." },
-  { name: "Skills", note: "Una por tecnología, propias o existentes." },
+  { name: "Skills", note: "Instrucciones reutilizables por tecnología." },
   { name: "Planes", note: "Fable u Opus para lo complejo." },
-  { name: "Implementación", note: "Sonnet para construir, Haiku para lo pequeño." },
+  { name: "Implementación", note: "Sonnet construye; Haiku remata lo pequeño." },
 ];
 
 export const providers = ["Claude", "Gemini", "GPT"];
 
 /** Cómo ha cambiado su forma de trabajar con IA (hace dos años = 2024). */
 export const aiJourney = [
-  { name: "2024 · Autocompletado y ChatGPT", note: "IA generativa en el editor y ChatGPT para reunir información." },
-  { name: "Plugins de chat", note: "Unos meses después, el chat entra en el editor." },
-  { name: "Harnesses agénticos", note: "Claude Code, OMP y OpenCode." },
-  { name: "MCP", note: "Uso e integro servidores MCP en mis agentes." },
-  { name: "Skills y subagentes", note: "Hoy trabajo sobre todo con skills y despliegue de subagentes." },
-  { name: "Orca", note: "Orquesto agentes en paralelo, cada uno en su worktree." },
+  { name: "2024 · Autocompletado y ChatGPT", note: "Sugerencias de código en el editor y ChatGPT para documentarme." },
+  { name: "Chat en el editor", note: "Unos meses después, plugins para conversar con el código abierto." },
+  { name: "Agentes en la terminal", note: "Claude Code, OMP y OpenCode: agentes que leen el proyecto, editan y ejecutan." },
+  { name: "MCP", note: "Conecto mis agentes con herramientas y servicios externos." },
+  { name: "Skills y subagentes", note: "Hoy mi forma habitual de trabajar." },
+  { name: "Orca", note: "Varios agentes en paralelo, cada uno en su propia copia del repositorio." },
 ];
 
 export const aiLinks = {
@@ -67,9 +70,9 @@ export const aiLinks = {
 
 /** La empresa actual en sus tres nombres. */
 export const companyPhases = [
-  { name: "MasMovil", note: "2023 — 2024: cliente, cuando era consultor externo de Capgemini." },
-  { name: "MasOrange", note: "Nov 2024: entro en plantilla." },
-  { name: "Orange", note: "Septiembre de 2026: pasa a llamarse Orange." },
+  { name: "MasMovil", note: "2023 — 2024 · Mi cliente, como consultor externo de Capgemini." },
+  { name: "MasOrange", note: "Nov 2024 · Entro en plantilla." },
+  { name: "Orange", note: "Sep 2026 · La empresa pasa a llamarse Orange." },
 ];
 
 /** Frases reales para el d20 de Sobre mí (todas salen de es.json). */

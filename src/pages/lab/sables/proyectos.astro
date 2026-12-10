@@ -45,7 +45,7 @@ const projects = getLocalizedProjects("es").map((project) => ({ ...project, ...p
     <div class="border-t-2 border-chalk pt-6">
       <h2 id="idea-title" class="font-condensed text-4xl font-extrabold md:text-5xl">{p.idea_title}</h2>
       <p class="mt-3 text-lg text-dim">{p.idea_text}</p>
-      <a href={`mailto:${common.email_address}`} class="mt-6 inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{common.write_me}</a>
+      <a href={`mailto:${common.email_address}`} class="mt-6 btn-press inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{common.write_me}</a>
     </div>
   </section>
 </SablesShell>

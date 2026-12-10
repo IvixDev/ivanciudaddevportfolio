@@ -24,11 +24,11 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
     <div class="lg:col-span-8">
       <h1 class="font-condensed text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] font-extrabold">Trayectoria</h1>
       <p class="mt-6 max-w-[60ch] text-lg leading-relaxed text-dim md:text-xl">
-        Más de cuatro años en la misma tienda online, de MasMovil a Orange: del backend al frontend y a la plataforma. Hoy construyo con agentes de IA y con la mirada puesta en ser ingeniero de producto. Esta página hace de currículum.
+        Más de cuatro años en la misma tienda online, de MasMovil a Orange: empecé en el backend, pasé al frontend y hoy trabajo también en la plataforma. Construyo con agentes de IA y me oriento a ser ingeniero de producto: entender qué hay que construir antes de construirlo. Esta página hace de currículum.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href={career.cv_url} class="inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{common.download_cv_pdf}</a>
-        <a href={linkedinUrl} class="inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void">{common.view_linkedin}</a>
+        <a href={career.cv_url} class="btn-press inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{common.download_cv_pdf}</a>
+        <a href={linkedinUrl} class="btn-press inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void">{common.view_linkedin}</a>
       </div>
     </div>
     <Image src={suitImg} alt={career.portrait_alt} widths={[320, 560]} sizes="(min-width: 1024px) 28vw, 60vw" loading="eager" class="aspect-[4/5] w-56 rounded-md object-cover lg:col-span-4 lg:w-full lg:max-w-80 lg:justify-self-end" />

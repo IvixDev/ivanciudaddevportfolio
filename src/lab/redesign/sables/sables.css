@@ -10,6 +10,7 @@
   --color-jedi: #3da5ff;
   --color-sith: #ff453a;
   --color-core: #f5faff;
+  --color-bolt-green: #4be37f;
 
   --font-sign: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
@@ -164,4 +165,22 @@
     977px 977px,
     977px 977px,
     977px 977px;
+}
+
+/* Botones: color en 150 ms y un pequeño hundimiento al pulsar (transform, no layout). */
+@utility btn-press {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 120ms var(--ease-out-expo);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Sables bajo el pliegue: con JS, la hoja espera a verse para encenderse (SaberLine). Sin JS se ve encendida. */
+@utility saber-wait {
+  .js &:not([data-lit]) .saber-blade {
+    animation-play-state: paused;
+  }
 }
