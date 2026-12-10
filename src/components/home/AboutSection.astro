@@ -18,8 +18,7 @@ const photos = [
 
 <HomeSection id="sobre-mi" headingId="sobre-mi-titulo" class="tablet:gap-6">
   <div class="reveal flex flex-col gap-4 tablet:gap-6 laptop:flex-row laptop:items-end laptop:justify-between">
-    <div class="flex flex-col gap-3 laptop:flex-[1_1_520px]">
-      <p class="font-mono text-xs font-medium text-brand tablet:text-[13px]">{h.about_eyebrow}</p>
+    <div class="laptop:flex-[1_1_520px]">
       <h2
         id="sobre-mi-titulo"
         class="font-display text-[clamp(32px,4vw,54px)] leading-[1.05] font-bold tracking-[-0.03em] text-fg"
@@ -37,14 +36,14 @@ const photos = [
     {
       photos.map(({ src, alt, caption }, i) => (
         <li class:list={["reveal", i === 0 && "col-span-2 tablet:col-span-1"]}>
-          <figure class="lift relative overflow-hidden rounded-card-sm border border-line-subtle bg-surface tablet:rounded-card">
+          <figure class="relative overflow-hidden rounded-card-sm border border-line-subtle bg-surface tablet:rounded-card">
             <Image
               src={src}
               alt={alt}
               widths={[320, 480, 640, 900]}
               sizes="(min-width: 1024px) 380px, (min-width: 768px) 245px, (min-width: 480px) 400px, calc(100vw - 32px)"
               class:list={[
-                "zoom block w-full object-cover tablet:aspect-[3/4] laptop:aspect-[4/5]",
+                "block w-full object-cover tablet:aspect-[3/4] laptop:aspect-[4/5]",
                 i === 0 ? "aspect-[16/10]" : "aspect-square",
               ]}
             />

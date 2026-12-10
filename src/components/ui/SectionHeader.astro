@@ -2,7 +2,6 @@
 import Button from "./Button.astro";
 
 interface Props {
-  eyebrow: string;
   title: string;
   description?: string;
   linkHref?: string;
@@ -12,12 +11,11 @@ interface Props {
   headingId?: string;
 }
 
-const { eyebrow, title, description, linkHref, linkLabel, linkFromTablet = false, headingId } = Astro.props;
+const { title, description, linkHref, linkLabel, linkFromTablet = false, headingId } = Astro.props;
 ---
 
 <div class="reveal flex flex-col gap-4 tablet:flex-row tablet:items-end tablet:justify-between">
   <div class="flex max-w-3xl flex-col gap-3">
-    <p class="font-mono text-xs font-medium tablet:text-[13px] text-brand">{eyebrow}</p>
     <h2
       id={headingId}
       class="font-display text-[32px] leading-[1.05] font-bold tracking-[-0.03em] text-fg tablet:text-[44px] laptop:text-[clamp(44px,4vw,54px)]"

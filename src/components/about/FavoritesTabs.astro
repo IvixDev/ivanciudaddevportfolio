@@ -11,7 +11,7 @@ const favorites = a.favorites;
     <div
       class="flex flex-col gap-4 tablet:gap-5.5 laptop:flex-row laptop:flex-wrap laptop:items-end laptop:justify-between laptop:gap-5"
     >
-      <SectionHeader eyebrow={a.favorites_eyebrow} title={a.favorites_title} headingId="fav-title" />
+      <SectionHeader title={a.favorites_title} headingId="fav-title" />
       <div
         role="tablist"
         aria-label={a.favorites_tabs_label}
@@ -49,7 +49,7 @@ const favorites = a.favorites;
             <ul class="grid grid-cols-1 gap-2.5 tablet:grid-cols-2 tablet:gap-3.5 laptop:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] laptop:gap-4">
               {category.items.map((item, i) => (
                 <li
-                  class="lift animate-fade [animation-fill-mode:backwards] flex items-center gap-4 rounded-card-sm border border-line-subtle bg-surface px-[18px] py-4 tablet:flex-col tablet:items-start tablet:gap-2 tablet:p-[22px] laptop:gap-2.5 laptop:rounded-card laptop:p-6"
+                  class="animate-fade [animation-fill-mode:backwards] flex items-center gap-4 rounded-card-sm border border-line-subtle bg-surface px-[18px] py-4 tablet:flex-col tablet:items-start tablet:gap-2 tablet:p-[22px] laptop:gap-2.5 laptop:rounded-card laptop:p-6"
                   style={`animation-delay: ${i * 60}ms`}
                 >
                   <span class="flex flex-col">
