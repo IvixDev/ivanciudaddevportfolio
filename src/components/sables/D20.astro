@@ -3,7 +3,7 @@ import IconDice from "@tabler/icons/outline/dice-5.svg";
 import { getMessages } from "../../i18n/utils";
 
 /**
- * Tirada de d20: cada tirada enseña un dato real de Iván. Un 20 es crítico y lleva al contacto.
+ * Tirada de d20: cada cara enseña un dato real de Iván (veinte datos, uno por cara). Un 20 es crítico y lleva al contacto.
  * Sin JS se ve el primer dato; el resultado se anuncia con aria-live.
  * El dado se dibuja como un icosaedro visto de frente (silueta hexagonal y la cara central con el número).
  * Al tirar, el dado rueda unos 700 ms mientras el número cambia y se para en el resultado. Un 20 enciende un sable rojo sobre la caja.
@@ -55,7 +55,7 @@ const email = m.common.email_address;
       const roll = 1 + Math.floor(Math.random() * 20);
       const showResult = () => {
         if (number) number.textContent = String(roll);
-        if (fact) fact.textContent = `${(root.dataset.result ?? "").replace("{roll}", String(roll))} ${facts[roll % facts.length]}`;
+        if (fact) fact.textContent = `${(root.dataset.result ?? "").replace("{roll}", String(roll))} ${facts[(roll - 1) % facts.length]}`;
         crit?.classList.toggle("hidden", roll !== 20);
       };
       if (reduce.matches) showResult();

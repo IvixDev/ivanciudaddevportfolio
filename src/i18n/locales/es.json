@@ -51,7 +51,7 @@
         "portrait_alt": "Retrato de Iván Ciudad Espinar",
         "projects_title": "Cosas que he construido",
         "about_title": "Dados, LEGO y PCs montados a mano",
-        "about_text": "Empecé programando un videojuego en el instituto y una calculadora de notas. Hoy los videojuegos son mi desconexión, junto a las partidas de rol, el gym y los sets de LEGO.",
+        "about_text": "Empecé en el instituto con un juego en Scratch y una calculadora de notas. Hoy desconecto con World of Warcraft, partidas de rol, LEGO de Star Wars y metal de fondo.",
         "hero_title": "Hola, soy Iván. Construyo software con agentes de IA.",
         "hero_lead": "Ingeniero Telemático y AI Software Developer en Orange desde diciembre de 2026. Diseño y construyo aplicaciones completas, de los requisitos de producto a producción, con agentes de IA en el centro del proceso. Llevo más de cuatro años en su tienda online de 11 marcas.",
         "method_title": "Cómo construyo con agentes",
@@ -495,16 +495,16 @@
         "image_url": "https://www.ivanciudad.com/ivan-japon.webp",
         "image_alt": "Iván Ciudad Espinar posando en Japón con el Templo Dorado Kinkaku-ji de fondo",
         "heading": "Soy Iván, y esto es lo que no sale en el CV.",
-        "origin": "**Mi origen como programador** está en el instituto: en clase de informática nos retaron a crear un pequeño videojuego. Esa chispa me llevó a mi primera aplicación real, una calculadora de notas. Ver que el código servía para algo fue lo que me terminó de enganchar.",
+        "origin": "**Mi origen como programador** está en el instituto: en clase de informática hice con Scratch un juego didáctico para aprender valenciano mientras peleabas contra zombis. Esa chispa me llevó a mi primera aplicación real, una calculadora de notas. Ver que el código servía para algo fue lo que me terminó de enganchar.",
         "work": "**En el trabajo** soy comunicativo y proactivo. Me adapto rápido a proyectos nuevos, me atrevo con lo que nadie domina todavía y suelo ser a quien acuden los compañeros con dudas. Disfruto compartiendo lo que sé para que el equipo crezca.",
         "japan_alt": "Iván Ciudad Espinar en Kioto, con el templo dorado Kinkaku-ji de fondo",
         "passions_title": "En la mesa",
-        "passions_p1": "Los **videojuegos** son una de mis grandes pasiones. Decidí no dedicarme a desarrollarlos para que siguieran siendo mi espacio para desconectar.",
-        "passions_p2": "Mi forma favorita de desconectar es una mesa con amigos: **juegos de mesa** y largas campañas de **Dragones y Mazmorras**. Para equilibrar, caminar y el gym.",
+        "passions_p1": "Los **videojuegos** son una de mis grandes pasiones. Al que más he jugado en mi vida es **World of Warcraft**, y si pudiera viviría en él. Decidí no dedicarme a desarrollarlos para que siguieran siendo mi espacio para desconectar.",
+        "passions_p2": "Mi forma favorita de desconectar es una mesa con amigos: **juegos de mesa** y largas campañas de **Dragones y Mazmorras**, donde soy jugador y suelo llevar un **pícaro** o un **hechicero**. Para equilibrar, caminar y el gym.",
         "dice_alt": "Cuenco con dados de rol y juegos de mesa",
         "build_title": "Construir con las manos",
         "build_p1": "La curiosidad por cómo funcionan las cosas llega al **hardware**: monto mis ordenadores por piezas, los limpio, mido tensiones y los exprimo con overclocking.",
-        "build_p2": "Mi pasatiempo favorito es montar sets de **LEGO**, sobre todo de Star Wars. Me gustan tanto las estructuras que llegué a plantearme estudiar arquitectura.",
+        "build_p2": "Mi pasatiempo favorito es montar sets de **LEGO**, sobre todo de Star Wars; mi favorito de los que tengo es el **Venator** en miniatura. Me gustan tanto las estructuras que llegué a plantearme estudiar arquitectura.",
         "lego_alt": "Figuras LEGO de Grogu, R2-D2 y C-3PO",
         "favorites_title": "Mi lista de guardados",
         "favorites": [
@@ -513,7 +513,8 @@
                 "label": "Videojuegos",
                 "items": [
                     {
-                        "name": "World of Warcraft"
+                        "name": "World of Warcraft",
+                        "note": "Al que más he jugado. Viviría en él."
                     },
                     {
                         "name": "The Witcher 3"
@@ -561,6 +562,22 @@
                         "note": "Maratón navideño obligatorio."
                     }
                 ]
+            },
+            {
+                "id": "music",
+                "label": "Música",
+                "items": [
+                    {
+                        "name": "Rock"
+                    },
+                    {
+                        "name": "Heavy metal"
+                    },
+                    {
+                        "name": "Metalcore",
+                        "note": "Lo que más suena últimamente."
+                    }
+                ]
             }
         ],
         "cta_title": "¿Hablamos de código… o de rol?",
@@ -570,15 +587,28 @@
         "d20_result": "Has sacado un {roll}.",
         "d20_crit": "¡Crítico! Escríbeme y lo celebramos",
         "d20_facts": [
-            "Empecé a programar en el instituto, con un pequeño videojuego de clase.",
+            "Empecé a programar en el instituto con Scratch: un juego para aprender valenciano a base de pelear contra zombis.",
             "Mi primera app real fue una calculadora de notas.",
             "Decidí no dedicarme a los videojuegos para que siguieran siendo mi desconexión.",
+            "World of Warcraft es el juego al que más he jugado en mi vida. Si pudiera, viviría en él.",
+            "En Dragones y Mazmorras soy jugador, no máster.",
+            "Mis clases de Dragones y Mazmorras: pícaro y hechicero.",
             "Monto mis ordenadores por piezas, mido tensiones y les hago overclocking.",
             "Me gustan tanto las estructuras que llegué a plantearme estudiar arquitectura.",
-            "Mi mesa favorita: juegos de mesa y largas campañas de Dragones y Mazmorras.",
+            "Mi LEGO favorito de los que tengo es el Venator en miniatura.",
             "Star Wars y El Señor de los Anillos: fan incondicional.",
-            "Harry Potter en Navidad es maratón obligatorio."
-        ]
+            "Harry Potter en Navidad es maratón obligatorio.",
+            "Programo con rock y heavy metal de fondo.",
+            "Últimamente lo que más escucho es metalcore.",
+            "Lo que más me gustó de Japón: el chorrito del baño.",
+            "En Japón desayunaba sándwich de huevo y Famichiki.",
+            "En Kioto me hice una foto con el templo dorado Kinkaku-ji de fondo.",
+            "Mi plan favorito: una mesa con amigos y juegos de mesa.",
+            "Para compensar tanta pantalla: caminar y el gym.",
+            "Soy Ingeniero Telemático.",
+            "Un 20 natural: como buen pícaro, sé apreciar un crítico."
+        ],
+        "everyday": "Mientras programo suena **rock**, **heavy metal** y, últimamente, mucho **metalcore**. Y de **Japón** me quedo con dos cosas: el chorrito del baño y desayunar sándwich de huevo y Famichiki."
     },
     "error_404": {
         "title": "Página no encontrada - Iván Ciudad Espinar",

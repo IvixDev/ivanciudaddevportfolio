@@ -33,6 +33,7 @@ const schemas = [buildProfilePageSchema(t, "about"), buildBreadcrumbSchema(t, "a
         </h1>
         <p class="mt-6 max-w-[60ch] type-lead enter [animation-delay:60ms]"><Rich text={about.origin} /></p>
         <p class="mt-4 max-w-[60ch] type-lead enter [animation-delay:120ms]"><Rich text={about.work} /></p>
+        <p class="mt-4 max-w-[60ch] type-lead enter [animation-delay:180ms]"><Rich text={about.everyday} /></p>
       </div>
       <figure class="w-full max-w-sm lg:col-span-5 lg:justify-self-end">
         <Image src={japanImg} alt={about.japan_alt} widths={[480, 720, 1000]} sizes="384px" loading="eager" fetchpriority="high" class="glow-ease aspect-[4/5] w-full rounded-lg object-cover hover:glow-ring" />
@@ -75,7 +76,7 @@ const schemas = [buildProfilePageSchema(t, "about"), buildBreadcrumbSchema(t, "a
 
   <section aria-labelledby="fav-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
     <SectionHead id="fav-title" title={about.favorites_title} />
-    <div class="neon-sith mt-8 grid gap-10 md:grid-cols-3">
+    <div class="neon-sith mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
       {about.favorites.map((group) => (
         <div>
           <h3 class="font-condensed text-2xl font-bold">{group.label}</h3>
