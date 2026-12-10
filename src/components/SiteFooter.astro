@@ -27,7 +27,7 @@ const linkClass =
   "inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[15px] text-subtle transition-colors duration-(--duration-fast) hover:text-fg";
 ---
 
-<footer class="mt-auto border-t border-line-subtle">
+<footer transition:name="site-footer" transition:animate="none" class="mt-auto border-t border-line-subtle">
   <div class="mx-auto flex w-full max-w-(--container-content) flex-col gap-6 px-4 py-10 tablet:px-8 desktop:px-[clamp(16px,4vw,40px)]">
     <nav aria-label={m.a11y.footer_nav} class="tablet:hidden">
       <ul class="-mx-3 flex flex-wrap">
