@@ -58,19 +58,24 @@
         "image_alt": "Iván Ciudad Espinar in a suit, AI Software Developer and Telematics Engineer",
         "eyebrow": "AI Software Developer · Telematics Engineer",
         "eyebrow_short": "AI Software Developer",
-        "hero_title_before": "Hi, I'm Iván. I build ",
-        "hero_title_highlight": "software",
-        "hero_title_after": " for the web.",
+        "hero_title_before": "Hi, I'm Iván. I build software with ",
+        "hero_title_highlight": "AI agents",
+        "hero_title_after": ".",
         "hero_subtitle": "I develop complete applications with agentic AI at the core of how I work, and I know how to take them to production: over four years on the platform that now generates the eShops of 11 brands, from the browser to the cluster. Here I show what I build and what I enjoy when I close the editor.",
         "hero_subtitle_short": "Complete applications built with agentic AI, taken to production from browser to cluster.",
         "portrait_alt": "Portrait of Iván Ciudad Espinar",
         "marquee_ai": "Applied AI",
         "terminal": {
-            "label": "Introduction in terminal format",
-            "cmd_whoami": "whoami",
-            "out_whoami": "iván ciudad — ai software developer",
-            "cmd_hobbies": "hobbies --list",
-            "out_hobbies": "d&d · lego · hardware · gym"
+            "label": "An AI agent session working on this site",
+            "window_title": "ivanciudad.com",
+            "command": "claude",
+            "prompt": "reposition my profile around AI",
+            "steps": [
+                "Reading PRODUCT.md and DESIGN.md",
+                "Editing es.json and en.json",
+                "pnpm lint · test · build"
+            ],
+            "result": "PR #20 merged"
         },
         "projects_eyebrow": "01 — Projects",
         "projects_title": "Things I've built",

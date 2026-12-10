@@ -58,19 +58,24 @@
         "image_alt": "Iván Ciudad Espinar en traje, AI Software Developer e Ingeniero Telemático",
         "eyebrow": "AI Software Developer · Ingeniero Telemático",
         "eyebrow_short": "AI Software Developer",
-        "hero_title_before": "Hola, soy Iván. Construyo ",
-        "hero_title_highlight": "software",
-        "hero_title_after": " para la web.",
+        "hero_title_before": "Hola, soy Iván. Construyo software con ",
+        "hero_title_highlight": "agentes de IA",
+        "hero_title_after": ".",
         "hero_subtitle": "Desarrollo aplicaciones completas con la IA agéntica en el centro de cómo trabajo, y sé llevarlas a producción: más de cuatro años en la plataforma que hoy genera las eShops de 11 marcas, del navegador al clúster. Aquí enseño lo que construyo y lo que me gusta cuando cierro el editor.",
         "hero_subtitle_short": "Aplicaciones completas con IA agéntica, llevadas a producción del navegador al clúster.",
         "portrait_alt": "Retrato de Iván Ciudad Espinar",
         "marquee_ai": "IA aplicada",
         "terminal": {
-            "label": "Presentación en formato terminal",
-            "cmd_whoami": "whoami",
-            "out_whoami": "iván ciudad — ai software developer",
-            "cmd_hobbies": "hobbies --list",
-            "out_hobbies": "d&d · lego · hardware · gym"
+            "label": "Sesión de un agente de IA trabajando en esta web",
+            "window_title": "ivanciudad.com",
+            "command": "claude",
+            "prompt": "reposiciona mi perfil hacia IA",
+            "steps": [
+                "Leo PRODUCT.md y DESIGN.md",
+                "Edito es.json y en.json",
+                "pnpm lint · test · build"
+            ],
+            "result": "PR #20 fusionado"
         },
         "projects_eyebrow": "01 — Proyectos",
         "projects_title": "Cosas que he construido",

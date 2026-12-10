@@ -1,4 +1,6 @@
 ---
+import IconCheck from "@tabler/icons/outline/check.svg";
+import IconCircleCheck from "@tabler/icons/filled/circle-check.svg";
 import { getMessages } from "../../i18n/utils";
 
 interface Props {
@@ -7,12 +9,15 @@ interface Props {
 
 const { class: className } = Astro.props;
 const { terminal } = getMessages(Astro.currentLocale).home;
-const lines = [
-  { cmd: terminal.cmd_whoami, out: terminal.out_whoami },
-  { cmd: terminal.cmd_hobbies, out: terminal.out_hobbies },
-];
+
+// Secuencia de la sesión: cada paso entra después del anterior, una sola vez al cargar.
+const STEP_START_MS = 1100;
+const STEP_GAP_MS = 380;
+const delay = (index: number) => `animation-delay: ${STEP_START_MS + index * STEP_GAP_MS}ms`;
+const lastIndex = terminal.steps.length;
 ---
 
+<!-- Sesión real de un agente sobre esta misma web (el cambio de perfil del PR #20). -->
 <div
   role="group"
   aria-label={terminal.label}
@@ -21,20 +26,41 @@ const lines = [
     className,
   ]}
 >
-  <div class="mb-2.5 flex gap-1.5" aria-hidden="true">
+  <div class="mb-2.5 flex items-center gap-1.5" aria-hidden="true">
     <span class="size-2.5 rounded-full bg-line-strong"></span>
     <span class="size-2.5 rounded-full bg-line-strong"></span>
     <span class="size-2.5 rounded-full bg-line-strong"></span>
+    <span class="ml-auto text-xs text-subtle">{terminal.window_title}</span>
   </div>
-  {
-    lines.map(({ cmd, out }) => (
-      <>
-        <p><span class="text-brand" aria-hidden="true">~</span> <span class="text-muted" aria-hidden="true">$</span> {cmd}</p>
-        <p class="text-muted">{out}</p>
-      </>
-    ))
-  }
-  <p aria-hidden="true">
+
+  <p>
+    <span aria-hidden="true"><span class="text-brand">~</span> <span class="text-muted">$</span></span>
+    {terminal.command}
+  </p>
+  <p class="flex gap-2 text-fg">
+    <span class="shrink-0 text-accent" aria-hidden="true">&gt;</span>
+    <span class="min-w-0">{terminal.prompt}</span>
+  </p>
+
+  <ol class="mt-1">
+    {
+      terminal.steps.map((step, index) => (
+        <li class="animate-fade flex items-center gap-2.5 text-muted" style={delay(index)}>
+          <span class="ml-[3px] size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+          <span class="min-w-0">{step}</span>
+          {index === lastIndex - 1 && (
+            <IconCheck class="shrink-0 text-brand" width={15} height={15} stroke-width={2.4} aria-hidden="true" />
+          )}
+        </li>
+      ))
+    }
+    <li class="animate-fade flex items-center gap-2 text-fg" style={delay(lastIndex)}>
+      <IconCircleCheck class="shrink-0 text-brand" width={14} height={14} aria-hidden="true" />
+      <span class="min-w-0">{terminal.result}</span>
+    </li>
+  </ol>
+
+  <p class="animate-fade" style={delay(lastIndex + 1)} aria-hidden="true">
     <span class="text-brand">~</span> <span class="text-muted">$</span>
     <span class="animate-blink inline-block h-[15px] w-2 bg-accent align-[-2px]"></span>
   </p>
