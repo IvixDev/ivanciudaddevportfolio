@@ -51,7 +51,7 @@
         "portrait_alt": "Portrait of Iván Ciudad Espinar",
         "projects_title": "Things I've built",
         "about_title": "Dice, LEGO and hand-built PCs",
-        "about_text": "I started out coding a video game in high school and a grade calculator. Today video games are how I unwind, along with tabletop role-playing, the gym and LEGO sets.",
+        "about_text": "I started in high school with a Scratch game and a grade calculator. Today I unwind with World of Warcraft, tabletop role-playing, Star Wars LEGO and lots of metal.",
         "hero_title": "Hi, I'm Iván. I build software with AI agents.",
         "hero_lead": "Telematics Engineer and AI Software Developer at Orange since December 2026. I design and build complete applications, from product requirements to production, with AI agents at the centre of the process. I've spent more than four years on its online store for 11 brands.",
         "method_title": "How I build with agents",
@@ -495,41 +495,70 @@
         "image_url": "https://www.ivanciudad.com/ivan-japon.webp",
         "image_alt": "Iván Ciudad Espinar posing in Japan with the Golden Kinkaku-ji Temple in the background",
         "heading": "I'm Iván, and this is what my CV leaves out.",
-        "origin": "**My start as a programmer** goes back to high school: in IT class we were challenged to build a small video game. That spark led me to my first real application, a grade calculator. Seeing that code could actually be useful is what got me hooked.",
+        "origin": "**My start as a programmer** goes back to high school: in IT class I used Scratch to make an educational game for learning Valencian while you fought zombies. That spark led me to my first real application, a grade calculator. Seeing that code could actually be useful is what got me hooked.",
         "work": "**At work** I'm communicative and proactive. I adapt quickly to new projects, I dare to take on what nobody has mastered yet, and I'm often the person colleagues come to with questions. I enjoy sharing what I know so the team can grow.",
         "japan_alt": "Iván Ciudad Espinar in Kyoto, with the golden Kinkaku-ji temple in the background",
         "passions_title": "At the table",
-        "passions_p1": "**Video games** are one of my great passions. I chose not to make them for a living so they would stay my space to unwind.",
-        "passions_p2": "My favourite way to switch off is a table full of friends: **board games** and long **Dungeons & Dragons** campaigns. To balance it out, walking and the gym.",
+        "passions_p1": "**Video games** are one of my great passions. The one I've played most in my life is **World of Warcraft**, and I'd live in it if I could. I chose not to make them for a living so they would stay my space to unwind.",
+        "passions_p2": "My favourite way to switch off is a table full of friends: **board games** and long **Dungeons & Dragons** campaigns, where I'm a player and usually run a **rogue** or a **sorcerer**. To balance it out, walking and the gym.",
         "dice_alt": "Bowl of role-playing dice and board games",
         "build_title": "Building with my hands",
         "build_p1": "My curiosity about how things work extends to **hardware**: I build my own computers from parts, clean them, measure voltages and push them with overclocking.",
-        "build_p2": "My favourite pastime is building **LEGO** sets, especially Star Wars ones. I love structures so much that I once seriously considered studying architecture.",
+        "build_p2": "My favourite pastime is building **LEGO** sets, especially Star Wars ones; my favourite of the ones I own is the mini **Venator**. I love structures so much that I once seriously considered studying architecture.",
         "lego_alt": "LEGO figures of Grogu, R2-D2 and C-3PO",
         "favorites_title": "My saved list",
         "favorites": [
             {
                 "id": "games",
                 "label": "Video games",
+                "top": {
+                    "name": "World of Warcraft",
+                    "note": "Horde, and I've raided on Mythic. I'd live in it if I could."
+                },
                 "items": [
                     {
-                        "name": "World of Warcraft"
+                        "name": "The Witcher 3",
+                        "note": "Really looking forward to the 4th."
                     },
                     {
-                        "name": "The Witcher 3"
+                        "name": "Kingdom Come: Deliverance II",
+                        "note": "I can't recommend it enough."
+                    },
+                    {
+                        "name": "God of War",
+                        "note": "Either of the two sagas."
                     },
                     {
                         "name": "Dark Souls"
                     },
                     {
-                        "name": "League of Legends"
+                        "name": "League of Legends",
+                        "note": "Above all, watching the pro scene."
+                    }
+                ],
+                "status": [
+                    {
+                        "label": "Playing",
+                        "value": "The Legend of Zelda: Ocarina of Time (remake)"
+                    },
+                    {
+                        "label": "Up next",
+                        "value": "Red Dead Redemption 2"
                     }
                 ]
             },
             {
                 "id": "series",
-                "label": "Series",
+                "label": "Series and anime",
+                "top": {
+                    "name": "How I Met Your Mother",
+                    "note": "My comfort show: I've watched it several times."
+                },
                 "items": [
+                    {
+                        "name": "Aquí no hay quien viva",
+                        "note": "My other comfort show (a Spanish sitcom)."
+                    },
                     {
                         "name": "Game of Thrones"
                     },
@@ -537,30 +566,81 @@
                         "name": "Breaking Bad"
                     },
                     {
+                        "name": "Clone Wars",
+                        "note": "Ahsoka Tano's series."
+                    },
+                    {
+                        "name": "Jujutsu Kaisen"
+                    },
+                    {
                         "name": "Naruto"
                     },
                     {
-                        "name": "Clone Wars"
+                        "name": "Hazbin Hotel and Helluva Boss",
+                        "note": "And I know their songs."
+                    }
+                ],
+                "status": [
+                    {
+                        "label": "Up next",
+                        "value": "Neon Genesis Evangelion, and carrying on with One Piece"
                     }
                 ]
             },
             {
                 "id": "films",
                 "label": "Films",
+                "top": {
+                    "name": "Star Wars",
+                    "note": "My favourite saga, because it was my childhood. My character is Ahsoka Tano; in the films, Anakin Skywalker."
+                },
                 "items": [
                     {
-                        "name": "Star Wars",
-                        "note": "Die-hard fan."
+                        "name": "Spirited Away",
+                        "note": "My childhood obsession. I love everything by Studio Ghibli."
                     },
                     {
-                        "name": "The Lord of the Rings",
-                        "note": "Die-hard fan."
+                        "name": "Avengers: Infinity War",
+                        "note": "My favourite Marvel film, alongside Guardians of the Galaxy Vol. 3."
+                    },
+                    {
+                        "name": "Tobey Maguire's Spider-Man"
+                    },
+                    {
+                        "name": "Law Abiding Citizen"
+                    },
+                    {
+                        "name": "The Lord of the Rings"
                     },
                     {
                         "name": "Harry Potter",
                         "note": "Mandatory Christmas marathon."
                     }
-                ]
+                ],
+                "status": []
+            },
+            {
+                "id": "music",
+                "label": "Music",
+                "top": {
+                    "name": "Metalcore",
+                    "note": "What I listen to most now: Bring Me The Horizon, Poppy, Bad Omens and Slipknot."
+                },
+                "items": [
+                    {
+                        "name": "Guns N’ Roses",
+                        "note": "The band I have always loved."
+                    },
+                    {
+                        "name": "Musicals and soundtracks",
+                        "note": "Epic above all, plus the songs from Hazbin Hotel and Helluva Boss."
+                    },
+                    {
+                        "name": "Anime lofi",
+                        "note": "While I code. Sometimes I know the opening before I know which series it is from."
+                    }
+                ],
+                "status": []
             }
         ],
         "cta_title": "Shall we talk code… or role-playing?",
@@ -570,15 +650,29 @@
         "d20_result": "You rolled a {roll}.",
         "d20_crit": "Critical hit! Email me and let's celebrate",
         "d20_facts": [
-            "I started programming in high school, with a small video game for class.",
+            "I started programming in high school with Scratch: a game for learning Valencian by fighting zombies.",
             "My first real app was a grade calculator.",
             "I chose not to work in video games so they would stay my way to unwind.",
+            "World of Warcraft is the game I've played most. Horde, and I've raided on Mythic.",
+            "In Dungeons & Dragons I'm a player, not the dungeon master.",
+            "My Dungeons & Dragons classes: rogue and sorcerer.",
             "I build my computers from parts, measure voltages and overclock them.",
             "I like structures so much that I once considered studying architecture.",
-            "My favourite table: board games and long Dungeons & Dragons campaigns.",
-            "Star Wars and The Lord of the Rings: a fan through and through.",
-            "Harry Potter at Christmas is a mandatory marathon."
-        ]
+            "My favourite LEGO set of the ones I own is the mini Venator.",
+            "Star Wars is my favourite saga. My character: Ahsoka Tano.",
+            "Harry Potter at Christmas is a mandatory marathon.",
+            "While I code I usually put on lofi from anime series.",
+            "What I listen to most now: Bring Me The Horizon, Poppy, Bad Omens and Slipknot.",
+            "In Japan, an old Japanese man invited me to lunch at his home with his wife and then drove me to the station, in the middle of a mountain.",
+            "In Japan I saw the snow monkeys and dipped my feet in their waters.",
+            "In Kyoto I took a photo with the golden Kinkaku-ji temple behind me.",
+            "My favourite plan: a table with friends and board games.",
+            "To make up for so much screen time: walking and the gym.",
+            "I'm a Telematics Engineer.",
+            "A natural 20: as a good rogue, I know how to appreciate a critical hit."
+        ],
+        "everyday": "I really like **rock**, **heavy metal** and, lately, **metalcore**, although while I code I usually put on **lofi from anime series**. From **Japan** I keep an old Japanese man who invited me to lunch at his home with his wife and then drove me to the station, in the middle of a mountain. I also saw the snow monkeys there and dipped my feet in their waters.",
+        "favorites_intro": "I'm more of a single-player gamer, though I also play a lot of MMOs and competitive games. Shooters are the ones I'm least into."
     },
     "error_404": {
         "title": "Page Not Found - Iván Ciudad Espinar",

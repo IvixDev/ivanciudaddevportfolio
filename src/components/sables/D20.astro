@@ -3,10 +3,12 @@ import IconDice from "@tabler/icons/outline/dice-5.svg";
 import { getMessages } from "../../i18n/utils";
 
 /**
- * Tirada de d20: cada tirada enseña un dato real de Iván. Un 20 es crítico y lleva al contacto.
- * Sin JS se ve el primer dato; el resultado se anuncia con aria-live.
+ * Tirada de d20: cada cara enseña un dato real de Iván (veinte datos, uno por cara). Un 20 es crítico y lleva al contacto.
+ * Sin JS se ve el primer dato; el resultado se anuncia con aria-live. La caja tiene alto fijo (el texto reserva
+ * sitio para el dato más largo y el enlace del crítico ocupa su hueco aunque esté oculto) para que no salte.
  * El dado se dibuja como un icosaedro visto de frente (silueta hexagonal y la cara central con el número).
- * Al tirar, el dado rueda unos 700 ms mientras el número cambia y se para en el resultado. Un 20 enciende un sable rojo sobre la caja.
+ * Al tirar, el dado gira sobre sí mismo (~650 ms) con el número apagado; al pararse aparece el resultado con un pequeño
+ * zoom. El número nunca gira: solo cambia. Un 20 enciende un sable rojo sobre la caja.
  * Con movimiento reducido el número solo aparece y el sable solo se ilumina.
  */
 const m = getMessages(Astro.currentLocale);
@@ -25,19 +27,20 @@ const email = m.common.email_address;
       <IconDice width={22} height={22} aria-hidden="true" />
       {d20_button}
     </button>
-    <div aria-hidden="true" class="relative size-28 md:size-32" data-d20-die>
-      <svg viewBox="0 0 100 100" class="size-full overflow-visible" fill="none" stroke-linejoin="round">
+    <div aria-hidden="true" class="relative size-28 md:size-32">
+      <svg viewBox="0 0 100 100" class="size-full overflow-visible" data-d20-die fill="none" stroke-linejoin="round">
         <polygon points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" class="fill-sith/10 stroke-sith" stroke-width="2.5" style="filter: drop-shadow(0 0 6px var(--color-sith))"></polygon>
         <polygon points="50,24 77,68 23,68" class="fill-sith/15 stroke-core" stroke-width="1.8"></polygon>
         <path d="M50 3 L50 24 M91 26.5 L50 24 M91 26.5 L77 68 M91 73.5 L77 68 M50 97 L77 68 M50 97 L23 68 M9 73.5 L23 68 M9 26.5 L23 68 M9 26.5 L50 24" class="stroke-sith" stroke-width="1.4" opacity="0.8"></path>
       </svg>
-      <span class="absolute inset-x-0 top-[47%] -translate-y-1/2 text-center font-condensed text-3xl leading-none font-extrabold tabular-nums text-core md:text-4xl" data-d20-number>20</span>
+      <!-- El número no gira con el dado: va centrado en la cara frontal (incentro del triángulo, ~53% de alto). -->
+      <span class="absolute inset-x-0 top-[53%] -translate-y-1/2 text-center font-condensed text-2xl leading-none font-extrabold tabular-nums text-core md:text-3xl" data-d20-number>20</span>
     </div>
   </div>
-  <p class="mt-5 min-h-[3.5em] max-w-[52ch] text-lg leading-snug" aria-live="polite" data-d20-fact>
+  <p class="mt-5 h-[7em] max-w-[52ch] text-lg leading-snug md:h-[3.6em]" aria-live="polite" data-d20-fact>
     {facts[0]}
   </p>
-  <a href={`mailto:${email}`} class="hidden font-semibold underline underline-offset-4 hover:neon" data-d20-crit>{d20_crit}</a>
+  <a href={`mailto:${email}`} class="invisible inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:neon" data-d20-crit>{d20_crit}</a>
 </div>
 
 <script>
@@ -45,7 +48,7 @@ const email = m.common.email_address;
     const facts: string[] = JSON.parse(root.dataset.facts ?? "[]");
     const button = root.querySelector<HTMLButtonElement>("[data-d20-roll]");
     const number = root.querySelector<HTMLElement>("[data-d20-number]");
-    const die = root.querySelector<HTMLElement>("[data-d20-die]");
+    const die = root.querySelector<SVGSVGElement>("[data-d20-die]");
     const fact = root.querySelector<HTMLElement>("[data-d20-fact]");
     const crit = root.querySelector<HTMLElement>("[data-d20-crit]");
     const flash = root.querySelector<HTMLElement>("[data-d20-flash]");
@@ -55,30 +58,30 @@ const email = m.common.email_address;
       const roll = 1 + Math.floor(Math.random() * 20);
       const showResult = () => {
         if (number) number.textContent = String(roll);
-        if (fact) fact.textContent = `${(root.dataset.result ?? "").replace("{roll}", String(roll))} ${facts[roll % facts.length]}`;
-        crit?.classList.toggle("hidden", roll !== 20);
+        if (fact) fact.textContent = `${(root.dataset.result ?? "").replace("{roll}", String(roll))} ${facts[(roll - 1) % facts.length]}`;
+        crit?.classList.toggle("invisible", roll !== 20);
       };
-      if (reduce.matches) showResult();
+      const reveal = () => {
+        showResult();
+        number?.animate(
+          reduce.matches
+            ? [{ opacity: 0 }, { opacity: 1 }]
+            : [
+                { opacity: 0, transform: "scale(0.5)" },
+                { opacity: 1, transform: "scale(1.15)", offset: 0.6 },
+                { opacity: 1, transform: "none" },
+              ],
+          { duration: reduce.matches ? 150 : 260, easing: easeOut, fill: "forwards" },
+        );
+      };
+      if (reduce.matches) reveal();
       else {
-        // Mientras rueda, el número va cambiando; al pararse queda el resultado.
-        const spin = window.setInterval(() => {
-          if (number) number.textContent = String(1 + Math.floor(Math.random() * 20));
-        }, 70);
-        window.setTimeout(() => {
-          window.clearInterval(spin);
-          showResult();
-        }, 560);
+        // El número se apaga mientras el dado gira y el resultado aparece cuando se para.
+        number?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });
+        die
+          ?.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(720deg)" }], { duration: 650, easing: easeOut })
+          .finished.then(reveal, reveal);
       }
-      die?.animate(
-        reduce.matches
-          ? [{ opacity: 0.4 }, { opacity: 1 }]
-          : [
-              { transform: "translateX(-24px) rotate(-200deg) scale(0.75)" },
-              { transform: "translateX(6px) rotate(-30deg) scale(1.05)", offset: 0.7 },
-              { transform: "none" },
-            ],
-        { duration: reduce.matches ? 200 : 700, easing: easeOut },
-      );
       if (roll === 20)
         flash?.animate(
           reduce.matches

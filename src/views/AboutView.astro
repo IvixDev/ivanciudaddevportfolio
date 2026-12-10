@@ -33,6 +33,7 @@ const schemas = [buildProfilePageSchema(t, "about"), buildBreadcrumbSchema(t, "a
         </h1>
         <p class="mt-6 max-w-[60ch] type-lead enter [animation-delay:60ms]"><Rich text={about.origin} /></p>
         <p class="mt-4 max-w-[60ch] type-lead enter [animation-delay:120ms]"><Rich text={about.work} /></p>
+        <p class="mt-4 max-w-[60ch] type-lead enter [animation-delay:180ms]"><Rich text={about.everyday} /></p>
       </div>
       <figure class="w-full max-w-sm lg:col-span-5 lg:justify-self-end">
         <Image src={japanImg} alt={about.japan_alt} widths={[480, 720, 1000]} sizes="384px" loading="eager" fetchpriority="high" class="glow-ease aspect-[4/5] w-full rounded-lg object-cover hover:glow-ring" />
@@ -75,11 +76,17 @@ const schemas = [buildProfilePageSchema(t, "about"), buildBreadcrumbSchema(t, "a
 
   <section aria-labelledby="fav-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
     <SectionHead id="fav-title" title={about.favorites_title} />
-    <div class="neon-sith mt-8 grid gap-10 md:grid-cols-3">
+    <p class="mt-4 max-w-[62ch] type-prose">{about.favorites_intro}</p>
+    <!-- Un bloque por categoría: el favorito destacado (h4 con neón), imprescindibles con nota y lo que juego o tengo pendiente. -->
+    <div class="neon-sith mt-10 grid gap-x-12 gap-y-14 md:grid-cols-2">
       {about.favorites.map((group) => (
         <div>
-          <h3 class="font-condensed text-2xl font-bold">{group.label}</h3>
-          <ul class="mt-3 divide-y divide-rail border-y border-rail">
+          <h3 class="font-condensed text-3xl font-bold">{group.label}</h3>
+          <div class="group glow-ease mt-4 rounded-lg border border-rail bg-void-raised p-5 hover:glow-ring">
+            <h4 class="font-condensed text-2xl font-bold">{group.top.name}</h4>
+            <p class="mt-1 type-prose">{group.top.note}</p>
+          </div>
+          <ul class="mt-4 divide-y divide-rail border-b border-rail">
             {group.items.map((item) => (
               <li class="group py-3">
                 <p class="glow-ease text-lg font-semibold group-hover:neon-strong">{item.name}</p>
@@ -87,6 +94,16 @@ const schemas = [buildProfilePageSchema(t, "about"), buildBreadcrumbSchema(t, "a
               </li>
             ))}
           </ul>
+          {group.status.length > 0 && (
+            <dl class="mt-4 grid gap-1">
+              {group.status.map((entry) => (
+                <div class="flex flex-wrap gap-x-2">
+                  <dt class="font-semibold text-crawl">{entry.label}:</dt>
+                  <dd class="text-body">{entry.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       ))}
     </div>
