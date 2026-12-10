@@ -18,10 +18,10 @@
 const top = "calc(var(--mid) - var(--amp) - 2px)";
 const bottom = "calc(var(--mid) + var(--amp) - 2px)";
 const shots = [
-  ["0s", top],
-  ["0.1s", top],
-  ["-0.7s", bottom],
-  ["-0.6s", bottom],
+  ["0.72s", top],
+  ["0.84s", top],
+  ["1.92s", bottom],
+  ["2.04s", bottom],
 ] as const;
 const shotClass =
   "saber-blade absolute left-(--muzzle) h-1 w-[clamp(3rem,10cqw,10rem)] origin-left rounded-full opacity-0 animate-shot motion-reduce:animate-none";
@@ -48,7 +48,7 @@ const shotClass =
         }
       </div>
       <div class="animate-weave motion-reduce:-translate-y-(--amp) motion-reduce:animate-none">
-        <div class="animate-bank [animation-delay:-0.35s] motion-reduce:animate-none">
+        <div class="animate-bank motion-reduce:animate-none">
         <svg viewBox="30 0 60 60" class="w-full" fill="none">
           <defs>
             <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
@@ -82,30 +82,33 @@ const shotClass =
         }
       </div>
       <div class="animate-weave motion-reduce:translate-y-(--amp) motion-reduce:animate-none">
-        <div class="animate-bank [animation-delay:-0.35s] motion-reduce:animate-none">
+        <div class="animate-bank motion-reduce:animate-none">
         <svg viewBox="0 0 120 60" class="w-full" fill="none">
           <defs>
-            <filter id="glow-green" x="-100%" y="-100%" width="300%" height="300%">
+            <filter id="glow-xw" x="-100%" y="-100%" width="300%" height="300%">
               <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
               <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
             </filter>
           </defs>
-          <!-- Cuatro alas abiertas en X: el par lejano, más oscuro y más abierto; el cercano, claro. Cada punta lleva su cañón. -->
+          <!-- Cuatro alas abiertas en X: el par lejano, más oscuro y más abierto; el cercano, claro. Cada punta lleva su cañón. Detalles en rojo; dispara en verde. -->
           <polygon points="44,27 28,3 38,3 60,27" fill="#9aa2ae"></polygon>
           <polygon points="44,33 28,57 38,57 60,33" fill="#9aa2ae"></polygon>
           <rect x="28" y="1.5" width="42" height="2" rx="1" fill="#7d8592"></rect>
           <rect x="28" y="56.5" width="42" height="2" rx="1" fill="#7d8592"></rect>
           <polygon points="50,26 40,12 52,12 70,26" fill="#e4e8ee"></polygon>
           <polygon points="50,34 40,48 52,48 70,34" fill="#e4e8ee"></polygon>
+          <!-- Franjas rojas en las alas cercanas -->
+          <polygon points="45,19 43,16 55,16 58,19" fill="var(--color-sith)"></polygon>
+          <polygon points="45,41 43,44 55,44 58,41" fill="var(--color-sith)"></polygon>
           <rect x="40" y="10.5" width="46" height="2" rx="1" fill="#c3cad4"></rect>
           <rect x="40" y="47.5" width="46" height="2" rx="1" fill="#c3cad4"></rect>
-          <rect x="84" y="10.5" width="4" height="2" rx="1" fill="var(--color-bolt-green)"></rect>
-          <rect x="84" y="47.5" width="4" height="2" rx="1" fill="var(--color-bolt-green)"></rect>
+          <rect x="84" y="10.5" width="4" height="2" rx="1" fill="var(--color-sith)"></rect>
+          <rect x="84" y="47.5" width="4" height="2" rx="1" fill="var(--color-sith)"></rect>
           <!-- Motores en la raíz de las alas -->
           <rect x="38" y="21.5" width="18" height="5" rx="2.5" fill="#c3cad4"></rect>
           <rect x="38" y="33.5" width="18" height="5" rx="2.5" fill="#c3cad4"></rect>
-          <circle cx="38" cy="24" r="2.6" fill="#eafff1" stroke="var(--color-bolt-green)" stroke-width="1.5" filter="url(#glow-green)"></circle>
-          <circle cx="38" cy="36" r="2.6" fill="#eafff1" stroke="var(--color-bolt-green)" stroke-width="1.5" filter="url(#glow-green)"></circle>
+          <circle cx="38" cy="24" r="2.6" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter="url(#glow-xw)"></circle>
+          <circle cx="38" cy="36" r="2.6" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter="url(#glow-xw)"></circle>
           <!-- Fuselaje largo y estrecho con la cabina atrás -->
           <polygon points="40,30 50,26 102,28.5 120,30 102,31.5 50,34" fill="#f8fafc"></polygon>
           <rect x="56" y="29" width="36" height="2" fill="#c3cad4"></rect>

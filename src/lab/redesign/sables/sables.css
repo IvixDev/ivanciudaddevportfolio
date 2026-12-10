@@ -30,56 +30,56 @@
     }
   }
 
-  /* Franja bajo el hero (ShipChase.astro): persecución en bucle de 11.2 s a todo el ancho.
-     Ida (0–5 s): la blanca huye de izquierda a derecha y la negra la persigue disparando.
-     Vuelta (5.6–10.6 s): la negra huye de derecha a izquierda y la blanca la persigue disparando.
+  /* Franja bajo el hero (ShipChase.astro): persecución en bucle de 10.4 s a todo el ancho.
+     Ida (0–4.6 s): la blanca huye de izquierda a derecha y la negra la persigue disparando.
+     Vuelta (5.2–9.8 s): la negra huye de derecha a izquierda y la blanca la persigue disparando.
      Recorridos en cqw (la franja es el contenedor); tamaños en --ship y --amp (los define la franja).
-     La que persigue va justo una S (1.4 s) por detrás: pasa por donde pasó la otra y siempre está a su misma altura.
-     Dispara al llegar a cada extremo de la S, apuntando a donde está la otra; mientras el tiro vuela, la otra
-     ya se aparta hacia el centro, así que el tiro pasa rozando por donde estaba. */
-  --animate-chase-white: chase-white 11.2s linear infinite;
-  --animate-chase-black: chase-black 11.2s linear infinite;
-  --animate-armed-white: armed-white 11.2s step-end infinite;
-  --animate-armed-black: armed-black 11.2s step-end infinite;
-  --animate-weave: weave 1.4s infinite;
-  --animate-bank: bank 1.4s infinite;
-  --animate-shot: shot 1.4s linear infinite;
+     Vuelo en tramos: recto 0.84 s, esquiva rápida de 0.36 s al otro carril, recto otra vez, esquiva de vuelta (2.4 s).
+     Las dos naves cambian de carril a la vez, así que la que persigue siempre tiene a la otra en línea: dispara justo
+     antes de la esquiva y el tiro pasa por donde estaba la otra un instante antes. */
+  --animate-chase-white: chase-white 10.4s linear infinite;
+  --animate-chase-black: chase-black 10.4s linear infinite;
+  --animate-armed-white: armed-white 10.4s step-end infinite;
+  --animate-armed-black: armed-black 10.4s step-end infinite;
+  --animate-weave: weave 2.4s infinite;
+  --animate-bank: bank 2.4s infinite;
+  --animate-shot: shot 2.4s linear infinite;
 
   @keyframes chase-white {
     0% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(1);
     }
-    32.14%,
-    62.4% {
+    34.62%,
+    59.5% {
       transform: translateX(104cqw) scaleX(1);
     }
-    62.5% {
+    59.62% {
       transform: translateX(104cqw) scaleX(-1);
     }
-    94.64% {
+    94.23% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(-1);
     }
-    94.7%,
+    94.3%,
     100% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(1);
     }
   }
   @keyframes chase-black {
     0%,
-    12.5% {
+    9.62% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(1);
     }
-    44.64%,
+    44.23%,
     49.9% {
       transform: translateX(104cqw) scaleX(1);
     }
     50% {
       transform: translateX(104cqw) scaleX(-1);
     }
-    82.14% {
+    84.62% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(-1);
     }
-    82.2%,
+    84.7%,
     100% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(1);
     }
@@ -89,10 +89,10 @@
     0% {
       opacity: 0;
     }
-    12.5% {
+    9.62% {
       opacity: 1;
     }
-    44.64% {
+    44.23% {
       opacity: 0;
     }
   }
@@ -100,39 +100,47 @@
     0% {
       opacity: 0;
     }
-    62.5% {
+    59.62% {
       opacity: 1;
     }
-    94.64% {
+    94.23% {
       opacity: 0;
     }
   }
-  /* La S, como una onda: arriba → abajo → arriba, cada mitad con la curva de un seno (sin quiebros). */
+  /* Carril de arriba, esquiva hacia abajo, carril de abajo, esquiva hacia arriba. */
   @keyframes weave {
     0%,
+    35%,
     100% {
       transform: translateY(calc(-1 * var(--amp)));
-      animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
     }
-    50% {
+    50%,
+    85% {
       transform: translateY(var(--amp));
-      animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
     }
   }
-  /* La inclinación va un cuarto de S por delante de la altura (se aplica con 0.35 s de retraso negativo):
-     morro abajo mientras baja, recto en los extremos, morro arriba mientras sube. */
+  /* El morro solo se inclina durante la esquiva: baja al bajar, sube al subir, y vuelve a recto. */
   @keyframes bank {
     0%,
+    35%,
+    50%,
+    85%,
     100% {
-      transform: rotate(-9deg);
+      transform: rotate(0deg);
       animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
     }
-    50% {
-      transform: rotate(9deg);
+    42.5% {
+      transform: rotate(12deg);
+      animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    }
+    92.5% {
+      transform: rotate(-12deg);
       animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
     }
   }
-  /* Un disparo sale en un extremo de la S, cruza ~60 cqw en 0.56 s y se apaga hasta el siguiente. */
+  /* Un disparo cruza ~60 cqw en 0.56 s y se apaga hasta el siguiente ciclo. */
   @keyframes shot {
     0% {
       opacity: 0;
@@ -141,14 +149,39 @@
     1% {
       opacity: 1;
     }
-    40% {
+    23% {
       opacity: 1;
       transform: translateX(60cqw) scaleX(1);
     }
-    43%,
+    26%,
     100% {
       opacity: 0;
       transform: translateX(66cqw) scaleX(1);
+    }
+  }
+
+  /* La estación del retrato dispara su rayo cada 7 s: se extiende en 0.3 s, aguanta y se apaga. */
+  --animate-superlaser: superlaser 7s infinite;
+  @keyframes superlaser {
+    0%,
+    70% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    71% {
+      opacity: 1;
+      transform: scaleX(0.05);
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    76%,
+    86% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    94%,
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
     }
   }
 }
