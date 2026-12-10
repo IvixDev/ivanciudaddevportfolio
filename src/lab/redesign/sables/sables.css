@@ -368,32 +368,39 @@
   }
 }
 
-/* Títulos de sección: amarillos y, al hacer scroll, entran inclinados desde abajo y se alejan al salir por arriba,
-   como el texto de las películas. Solo el título se mueve; el texto que se lee queda quieto.
-   Va atado al scroll (sin JS). Sin soporte (Firefox) o con movimiento reducido el título queda quieto. */
-@keyframes title-crawl {
-  0% {
-    opacity: 0;
-    transform: perspective(40rem) rotateX(45deg) translateY(1.5rem);
-  }
-  25%,
-  88% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-    transform: perspective(40rem) rotateX(45deg) translateY(-0.5rem) scale(0.9);
-  }
-}
+/* Títulos en amarillo: guiño propio al texto de apertura de las películas. */
 @utility title-crawl {
   color: var(--color-crawl);
-  transform-origin: 50% 100%;
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: title-crawl linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
+}
+
+/* Secciones al hacer scroll, como el texto de las películas: cada sección entra inclinada desde abajo y,
+   cuando ya casi ha salido por arriba, se inclina y se aleja. Solo en los bordes de la pantalla: mientras
+   se lee, la sección está recta y quieta (la entrada acaba a 35vh del borde de abajo; la salida empieza
+   cuando su final está a 35vh del borde de arriba). Atado al scroll, sin JS. Sin soporte (Firefox) o con
+   movimiento reducido las secciones están quietas. Los héroes (secciones sin aria-labelledby) no se mueven. */
+@keyframes section-crawl-in {
+  from {
+    opacity: 0;
+    transform: perspective(60rem) rotateX(22deg) translateY(5rem);
+  }
+}
+@keyframes section-crawl-out {
+  to {
+    opacity: 0;
+    transform: perspective(60rem) rotateX(22deg) translateY(-3rem) scale(0.9);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section[aria-labelledby] {
+      transform-origin: 50% 100%;
+      animation:
+        section-crawl-in linear both,
+        section-crawl-out linear forwards;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry 35vh,
+        exit calc(100% - 35vh) exit 100%;
     }
   }
 }
