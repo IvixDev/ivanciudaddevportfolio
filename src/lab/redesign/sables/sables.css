@@ -460,6 +460,29 @@
   }
 }
 
+/* Cursor de sable (SaberCursor.astro): con él activo se oculta el cursor del sistema salvo en campos de texto. */
+.saber-cursor-on,
+.saber-cursor-on * {
+  cursor: none;
+}
+.saber-cursor-on :is(input, textarea, select, [contenteditable]) {
+  cursor: auto;
+}
+.saber-cursor-blade {
+  filter: drop-shadow(0 0 3px var(--color-jedi)) drop-shadow(0 0 6px rgb(61 165 255 / 0.6));
+}
+.saber-spark {
+  position: fixed;
+  z-index: 60;
+  width: 9px;
+  height: 2px;
+  border-radius: 9999px;
+  pointer-events: none;
+  box-shadow:
+    0 0 4px 1px var(--color-jedi),
+    0 0 10px 2px rgb(61 165 255 / 0.7);
+}
+
 /* Página actual en el menú: una hoja de sable fina bajo el enlace en lugar del subrayado. */
 @utility saber-underline {
   position: relative;

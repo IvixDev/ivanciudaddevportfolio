@@ -1,5 +1,6 @@
 ---
 import LabDoc from "../LabDoc.astro";
+import SaberCursor from "./SaberCursor.astro";
 import Logo from "../../../components/ui/Logo.astro";
 import { getMessages } from "../../../i18n/utils";
 import { githubUrl, linkedinUrl } from "../links";
@@ -66,6 +67,8 @@ const pages = [
       </ul>
     </div>
   </footer>
+
+  <SaberCursor />
 
   <!-- Salto al hiperespacio al llegar desde otra página de /lab/sables (transición de vista entre documentos). -->
   <div data-hyperspace aria-hidden="true" class="hyperspace pointer-events-none fixed inset-0 z-50 opacity-0"></div>
