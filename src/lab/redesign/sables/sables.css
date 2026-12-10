@@ -30,21 +30,19 @@
     }
   }
 
-  /* Franja del hero (ShipChase.astro): persecución en S a todo el ancho. Recorridos en cqw (la franja es el contenedor),
-     tamaños en --ship y --amp (los define la franja). Las dos naves recorren la misma trayectoria; la negra va 1.2 s
-     por detrás, así que pasa por donde pasó la blanca. La S dura 2.8 s: cuando un disparo rojo llega a la altura de la
-     blanca (~0.2 s), ella ya está en el otro extremo. */
-  --animate-chase: chase 6.25s linear infinite;
-  --animate-weave: weave 2.8s infinite;
-  --animate-shot: shot 2.8s linear infinite;
+  /* Franja bajo el hero (ShipChase.astro): una pasada en S a todo el ancho, de menos de 5 s en total.
+     Recorridos en cqw (la franja es el contenedor); tamaños en --ship y --amp (los define la franja).
+     Las dos naves recorren la misma trayectoria; la negra va 1 s por detrás, así que pasa por donde pasó la blanca.
+     La S dura 2.4 s: cuando un disparo rojo llega a la altura de la blanca (~0.2 s), ella está en el otro extremo. */
+  --animate-chase: chase 3.6s linear both;
+  --animate-weave: weave 2.4s 2 both;
+  --animate-shot: shot 2.4s linear both;
 
-  /* 5 s cruzando y 1.25 s fuera de pantalla, para que la vuelta no se vea: la negra sale antes de que la blanca reaparezca. */
   @keyframes chase {
-    0% {
+    from {
       transform: translateX(calc(-1 * var(--ship) - 4cqw));
     }
-    80%,
-    100% {
+    to {
       transform: translateX(104cqw);
     }
   }
@@ -56,17 +54,17 @@
       animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
     }
     25% {
-      transform: translateY(0) rotate(14deg);
+      transform: translateY(0) rotate(10deg);
     }
     50% {
       transform: translateY(var(--amp)) rotate(0deg);
       animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
     }
     75% {
-      transform: translateY(0) rotate(-14deg);
+      transform: translateY(0) rotate(-10deg);
     }
   }
-  /* Un disparo sale al llegar a un extremo de la S, cruza ~60 cqw en 0.36 s y se apaga. */
+  /* Un disparo sale al llegar a un extremo de la S, cruza ~60 cqw en 0.3 s y se apaga. */
   @keyframes shot {
     0% {
       opacity: 0;

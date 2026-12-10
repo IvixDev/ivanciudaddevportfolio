@@ -1,30 +1,28 @@
 ---
-import IconPause from "@tabler/icons/outline/player-pause.svg";
-import IconPlay from "@tabler/icons/outline/player-play.svg";
-
 /**
- * Franja del hero, a todo el ancho de la pantalla: una persecución entre dos naves de diseño propio.
- * La blanca huye haciendo eses; la negra la sigue por la misma trayectoria 1.2 s por detrás y dispara en rojo
- * en cada extremo de la S. Los disparos pasan por donde estaba la blanca, nunca por donde está: siempre esquiva.
- * - Movimiento continuo > 5 s: lleva botón de pausa (WCAG 2.2.2) y se para fuera de pantalla.
- * - prefers-reduced-motion: un fotograma quieto, con un disparo rojo pasando por encima de la blanca.
+ * Franja bajo el hero, a todo el ancho de la pantalla: una persecución entre dos naves de diseño propio.
+ * La blanca huye haciendo eses; la negra la sigue por la misma trayectoria 1 s por detrás y dispara en rojo
+ * en los extremos de la S. Los disparos pasan por donde estaba la blanca, nunca por donde está: siempre esquiva.
  *
- * Tiempos (ver `chase`, `weave` y `shot` en sables.css): una pasada son 5 s cruzando + 1.25 s fuera (6.25 s)
- * y una S completa 2.8 s. La blanca empieza a mitad de pantalla (-3.125 s) y la negra 1.2 s después (-1.925 s).
- * El disparo de arriba sale en la fase 0 de la S de la negra y el de abajo 1.4 s después.
+ * Es una sola pasada de 4.6 s (la blanca cruza en 3.6 s y la negra sale 1 s después). Al durar menos de 5 s
+ * no necesita botón de pausa (WCAG 2.2.2). Vuelve a pasar cada vez que la franja entra de nuevo en pantalla.
+ * prefers-reduced-motion: un fotograma quieto, con un disparo rojo pasando por encima de la blanca.
+ *
+ * Tiempos (ver `chase`, `weave` y `shot` en sables.css): una S completa dura 2.4 s. La negra está en el
+ * extremo de abajo a los 2.2 s y en el de arriba a los 3.4 s; en ese momento la blanca está en el extremo contrario.
  * Tamaños: --ship es el ancho de cada nave y --amp la altura de la S; la franja mide lo justo para los dos.
  */
-const white = "-3.125s";
-const black = "-1.925s";
+const white = "0s";
+const black = "1s";
 const shots = [
-  { top: "calc(var(--ship) / 4 - var(--amp) - 2px)", delay: black, still: true },
-  { top: "calc(var(--ship) / 4 + var(--amp) - 2px)", delay: "-3.325s", still: false },
+  { top: "calc(var(--ship) / 4 - var(--amp) - 2px)", delay: "3.4s", still: true },
+  { top: "calc(var(--ship) / 4 + var(--amp) - 2px)", delay: "2.2s", still: false },
 ];
 ---
 
 <div
   data-scene
-  class="@container relative h-[calc(var(--ship)/2+2*var(--amp)+1.5rem)] w-full [--amp:clamp(2.25rem,4.4vw,4rem)] [--ship:clamp(4.5rem,8vw,7.5rem)] [&[data-paused]_*]:[animation-play-state:paused]"
+  class="@container relative h-[calc(var(--ship)/2+2*var(--amp)+1rem)] w-full [--amp:clamp(1.25rem,2.4vw,2.25rem)] [--ship:clamp(3.5rem,6vw,6rem)]"
 >
   <div
     aria-hidden="true"
@@ -88,36 +86,21 @@ const shots = [
       </div>
     </div>
   </div>
-
-  <button
-    type="button"
-    data-scene-toggle
-    aria-pressed="false"
-    class="group absolute right-5 bottom-0 z-10 inline-flex size-11 items-center justify-center rounded-full border border-rail bg-void/80 text-dim transition-colors duration-150 hover:text-chalk md:right-10 motion-reduce:hidden"
-  >
-    <span class="sr-only">Pausar la animación de las naves</span>
-    <IconPause width={18} height={18} aria-hidden="true" class="group-aria-pressed:hidden" />
-    <IconPlay width={18} height={18} aria-hidden="true" class="hidden group-aria-pressed:block" />
-  </button>
 </div>
 
 <script>
+  // Cada vez que la franja vuelve a entrar en pantalla, las naves pasan otra vez (la primera, al cargar).
   for (const scene of document.querySelectorAll<HTMLElement>("[data-scene]")) {
-    const toggle = scene.querySelector<HTMLButtonElement>("[data-scene-toggle]");
-    let pausedByUser = false;
-    let visible = true;
-    const apply = () => scene.toggleAttribute("data-paused", pausedByUser || !visible);
-
-    toggle?.addEventListener("click", () => {
-      pausedByUser = !pausedByUser;
-      toggle.setAttribute("aria-pressed", String(pausedByUser));
-      apply();
-    });
-
-    // Fuera de pantalla no hace falta gastar GPU ni batería.
+    let seen = true;
     new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? true;
-      apply();
+      const visible = entry?.isIntersecting ?? false;
+      if (visible && !seen) {
+        for (const animation of scene.getAnimations({ subtree: true })) {
+          animation.currentTime = 0;
+          animation.play();
+        }
+      }
+      seen = visible;
     }).observe(scene);
   }
 </script>
