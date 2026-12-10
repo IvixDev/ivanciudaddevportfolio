@@ -1,0 +1,29 @@
+---
+/** Nave negra de la persecución: cabina redonda entre dos alas planas en ángulo. Diseño propio (guiño, no copia). Se pinta mirando a la derecha. */
+interface Props {
+  /** Id único del filtro de brillo: hay una copia de la nave por pasada. */
+  glowId: string;
+}
+
+const { glowId } = Astro.props;
+---
+
+<svg viewBox="30 0 60 60" class="w-full" fill="none">
+  <defs>
+    <filter id={glowId} x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
+      <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+    </filter>
+  </defs>
+  <!-- Dos alas planas en ángulo, unidas a la cabina por un mástil -->
+  <rect x="56" y="10" width="8" height="40" fill="#15181e"></rect>
+  <polygon points="38,2 86,2 76,12 46,12" fill="#07080b" stroke="#4a515d" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <polygon points="46,48 76,48 86,58 38,58" fill="#07080b" stroke="#4a515d" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <line x1="50" y1="7" x2="72" y2="7" stroke="#2a2f38" stroke-width="1.5"></line>
+  <line x1="50" y1="53" x2="72" y2="53" stroke="#2a2f38" stroke-width="1.5"></line>
+  <!-- Cabina redonda con la ventana roja; los motores, detrás -->
+  <circle cx="60" cy="30" r="13" fill="#07080b" stroke="#4a515d" stroke-width="1.5"></circle>
+  <circle cx="64" cy="30" r="5.5" fill="#15181e" stroke="var(--color-sith)" stroke-width="1.5"></circle>
+  <circle cx="46" cy="26" r="2.5" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter={`url(#${glowId})`}></circle>
+  <circle cx="46" cy="34" r="2.5" fill="#ffecec" stroke="var(--color-sith)" stroke-width="1.5" filter={`url(#${glowId})`}></circle>
+</svg>

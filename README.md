@@ -10,8 +10,8 @@ Personal portfolio of Iván Ciudad Espinar, software developer. A static, biling
 ## Highlights
 
 - **Four pages:** Home, Projects, Career and About, plus localized 404 and 500 pages.
-- **Lighthouse (mobile):** 100 accessibility and 100 SEO on every route, with performance at 99.
-- **About 5 KB of client JavaScript (gzip).** There is no UI framework on the client: just Astro's `ClientRouter` and a few small scripts.
+- **A Star Wars–inspired design of its own:** blue and red lightsabers carry the timelines, headings use the opening-crawl yellow and sections enter like an opening crawl. See [`DESIGN.md`](DESIGN.md).
+- **No UI framework on the client:** a few small scripts (saber toggles, the d20, the station beam and the saber cursor).
 - **Typed i18n:** every string lives in `es.json` / `en.json`, and a missing English key fails the build.
 - **Quality gates in CI:** ESLint (with `jsx-a11y`), Vitest and `astro check` run on every pull request.
 
@@ -21,20 +21,19 @@ Personal portfolio of Iván Ciudad Espinar, software developer. A static, biling
 
 Spanish is the default locale and lives at the root: `/proyectos`, `/trayectoria-profesional` and `/sobre-mi`. English lives under `/en`: `/en/projects`, `/en/career` and `/en/about-me`.
 
-The language switch maps each page to its counterpart in the other language. It keeps the scroll position and does not replay entrance animations, so switching feels like changing the text, not loading a new page.
+The language switch maps each page to its counterpart in the other language and keeps the scroll position.
 
 ### Design system
 
-All design tokens are defined in the `@theme` block of [`src/styles/global.css`](src/styles/global.css): colors, fonts, radii, shadows, durations and animations. Components use the token utilities (`bg-ink`, `text-muted`, `border-line`) and never raw hex values. The full reference, with verified contrast ratios, is in [`docs/redesign/design-system.md`](docs/redesign/design-system.md).
+All design tokens and utilities are defined in [`src/styles/global.css`](src/styles/global.css) (`@theme` and `@utility`): colors, the Archivo font, the saber glows, buttons, holographic cards and animations. The components live in [`src/components/sables`](src/components/sables). The full reference is [`DESIGN.md`](DESIGN.md).
 
 ### Accessibility (WCAG 2.2 AA)
 
 - A skip link, semantic landmarks and a single `h1` per page.
-- The mobile menu sets `aria-expanded`, closes with Escape and returns focus to the toggle.
-- The favorites tabs follow the WAI-ARIA tabs pattern (arrow keys, Home and End).
-- The project filter uses `aria-pressed` and an `aria-live` result count.
+- Each saber hilt is a button with `aria-pressed` that retracts and ignites its blade.
+- The d20 announces each roll with `aria-live`.
 - Touch targets are at least 44 px, focus is always visible and contrast has been checked.
-- Every animation is turned off under `prefers-reduced-motion: reduce`.
+- Under `prefers-reduced-motion: reduce`, movement is turned off: the crawl, the saber ignition, the ship chase, the hyperspace jump and the saber cursor. The only exception the owner chose is that the ship chase has no pause button (WCAG 2.2.2).
 
 ### SEO
 
@@ -47,7 +46,7 @@ All design tokens are defined in the `@theme` block of [`src/styles/global.css`]
 
 - Static output, with images optimized through `astro:assets` (`<Image>` and `<Picture>`, AVIF/WebP).
 - Icons are [Tabler](https://tabler.io/icons) SVGs imported as Astro components and inlined at build time, so no icon library or runtime is shipped.
-- The Onest and Bricolage Grotesque fonts are self-hosted and preloaded (latin subset).
+- The Archivo variable font (with its width axis) is self-hosted and preloaded (latin subset).
 - Vercel Analytics and Speed Insights collect real-user metrics.
 
 ## Tech stack
@@ -62,7 +61,7 @@ Versions are the ranges declared in `package.json`.
 | Icons | `@tabler/icons` ^3.49.0 (SVG) |
 | SEO | `astro-seo` ^0.8.4, `@astrojs/sitemap` ^3.7.4 |
 | Images | `sharp` ^0.35.5 |
-| Fonts | `@fontsource-variable/onest`, `@fontsource-variable/bricolage-grotesque`, `@fontsource-variable/jetbrains-mono` |
+| Fonts | `@fontsource-variable/archivo` |
 | Analytics | `@vercel/analytics`, `@vercel/speed-insights` |
 | Quality | `eslint` 9 (`typescript-eslint` strict, `eslint-plugin-astro`, `eslint-plugin-jsx-a11y`), `vitest` 5 |
 
@@ -159,7 +158,7 @@ Each rewrite also forwards subpaths (`/:path*`).
 
 ## Documentation
 
-- [`docs/redesign/`](docs/redesign/): the redesign. It contains the design system, the plan with its accessibility and SEO requirements, before/after measurements and the HTML mockups.
+- [`DESIGN.md`](DESIGN.md): the visual system (Sables), its tokens, components and motion rules.
 - [`docs/migracion-astro-7/`](docs/migracion-astro-7/): the migration from Astro 5 to 7.4, TypeScript 6 and removing React. It contains the plan, baseline, results and a [visual summary](docs/migracion-astro-7/novedades.html).
 - [`docs/upgrades.md`](docs/upgrades.md): dependency review and proposed upgrades.
 - [`AGENTS.md`](AGENTS.md): coding conventions, written in Spanish. Main rules: pnpm only, strict TypeScript without `any`, Tailwind as the only styling solution, Tabler icons imported one by one as SVG, accessibility as a requirement, and measure before optimizing.

@@ -1,52 +1,102 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import AboutIntro from "../components/about/AboutIntro.astro";
-import AboutFeature from "../components/about/AboutFeature.astro";
-import FavoritesTabs from "../components/about/FavoritesTabs.astro";
-import AboutCta from "../components/about/AboutCta.astro";
-import juegosDeMesa from "../assets/juegos-de-mesa-dados.webp";
-import legos from "../assets/legos.webp";
+import D20 from "../components/sables/D20.astro";
+import Rich from "../components/sables/Rich.astro";
+import SectionHead from "../components/sables/SectionHead.astro";
+import Stars from "../components/sables/Stars.astro";
 import { seoMapper } from "../helpers/seo.helper";
 import { buildBreadcrumbSchema, buildProfilePageSchema } from "../helpers/schema.helper";
 import { getLang, getMessages, useTranslations } from "../i18n/utils";
+import japanImg from "../assets/ivan-japon.webp";
+import diceImg from "../assets/juegos-de-mesa-dados.webp";
+import legoImg from "../assets/legos.webp";
 
 const lang = Astro.currentLocale;
 const t = useTranslations(lang);
-const m = getMessages(lang).about;
+const { about, common } = getMessages(lang);
+const email = common.email_address;
 
 const infoSeo = seoMapper(t("about.title"), t("about.description"), t("about.url"), t("about.image_url"), t("about.image_alt"), undefined, getLang(lang));
-
 const schemas = [buildProfilePageSchema(t, "about"), buildBreadcrumbSchema(t, "about")];
 ---
 
 <Layout infoSeo={infoSeo}>
-  {
-    schemas.map((schema) => (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
-    ))
-  }
-  <div
-    class="mx-auto flex w-full max-w-(--container-content) flex-col gap-15 px-4 pt-8 pb-16 tablet:gap-22 tablet:px-8 tablet:pt-16 tablet:pb-20 laptop:gap-30 laptop:px-[clamp(16px,4vw,40px)] laptop:pt-[clamp(56px,7vw,96px)] laptop:pb-24"
-  >
-    <AboutIntro />
-    <AboutFeature
-      headingId="passions-title"
-      title={m.passions_title}
-      paragraphs={[m.passions_p1, m.passions_p2]}
-      short={m.passions_short}
-      image={juegosDeMesa}
-      alt={m.dice_alt}
-    />
-    <AboutFeature
-      headingId="build-title"
-      title={m.build_title}
-      paragraphs={[m.build_p1, m.build_p2]}
-      short={m.build_short}
-      image={legos}
-      alt={m.lego_alt}
-      reverse
-    />
-    <FavoritesTabs />
-    <AboutCta />
-  </div>
+  {schemas.map((schema) => <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+
+  <section class="relative">
+    <Stars />
+    <div class="relative mx-auto grid max-w-[1320px] gap-10 px-5 pt-10 md:px-10 md:pt-16 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <h1 class="font-condensed text-[clamp(2.75rem,6.4vw,5.75rem)] leading-[0.92] font-extrabold tracking-[-0.01em] text-crawl enter">
+          {about.heading}
+        </h1>
+        <p class="mt-6 max-w-[60ch] type-lead enter [animation-delay:60ms]"><Rich text={about.origin} /></p>
+        <p class="mt-4 max-w-[60ch] type-lead enter [animation-delay:120ms]"><Rich text={about.work} /></p>
+      </div>
+      <figure class="w-full max-w-sm lg:col-span-5 lg:justify-self-end">
+        <Image src={japanImg} alt={about.japan_alt} widths={[480, 720, 1000]} sizes="384px" loading="eager" fetchpriority="high" class="glow-ease aspect-[4/5] w-full rounded-lg object-cover hover:glow-ring" />
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="d20-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="d20-title" title={about.d20_title} />
+    <div class="mt-8 max-w-3xl">
+      <D20 />
+    </div>
+  </section>
+
+  <section aria-labelledby="table-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="table-title" title={about.passions_title} />
+    <div class="mt-8 grid gap-10 lg:grid-cols-12">
+      <div class="space-y-4 type-prose lg:col-span-7">
+        <p><Rich text={about.passions_p1} /></p>
+        <p><Rich text={about.passions_p2} /></p>
+      </div>
+      <figure class="w-full max-w-md lg:col-span-5 lg:justify-self-end">
+        <Image src={diceImg} alt={about.dice_alt} widths={[480, 800]} sizes="(min-width: 448px) 448px, 100vw" class="glow-ease aspect-[4/3] w-full rounded-lg object-cover hover:glow-ring" />
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="build-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="build-title" title={about.build_title} />
+    <div class="mt-8 grid gap-10 lg:grid-cols-12">
+      <figure class="w-full max-w-md lg:order-first lg:col-span-5">
+        <Image src={legoImg} alt={about.lego_alt} widths={[480, 800]} sizes="(min-width: 448px) 448px, 100vw" class="glow-ease aspect-[4/3] w-full rounded-lg object-cover hover:glow-ring" />
+      </figure>
+      <div class="order-first space-y-4 type-prose lg:order-none lg:col-span-7">
+        <p><Rich text={about.build_p1} /></p>
+        <p><Rich text={about.build_p2} /></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="fav-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="fav-title" title={about.favorites_title} />
+    <div class="neon-sith mt-8 grid gap-10 md:grid-cols-3">
+      {about.favorites.map((group) => (
+        <div>
+          <h3 class="font-condensed text-2xl font-bold">{group.label}</h3>
+          <ul class="mt-3 divide-y divide-rail border-y border-rail">
+            {group.items.map((item) => (
+              <li class="group py-3">
+                <p class="glow-ease text-lg font-semibold group-hover:neon-strong">{item.name}</p>
+                {"note" in item && <p class="type-meta">{item.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="cta-title" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
+    <div>
+      <h2 id="cta-title" class="type-h2 text-crawl">{about.cta_title}</h2>
+      <p class="mt-3 max-w-[65ch] type-prose">{about.cta_text}</p>
+      <a href={`mailto:${email}`} class="mt-6 btn btn-saber">{email}</a>
+    </div>
+  </section>
 </Layout>

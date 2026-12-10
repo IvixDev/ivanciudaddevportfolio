@@ -18,3 +18,14 @@ export const footerLinks = [
   { tKey: "career" },
   { tKey: "about" },
 ] as const
+
+export const linkedinUrl = socialMediaLinks.find((link) => link.name === "linkedin")?.href ?? "";
+export const githubUrl = socialMediaLinks.find((link) => link.name === "github")?.href ?? "";
+
+/** Proveedores de modelos con los que trabajo (nombres propios: iguales en los dos idiomas). */
+export const providers = ["Claude", "Gemini", "GPT"];
+
+export const aiLinks = {
+  omp: "https://omp.sh/",
+  orca: "https://orca.dev/",
+};

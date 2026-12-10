@@ -1,0 +1,96 @@
+---
+import ShipBlack from "./ShipBlack.astro";
+import ShipWhite from "./ShipWhite.astro";
+
+/**
+ * Franja bajo el hero, a todo el ancho de la pantalla: una persecución en bucle entre dos naves de diseño propio.
+ * Ida: la blanca huye de izquierda a derecha y la negra la persigue disparando en rojo.
+ * Vuelta, un poco después: la negra huye de derecha a izquierda y la blanca la persigue disparando en verde.
+ *
+ * Vuelan recto y esquivan de golpe al otro carril. Primero esquiva la de delante y 0.3 s después la de detrás,
+ * que la sigue, 1 s por detrás. Dispara dos tiros mientras aún comparten carril; la de delante se aparta y los tiros
+ * cruzan la página de lado a lado por donde estaba. Los tiros solo se activan con la que persigue ya en pantalla.
+ *
+ * Cada pasada es una copia propia de cada nave (cuatro en total), así el papel de delante o detrás no depende
+ * de la otra pasada. Tiempos (ver `pass-*`, `armed-*`, `weave`, `bank` y `shot` en sables.css): bucle de 12 s (cinco ciclos de carriles, para que nada se desfase);
+ * ciclo de carriles de 2.4 s (recto 0.84 s, esquiva 0.36 s, recto, esquiva). Tiros a 0.72 s y 0.84 s de cada
+ * carril de la de delante (y 1.2 s después en el otro carril). `armed-*` solo deja ver los tiros durante la pasada.
+ * Sin botón de pausa por decisión de Iván: no cumple WCAG 2.2.2 (movimiento de más de 5 s); decisión documentada en DESIGN.md.
+ * Se para fuera de pantalla y con prefers-reduced-motion es un fotograma quieto de la ida.
+ * Tamaños: --ship es el ancho de cada nave y --amp la mitad de la distancia entre carriles.
+ */
+// --mid es la altura del morro dentro de cada nave (la negra es más alta en proporción).
+const top = "calc(var(--mid) - var(--amp) - 2px)";
+const bottom = "calc(var(--mid) + var(--amp) - 2px)";
+const shots = [
+  ["0.72s", top],
+  ["0.84s", top],
+  ["1.92s", bottom],
+  ["2.04s", bottom],
+] as const;
+const lag = "0.3s";
+
+const passes = [
+  // Ida: delante la blanca, detrás la negra.
+  { ship: "white", pass: "animate-pass-a-lead", lag: "0s", still: "motion-reduce:translate-x-[62cqw]", lane: "motion-reduce:translate-y-(--amp)" },
+  { ship: "black", pass: "animate-pass-a-chase", lag, armed: "animate-armed-a", still: "motion-reduce:translate-x-[28cqw]", lane: "motion-reduce:-translate-y-(--amp)" },
+  // Vuelta: delante la negra, detrás la blanca. Sin fotograma quieto.
+  { ship: "black", pass: "animate-pass-b-lead", lag: "0s" },
+  { ship: "white", pass: "animate-pass-b-chase", lag, armed: "animate-armed-b" },
+] as const;
+
+const shipBox = {
+  white: { box: "w-(--ship) [--mid:calc(var(--ship)/4)] [--muzzle:calc(var(--ship)-0.5rem)]", bolt: "var(--color-bolt-green)" },
+  black: { box: "w-[calc(var(--ship)*0.75)] [--mid:calc(var(--ship)*0.375)] [--muzzle:calc(var(--ship)*0.54)]", bolt: "var(--color-sith)" },
+};
+const shotClass =
+  "saber-blade absolute left-(--muzzle) h-1 w-[clamp(3rem,10cqw,10rem)] origin-left rounded-full opacity-0 animate-shot motion-reduce:animate-none";
+---
+
+<div
+  data-scene
+  class="@container relative h-[calc(var(--ship)*0.75+2*var(--amp)+0.75rem)] w-full [--amp:clamp(1.5rem,3vw,2.75rem)] [--ship:clamp(3.5rem,6vw,6rem)] [&[data-paused]_*]:[animation-play-state:paused]"
+>
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+  >
+    {
+      passes.map((p, i) => (
+        <div
+          class:list={[
+            "absolute top-[calc(50%-var(--mid))] left-0",
+            shipBox[p.ship].box,
+            p.pass,
+            "still" in p ? [p.still, "motion-reduce:animate-none"] : "motion-reduce:hidden",
+          ]}
+        >
+          {"armed" in p && (
+            <div class:list={[p.armed, "motion-reduce:animate-none"]}>
+              {shots.map(([delay, y], n) => (
+                <span
+                  class:list={[shotClass, n === 0 && "still" in p ? "motion-reduce:translate-x-[22cqw] motion-reduce:opacity-100" : "motion-reduce:hidden"]}
+                  style={`--blade: ${shipBox[p.ship].bolt}; top: ${y}; animation-delay: ${delay}`}
+                />
+              ))}
+            </div>
+          )}
+          <div class:list={["animate-weave motion-reduce:animate-none", "lane" in p && p.lane]} style={`animation-delay: ${p.lag}`}>
+            <div class="animate-bank motion-reduce:animate-none" style={`animation-delay: ${p.lag}`}>
+              {p.ship === "white" ? <ShipWhite glowId={`glow-white-${i}`} /> : <ShipBlack glowId={`glow-black-${i}`} />}
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  // Fuera de pantalla la persecución se para: no hace falta gastar GPU ni batería.
+  for (const scene of document.querySelectorAll<HTMLElement>("[data-scene]")) {
+    new IntersectionObserver(([entry]) => {
+      scene.toggleAttribute("data-paused", !(entry?.isIntersecting ?? true));
+    }).observe(scene);
+  }
+</script>

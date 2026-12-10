@@ -1,0 +1,82 @@
+---
+/**
+ * Cursor de sable de luz, solo en escritorio con ratón y sin movimiento reducido.
+ * Un sable pequeño sigue al puntero con la punta en el punto exacto del clic. Al pulsar se balancea y
+ * saltan chispas que caen y se apagan. Sobre campos de texto vuelve el cursor normal.
+ * Es decorativo (aria-hidden) y no recibe eventos: los clics llegan a lo que hay debajo.
+ */
+---
+
+<div data-saber-cursor aria-hidden="true" class="pointer-events-none fixed top-0 left-0 z-[60] hidden will-change-transform">
+  <svg data-saber-swing width="30" height="30" viewBox="0 0 30 30" fill="none" class="saber-cursor-blade -mt-0.5 -ml-0.5 origin-[22px_22px]">
+    <!-- Hoja: de la punta (1, 1) a la empuñadura. -->
+    <line x1="2" y1="2" x2="17" y2="17" stroke="var(--color-jedi)" stroke-width="4" stroke-linecap="round" opacity="0.55"></line>
+    <line x1="2" y1="2" x2="17" y2="17" stroke="var(--color-core)" stroke-width="1.6" stroke-linecap="round"></line>
+    <!-- Empuñadura -->
+    <line x1="17" y1="17" x2="28" y2="28" stroke="#9aa2ae" stroke-width="4" stroke-linecap="round"></line>
+    <line x1="21" y1="21" x2="23" y2="23" stroke="#1f242d" stroke-width="4"></line>
+  </svg>
+</div>
+
+<script>
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const cursor = document.querySelector<HTMLElement>("[data-saber-cursor]");
+  const swing = cursor?.querySelector<SVGElement>("[data-saber-swing]");
+  const textFields = "input, textarea, select, [contenteditable]";
+  const sparkColors = ["var(--color-core)", "#9fd3ff", "#ffe682"];
+
+  if (cursor && swing && fine.matches && !reduce.matches) {
+    document.documentElement.classList.add("saber-cursor-on");
+    let visible = false;
+
+    const show = (on: boolean) => {
+      if (on === visible) return;
+      visible = on;
+      cursor.classList.toggle("hidden", !on);
+    };
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+      const overText = event.target instanceof Element && event.target.closest(textFields) !== null;
+      show(!overText);
+    });
+    document.documentElement.addEventListener("pointerleave", () => show(false));
+
+    const sparks = (x: number, y: number) => {
+      for (let i = 0; i < 10; i++) {
+        const spark = document.createElement("span");
+        spark.className = "saber-spark";
+        spark.style.background = sparkColors[i % sparkColors.length] ?? "white";
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        document.body.append(spark);
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 18 + Math.random() * 26;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        const turn = `rotate(${angle}rad)`;
+        spark
+          .animate(
+            [
+              { transform: `translate(-50%, -50%) ${turn} scale(1)`, opacity: 1 },
+              { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) ${turn} scale(0.8)`, opacity: 1, offset: 0.55 },
+              { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 22}px)) ${turn} scale(0.3)`, opacity: 0 },
+            ],
+            { duration: 420 + Math.random() * 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+          )
+          .finished.then(() => spark.remove(), () => spark.remove());
+      }
+    };
+
+    document.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse" || !visible) return;
+      swing.animate(
+        [{ transform: "rotate(0deg)" }, { transform: "rotate(-28deg)", offset: 0.4 }, { transform: "rotate(0deg)" }],
+        { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+      );
+      sparks(event.clientX, event.clientY);
+    });
+  }
+</script>
