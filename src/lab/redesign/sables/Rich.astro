@@ -1,5 +1,5 @@
 ---
-/** Como `ui/RichText` pero con el color de esta dirección: **texto** pasa a <strong> en tiza. */
+/** Como `ui/RichText` pero con el color de esta dirección: **texto** pasa a <strong> blanco con neón de sable. */
 interface Props {
   text: string;
 }
@@ -7,4 +7,4 @@ interface Props {
 const parts = Astro.props.text.split(/\*\*(.+?)\*\*/g);
 ---
 
-{parts.map((part, i) => (i % 2 === 1 ? <strong class="font-semibold text-chalk">{part}</strong> : part))}
+{parts.map((part, i) => (i % 2 === 1 ? <strong class="font-semibold neon">{part}</strong> : part))}

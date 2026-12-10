@@ -306,8 +306,9 @@
   main :is(h3, h4) {
     color: var(--color-core);
     text-shadow:
-      0 0 2px color-mix(in oklab, var(--neon, var(--color-jedi)) 70%, transparent),
-      0 0 14px color-mix(in oklab, var(--neon, var(--color-jedi)) 55%, transparent);
+      0 0 3px color-mix(in oklab, var(--neon, var(--color-jedi)) 85%, transparent),
+      0 0 14px color-mix(in oklab, var(--neon, var(--color-jedi)) 75%, transparent),
+      0 0 30px color-mix(in oklab, var(--neon, var(--color-jedi)) 40%, transparent);
   }
   h1,
   h2,
@@ -384,16 +385,55 @@
   }
 }
 
-/* Neón de sable para hovers y navegación: texto blanco con resplandor azul (rojo con .neon-sith). */
+/* Neón de sable: texto blanco con resplandor azul (rojo con .neon-sith). Por defecto en lo que va en blanco
+   (subtítulos, nombres de estaciones, palabras resaltadas, pies de foto) y en hovers y navegación. */
 @utility neon {
   color: var(--color-core);
   text-shadow:
-    0 0 2px color-mix(in oklab, var(--neon, var(--color-jedi)) 70%, transparent),
-    0 0 12px color-mix(in oklab, var(--neon, var(--color-jedi)) 70%, transparent);
+    0 0 3px color-mix(in oklab, var(--neon, var(--color-jedi)) 85%, transparent),
+      0 0 14px color-mix(in oklab, var(--neon, var(--color-jedi)) 75%, transparent),
+      0 0 30px color-mix(in oklab, var(--neon, var(--color-jedi)) 40%, transparent);
 }
 @utility neon-sith {
   --neon: var(--color-sith);
 }
+/* Más brillo de sable al pasar el ratón por bloques y textos (las variantes hover: de Tailwind ya se limitan a
+   dispositivos con hover). El color sale de --neon: azul por defecto, rojo con .neon-sith en un antepasado y el
+   de la hoja dentro de cada SaberLine. */
+@utility glow-ease {
+  transition-property: color, text-shadow, box-shadow, border-color, background-color;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+@utility neon-strong {
+  color: var(--color-core);
+  text-shadow:
+    0 0 4px var(--neon, var(--color-jedi)),
+    0 0 22px color-mix(in oklab, var(--neon, var(--color-jedi)) 90%, transparent),
+    0 0 48px color-mix(in oklab, var(--neon, var(--color-jedi)) 55%, transparent);
+}
+@utility glow-ring {
+  border-color: color-mix(in oklab, var(--neon, var(--color-jedi)) 85%, white);
+  box-shadow:
+    0 0 6px color-mix(in oklab, var(--neon, var(--color-jedi)) 70%, transparent),
+    0 0 24px color-mix(in oklab, var(--neon, var(--color-jedi)) 40%, transparent);
+}
+@utility glow-line {
+  background-color: var(--color-core);
+  box-shadow:
+    0 0 6px var(--neon, var(--color-jedi)),
+    0 0 14px var(--neon, var(--color-jedi));
+}
+/* Etiqueta de tecnología: caja fina que se enciende al pasar el ratón (hover:glow-ring). */
+@utility chip {
+  border: 1px solid var(--color-rail);
+  border-radius: var(--radius-sm);
+  padding: 0.125rem 0.5rem;
+  transition-property: color, box-shadow, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
 /* Página actual en el menú: una hoja de sable fina bajo el enlace en lugar del subrayado. */
 @utility saber-underline {
   position: relative;

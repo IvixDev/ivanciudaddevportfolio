@@ -90,8 +90,8 @@ const photos = [
     </div>
     <ul class="mt-12 grid gap-6 border-t border-rail pt-8 md:grid-cols-3">
       {currentWork.map((item) => (
-        <li>
-          <h3 class="font-condensed text-2xl font-bold">{item.name}</h3>
+        <li class="group">
+          <h3 class="glow-ease font-condensed text-2xl font-bold group-hover:neon-strong">{item.name}</h3>
           <p class="mt-1.5 type-meta">{item.note}</p>
         </li>
       ))}
@@ -124,8 +124,8 @@ const photos = [
       {photos.map((photo) => (
         <li>
           <figure>
-            <Image src={photo.img} alt={photo.alt} widths={[360, 640]} sizes="(min-width: 640px) 30vw, 100vw" class="aspect-[4/3] w-full rounded-md object-cover" />
-            <figcaption class="mt-2 font-semibold">{photo.caption}</figcaption>
+            <Image src={photo.img} alt={photo.alt} widths={[360, 640]} sizes="(min-width: 640px) 30vw, 100vw" class="glow-ease aspect-[4/3] w-full rounded-md object-cover hover:glow-ring" />
+            <figcaption class="mt-2 font-semibold neon">{photo.caption}</figcaption>
           </figure>
         </li>
       ))}

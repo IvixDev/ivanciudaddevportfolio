@@ -79,21 +79,21 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
         <ol class="grid gap-12">
           {
             jobs.map((job, index) => (
-              <li class="relative grid gap-x-10 gap-y-2 lg:grid-cols-12">
-                <span aria-hidden="true" class="absolute top-3 -left-[37px] h-px w-8 bg-dim/60" />
+              <li class="group relative grid gap-x-10 gap-y-2 lg:grid-cols-12">
+                <span aria-hidden="true" class="glow-ease absolute top-3 -left-[37px] h-px w-8 bg-dim/60 group-hover:glow-line" />
                 <div class="lg:col-span-4">
                   <p class="mb-2 text-sm leading-none font-semibold tracking-[0.22em] text-crawl uppercase">Episodio {toRoman(jobs.length - index)}</p>
                   <p class:list={["font-semibold tabular-nums", index === 0 ? "text-crawl" : "text-dim"]}>{job.date}</p>
                   <p class="mt-1 type-meta">{job.company}</p>
                 </div>
                 <div class="lg:col-span-8">
-                  <h3 class="type-h3-lg">{job.title}</h3>
+                  <h3 class="glow-ease type-h3-lg group-hover:neon-strong">{job.title}</h3>
                   <p class="mt-3 max-w-[65ch] type-prose">{job.description}</p>
                   {job.points.length > 0 && (
                     <ul class="mt-5 grid gap-4 md:grid-cols-3">
                       {job.points.map((point) => (
-                        <li>
-                          <h4 class="font-condensed text-xl font-bold">{point.name}</h4>
+                        <li class="group/point">
+                          <h4 class="glow-ease font-condensed text-xl font-bold group-hover/point:neon-strong">{point.name}</h4>
                           <p class="mt-1 type-meta">{point.note}</p>
                         </li>
                       ))}
@@ -102,7 +102,7 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
                   {job.tags.length > 0 && (
                     <ul aria-label={m.a11y.technologies} class="mt-4 flex flex-wrap gap-2" translate="no">
                       {job.tags.map((tag) => (
-                        <li class="rounded-sm border border-rail px-2 py-0.5 text-sm text-dim">{tag}</li>
+                        <li class="chip text-sm text-dim hover:glow-ring hover:text-core">{tag}</li>
                       ))}
                     </ul>
                   )}
@@ -120,9 +120,9 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
     <SectionHead id="edu-title" title={career.education_title} />
     <ul class="mt-8 grid gap-10 md:grid-cols-2">
       {career.educations.map((edu) => (
-        <li class="border-t border-rail pt-6">
+        <li class="group glow-ease border-t border-rail pt-6 hover:border-jedi">
           <p class="font-semibold text-dim tabular-nums">{edu.date.replace(" — ", " – ")} · {edu.institution}</p>
-          <h3 class="mt-2 type-h3-lg">{edu.title}</h3>
+          <h3 class="glow-ease mt-2 type-h3-lg group-hover:neon-strong">{edu.title}</h3>
           <p class="mt-3 max-w-[60ch] type-prose">{edu.description}</p>
         </li>
       ))}
@@ -135,12 +135,12 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
     <p class="mt-4 max-w-[65ch] type-prose">{career.stack_intro}</p>
     <dl class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
       {career.stack.map((group) => (
-        <div class="border-t border-rail pt-5">
-          <dt class="font-condensed text-2xl font-bold">{group.name}</dt>
+        <div class="group glow-ease border-t border-rail pt-5 hover:border-jedi">
+          <dt class="glow-ease font-condensed text-2xl font-bold neon group-hover:neon-strong">{group.name}</dt>
           <dd class="mt-3" translate="no">
             <ul class="flex flex-wrap gap-2">
               {group.items.map((item) => (
-                <li class="rounded-sm border border-rail px-2 py-0.5 text-[15px] text-body">{item}</li>
+                <li class="chip text-[15px] text-body hover:glow-ring hover:text-core">{item}</li>
               ))}
             </ul>
           </dd>

@@ -31,8 +31,8 @@ const email = common.email_address;
         <p class="mt-4 max-w-[60ch] type-lead enter [animation-delay:120ms]"><Rich text={about.work} /></p>
       </div>
       <figure class="w-full max-w-sm lg:col-span-5 lg:justify-self-end">
-        <Image src={japanImg} alt={about.japan_alt} widths={[480, 720, 1000]} sizes="384px" loading="eager" fetchpriority="high" class="aspect-[4/5] w-full rounded-lg object-cover" />
-        <figcaption class="mt-2 font-semibold">{about.japan_caption}</figcaption>
+        <Image src={japanImg} alt={about.japan_alt} widths={[480, 720, 1000]} sizes="384px" loading="eager" fetchpriority="high" class="glow-ease aspect-[4/5] w-full rounded-lg object-cover hover:glow-ring" />
+        <figcaption class="mt-2 font-semibold neon">{about.japan_caption}</figcaption>
       </figure>
     </div>
   </section>
@@ -52,8 +52,8 @@ const email = common.email_address;
         <p><Rich text={about.passions_p2} /></p>
       </div>
       <figure class="w-full max-w-md lg:col-span-5 lg:justify-self-end">
-        <Image src={diceImg} alt={about.dice_alt} widths={[480, 800]} sizes="(min-width: 448px) 448px, 100vw" class="aspect-[4/3] w-full rounded-lg object-cover" />
-        <figcaption class="mt-2 font-semibold">Dados de rol y la estantería de juegos de mesa</figcaption>
+        <Image src={diceImg} alt={about.dice_alt} widths={[480, 800]} sizes="(min-width: 448px) 448px, 100vw" class="glow-ease aspect-[4/3] w-full rounded-lg object-cover hover:glow-ring" />
+        <figcaption class="mt-2 font-semibold neon">Dados de rol y la estantería de juegos de mesa</figcaption>
       </figure>
     </div>
   </section>
@@ -62,8 +62,8 @@ const email = common.email_address;
     <SectionHead id="build-title" title="Construir con las manos" />
     <div class="mt-8 grid gap-10 lg:grid-cols-12">
       <figure class="w-full max-w-md lg:order-first lg:col-span-5">
-        <Image src={legoImg} alt={about.lego_alt} widths={[480, 800]} sizes="(min-width: 448px) 448px, 100vw" class="aspect-[4/3] w-full rounded-lg object-cover" />
-        <figcaption class="mt-2 font-semibold">Grogu, R2-D2 y C-3PO, en LEGO</figcaption>
+        <Image src={legoImg} alt={about.lego_alt} widths={[480, 800]} sizes="(min-width: 448px) 448px, 100vw" class="glow-ease aspect-[4/3] w-full rounded-lg object-cover hover:glow-ring" />
+        <figcaption class="mt-2 font-semibold neon">Grogu, R2-D2 y C-3PO, en LEGO</figcaption>
       </figure>
       <div class="order-first space-y-4 type-prose lg:order-none lg:col-span-7">
         <p><Rich text={about.build_p1} /></p>
@@ -74,14 +74,14 @@ const email = common.email_address;
 
   <section aria-labelledby="fav-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
     <SectionHead id="fav-title" title={about.favorites_title} />
-    <div class="mt-8 grid gap-10 md:grid-cols-3">
+    <div class="neon-sith mt-8 grid gap-10 md:grid-cols-3">
       {about.favorites.map((group) => (
         <div>
           <h3 class="font-condensed text-2xl font-bold">{group.label}</h3>
           <ul class="mt-3 divide-y divide-rail border-y border-rail">
             {group.items.map((item) => (
-              <li class="py-3">
-                <p class="text-lg font-semibold">{item.name}</p>
+              <li class="group py-3">
+                <p class="glow-ease text-lg font-semibold neon group-hover:neon-strong">{item.name}</p>
                 {"note" in item && <p class="type-meta">{item.note}</p>}
               </li>
             ))}

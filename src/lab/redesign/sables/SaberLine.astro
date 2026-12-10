@@ -29,7 +29,7 @@ const blade = color === "jedi" ? "var(--color-jedi)" : "var(--color-sith)";
 const h = (cls: string) => (vertical ? "" : cls);
 ---
 
-<div class="saber-wait relative" data-saber style={`--blade: ${blade}`}>
+<div class="saber-wait relative" data-saber style={`--blade: ${blade}; --neon: ${blade}`}>
   <!-- Empuñadura: vertical en móvil (o siempre si `vertical`), horizontal en escritorio. Pulsarla apaga o enciende la hoja. -->
   <button
     type="button"
@@ -62,9 +62,9 @@ const h = (cls: string) => (vertical ? "" : cls);
   <ol aria-label={label} class:list={["grid gap-y-7 pt-28 pl-14", h("lg:grid-flow-col lg:auto-cols-fr lg:gap-x-6 lg:pt-10 lg:pl-[98px]")]}>
     {
       stations.map((station) => (
-        <li class:list={["relative", h("lg:pt-6")]}>
-          <span aria-hidden="true" class:list={["absolute top-3 -left-[37px] h-px w-8 bg-dim/60", h("lg:top-0 lg:left-0 lg:h-5 lg:w-px")]} />
-          <p class="font-condensed text-[1.375rem] leading-tight font-bold md:text-2xl">
+        <li class:list={["group relative", h("lg:pt-6")]}>
+          <span aria-hidden="true" class:list={["glow-ease absolute top-3 -left-[37px] h-px w-8 bg-dim/60 group-hover:glow-line", h("lg:top-0 lg:left-0 lg:h-5 lg:w-px")]} />
+          <p class="glow-ease font-condensed text-[1.375rem] leading-tight font-bold neon group-hover:neon-strong md:text-2xl">
             {station.href ? (
               <a
                 href={station.href}
