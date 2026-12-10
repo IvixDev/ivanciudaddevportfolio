@@ -22,11 +22,11 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
 >
   <section class="mx-auto grid max-w-[1320px] gap-10 px-5 pt-10 md:px-10 md:pt-16 lg:grid-cols-12">
     <div class="lg:col-span-8">
-      <h1 class="font-condensed text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] font-extrabold">Trayectoria</h1>
-      <p class="mt-6 max-w-[60ch] text-lg leading-relaxed text-dim md:text-xl">
+      <h1 class="font-condensed text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.01em] enter">Trayectoria</h1>
+      <p class="mt-6 max-w-[60ch] type-lead enter [animation-delay:60ms]">
         Más de cuatro años en la misma tienda online, de MasMovil a Orange: empecé en el backend, pasé al frontend y hoy trabajo también en la plataforma. Construyo con agentes de IA y me oriento a ser ingeniero de producto: entender qué hay que construir antes de construirlo. Esta página hace de currículum.
       </p>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div class="mt-8 flex flex-wrap gap-3 enter [animation-delay:120ms]">
         <a href={career.cv_url} class="btn-press inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{common.download_cv_pdf}</a>
         <a href={linkedinUrl} class="btn-press inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void">{common.view_linkedin}</a>
       </div>
@@ -40,14 +40,14 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
 
     <article class="mt-10 grid gap-8 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <h3 class="font-condensed text-5xl leading-none font-extrabold md:text-6xl">Orange</h3>
+        <h3 class="type-h3-lg">Orange</h3>
         <p class="mt-3 text-lg font-semibold">AI Software Developer</p>
-        <p class="mt-1 text-dim tabular-nums">Dic 2026 — hoy</p>
+        <p class="mt-1 type-meta tabular-nums">Dic 2026 – hoy</p>
         <p class="mt-3 font-semibold text-dim">{orange.title}</p>
-        <p class="mt-1 text-dim tabular-nums">Nov 2024 — Nov 2026</p>
+        <p class="mt-1 type-meta tabular-nums">Nov 2024 – Nov 2026</p>
       </div>
       <div class="lg:col-span-8">
-        <p class="text-lg leading-relaxed text-dim">La misma empresa con tres nombres: primero fue mi cliente desde Capgemini, entré en plantilla cuando ya era MasOrange y hoy es Orange.</p>
+        <p class="max-w-[65ch] type-prose">La misma empresa con tres nombres: primero fue mi cliente desde Capgemini, entré en plantilla cuando ya era MasOrange y hoy es Orange.</p>
         <div class="mt-8">
           <SaberLine label="Nombres de la empresa" color="jedi" stations={companyPhases} delayMs={150} />
         </div>
@@ -55,7 +55,7 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
           {currentWork.map((item) => (
             <li>
               <h4 class="font-condensed text-2xl font-bold">{item.name}</h4>
-              <p class="mt-1.5 leading-snug text-dim">{item.note}</p>
+              <p class="mt-1.5 type-meta">{item.note}</p>
             </li>
           ))}
         </ul>
@@ -64,15 +64,15 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
 
     <article class="mt-16 grid gap-8 border-t border-rail pt-10 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <h3 class="font-condensed text-5xl leading-none font-extrabold md:text-6xl">Capgemini</h3>
-        <p class="mt-3 text-dim tabular-nums">Feb 2022 — Oct 2024</p>
+        <h3 class="type-h3-lg">Capgemini</h3>
+        <p class="mt-3 type-meta tabular-nums">Feb 2022 – Oct 2024</p>
       </div>
       <ol class="grid gap-8 lg:col-span-8">
         {capgemini.map((exp) => (
           <li>
             <p class="text-dim tabular-nums">{exp.date}</p>
             <h4 class="mt-1 font-condensed text-2xl font-bold">{exp.title}</h4>
-            <p class="mt-2 max-w-[68ch] leading-relaxed text-dim">{exp.description}</p>
+            <p class="mt-2 max-w-[65ch] type-prose">{exp.description}</p>
           </li>
         ))}
       </ol>
@@ -82,7 +82,7 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
   <!-- Método y evolución: los dos sables -->
   <section aria-labelledby="metodo" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
     <SectionHead id="metodo" title="Cómo construyo con agentes" />
-    <div class="mt-6 grid gap-x-10 gap-y-6 text-lg leading-relaxed text-dim lg:grid-cols-2">
+    <div class="mt-6 grid gap-x-10 gap-y-6 type-prose lg:grid-cols-2">
       <p>
         Usar agentes no es pedirle algo a un chat. Antes de que un agente escriba una línea, defino el producto: requisitos, viabilidad, tecnologías, proceso y arquitectura. Después preparo skills para cada tecnología y escribo especificaciones con el contexto del proyecto.
       </p>
@@ -103,7 +103,7 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
         <div class="mt-8">
           <SaberLine label="Evolución de mi trabajo con IA" color="jedi" stations={journey} vertical delayMs={350} />
         </div>
-        <p class="mt-6 text-[15px] text-dim">
+        <p class="mt-6 type-meta">
           Harnesses que uso: Claude Code, <a class="underline underline-offset-4 hover:text-jedi" href={aiLinks.omp}>OMP</a> y OpenCode.
         </p>
       </div>
@@ -130,7 +130,7 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
       {career.stack.map((group) => (
         <div>
           <dt class="font-condensed text-xl font-bold">{group.name}</dt>
-          <dd class="mt-1 leading-relaxed text-dim" translate="no">{group.items.join(" · ")}</dd>
+          <dd class="mt-1 type-meta" translate="no">{group.items.join(" · ")}</dd>
         </div>
       ))}
     </dl>

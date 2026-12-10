@@ -19,8 +19,8 @@ const email = common.email_address;
 const projects = getLocalizedProjects("es").map((project) => ({ ...project, ...projectOverrides[project.id] }));
 
 const companies = [
-  { name: "Capgemini", note: "2022 — 2024 · Empiezo en prácticas y acabo como consultor para MasMovil." },
-  { name: "MasMovil", note: "2023 — 2024 · Mi cliente, como consultor externo de Capgemini." },
+  { name: "Capgemini", note: "2022–2024 · Empiezo en prácticas y acabo como consultor para MasMovil." },
+  { name: "MasMovil", note: "2023–2024 · Mi cliente, como consultor externo de Capgemini." },
   { name: "MasOrange", note: "Nov 2024 · Entro en plantilla." },
   { name: "Orange", note: "Sep 2026 · Nuevo nombre. Aquí sigo." },
 ];
@@ -42,9 +42,9 @@ const photos = [
     <div class="relative mx-auto w-full max-w-[1320px] px-5 pt-10 md:px-10 md:pt-16">
       <div class="grid w-full items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <h1 class="max-w-[16ch] font-condensed text-[clamp(2.75rem,5.6vw,5.25rem)] leading-[0.92] font-extrabold tracking-[-0.01em]">{hero.title}</h1>
-          <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-dim">{hero.lead}</p>
-          <div class="mt-8 flex flex-wrap gap-3">
+          <h1 class="max-w-[16ch] font-condensed text-[clamp(2.75rem,5.6vw,5.25rem)] leading-[0.92] font-extrabold tracking-[-0.01em] enter">{hero.title}</h1>
+          <p class="mt-6 max-w-[56ch] type-lead enter [animation-delay:60ms]">{hero.lead}</p>
+          <div class="mt-8 flex flex-wrap gap-3 enter [animation-delay:120ms]">
             <a href={`mailto:${email}`} class="btn-press inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{email}</a>
             <a href={career.cv_url} class="btn-press inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void">{common.download_cv_pdf}</a>
           </div>
@@ -73,7 +73,7 @@ const photos = [
   <!-- Cómo trabajo: el sable rojo -->
   <section aria-labelledby="method-title" class="mx-auto mt-4 max-w-[1320px] px-5 md:mt-6 md:px-10">
     <SectionHead id="method-title" title="Cómo construyo con agentes" href="/lab/sables/trayectoria#metodo" linkLabel="El método completo" />
-    <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-dim">
+    <p class="mt-4 max-w-[62ch] type-prose">
       Primero pienso el producto y la arquitectura; después entran los agentes. Trabajo con varios proveedores ({providers.join(", ")}) y elijo el modelo según la dificultad de cada paso.
     </p>
     <div class="mt-10">
@@ -84,7 +84,7 @@ const photos = [
   <!-- Trayectoria: el sable azul con las empresas -->
   <section aria-labelledby="career-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:mt-28 md:px-10">
     <SectionHead id="career-title" title="Trayectoria" href="/lab/sables/trayectoria" linkLabel="Ver trayectoria y CV" />
-    <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-dim">{career.experience_intro}</p>
+    <p class="mt-4 max-w-[62ch] type-prose">{career.experience_intro}</p>
     <div class="mt-10">
       <SaberLine label="Empresas en las que he trabajado" color="jedi" stations={companies} delayMs={450} />
     </div>
@@ -92,7 +92,7 @@ const photos = [
       {currentWork.map((item) => (
         <li>
           <h3 class="font-condensed text-2xl font-bold">{item.name}</h3>
-          <p class="mt-1.5 leading-snug text-dim">{item.note}</p>
+          <p class="mt-1.5 type-meta">{item.note}</p>
         </li>
       ))}
     </ul>
@@ -105,9 +105,11 @@ const photos = [
       {projects.map((project) => (
         <li>
           <a href={project.href} class="group block">
-            <Image src={project.image} alt="" widths={[320, 560]} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" class="aspect-[4/3] w-full rounded-md border border-rail object-cover object-top transition-[border-color] duration-200 group-hover:border-jedi" />
+            <div class="overflow-hidden rounded-md border border-rail transition-[border-color] duration-200 group-hover:border-jedi">
+              <Image src={project.image} alt="" widths={[320, 560]} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" class="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none" />
+            </div>
             <h3 class="mt-3 font-condensed text-2xl font-bold group-hover:text-jedi">{project.title}</h3>
-            <p class="mt-1 text-[15px] leading-snug text-dim">{project.description_short}</p>
+            <p class="mt-1 type-meta">{project.description_short}</p>
           </a>
         </li>
       ))}
@@ -117,7 +119,7 @@ const photos = [
   <!-- Sobre mí -->
   <section aria-labelledby="about-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:mt-28 md:px-10">
     <SectionHead id="about-title" title={home.about_title} href="/lab/sables/sobre-mi" linkLabel={common.know_me_better} />
-    <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-dim">{home.about_text}</p>
+    <p class="mt-4 max-w-[62ch] type-prose">{home.about_text}</p>
     <ul class="mt-8 grid gap-4 sm:grid-cols-3">
       {photos.map((photo) => (
         <li>

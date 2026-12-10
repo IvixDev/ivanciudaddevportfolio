@@ -70,7 +70,7 @@ export const aiLinks = {
 
 /** La empresa actual en sus tres nombres. */
 export const companyPhases = [
-  { name: "MasMovil", note: "2023 — 2024 · Mi cliente, como consultor externo de Capgemini." },
+  { name: "MasMovil", note: "2023–2024 · Mi cliente, como consultor externo de Capgemini." },
   { name: "MasOrange", note: "Nov 2024 · Entro en plantilla." },
   { name: "Orange", note: "Sep 2026 · La empresa pasa a llamarse Orange." },
 ];

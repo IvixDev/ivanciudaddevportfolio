@@ -177,3 +177,12 @@ Screens: `screens/sables-chase-loop-{1..5}.png` (outbound at 2.1 and 3.1 s, retu
 **Caveat found while building.** The dev server did not generate Tailwind classes for files created after it started. Restart `astro dev` after adding new lab files, or check with `astro build`.
 
 Screens: `screens/sables-{home,trayectoria,proyectos,sobre-mi}-{desktop,mobile}{,-fold}.png`
+
+### Motion and type review (emil, taste, impeccable)
+
+- Hero entrance once per load on all four pages (`enter` utility: up 8 px and fade in, 500 ms, 60 ms apart; reduced motion: fade only).
+- d20: the number rolls in (rotate and grow, 250 ms); a 20 lights a red saber across the top of the box.
+- Home project cards zoom their image 1.02 like the Projects page; the dodge uses the stronger ease-in-out curve.
+- Type scale in three body roles (`type-lead` 18/20 px, `type-prose` 18 px, `type-meta` 15 px, all with roomy leading for light-on-dark), one size per heading level (`type-h2`, `type-h3-lg`), paragraphs capped near 65 characters, and a lighter `body` grey for running text so `dim` is left for dates and secondary data.
+- Date ranges in lab-only copy use an en dash; ranges that come from the shared i18n files keep the em dash.
+- Screens: `sables-type-{home,trayectoria,trayectoria-2,proyectos,sobre-mi}.png`, `sables-d20-crit.png`.

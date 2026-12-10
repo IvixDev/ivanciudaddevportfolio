@@ -5,11 +5,14 @@ import { d20Facts } from "./copy";
 /**
  * Tirada de d20: cada tirada enseña un dato real de Iván. Un 20 es crítico y lleva al contacto.
  * Sin JS se ve el primer dato; el resultado se anuncia con aria-live.
+ * Al tirar, el número rueda (gira y crece en 250 ms). Un 20 enciende un sable rojo sobre la caja.
+ * Con movimiento reducido el número solo aparece y el sable solo se ilumina.
  */
 const email = "ivanciudad98@gmail.com";
 ---
 
-<div class="rounded-lg border border-rail bg-void-raised p-6 md:p-8" data-d20 data-facts={JSON.stringify(d20Facts)}>
+<div class="relative overflow-hidden rounded-lg border border-rail bg-void-raised p-6 md:p-8" data-d20 data-facts={JSON.stringify(d20Facts)}>
+  <span aria-hidden="true" data-d20-flash class="saber-blade pointer-events-none absolute inset-x-0 top-0 h-1 origin-left opacity-0 [--blade:var(--color-sith)]"></span>
   <div class="flex flex-wrap items-center gap-6">
     <button
       type="button"
@@ -19,7 +22,7 @@ const email = "ivanciudad98@gmail.com";
       <IconDice width={22} height={22} aria-hidden="true" />
       Tira un d20
     </button>
-    <p class="font-condensed text-6xl leading-none font-extrabold tabular-nums" aria-hidden="true" data-d20-number>—</p>
+    <p class="w-fit font-condensed text-6xl leading-none font-extrabold tabular-nums" aria-hidden="true" data-d20-number>—</p>
   </div>
   <p class="mt-5 min-h-[3.5em] max-w-[52ch] text-lg leading-snug" aria-live="polite" data-d20-fact>
     {d20Facts[0]}
@@ -34,11 +37,34 @@ const email = "ivanciudad98@gmail.com";
     const number = root.querySelector<HTMLElement>("[data-d20-number]");
     const fact = root.querySelector<HTMLElement>("[data-d20-fact]");
     const crit = root.querySelector<HTMLElement>("[data-d20-crit]");
+    const flash = root.querySelector<HTMLElement>("[data-d20-flash]");
+    const easeOut = "cubic-bezier(0.23, 1, 0.32, 1)";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     button?.addEventListener("click", () => {
       const roll = 1 + Math.floor(Math.random() * 20);
       if (number) number.textContent = String(roll);
       if (fact) fact.textContent = `Has sacado un ${roll}. ${facts[roll % facts.length]}`;
       crit?.classList.toggle("hidden", roll !== 20);
+      number?.animate(
+        reduce.matches
+          ? [{ opacity: 0 }, { opacity: 1 }]
+          : [
+              { opacity: 0, transform: "rotate(-120deg) scale(0.6)" },
+              { opacity: 1, transform: "none" },
+            ],
+        { duration: 250, easing: easeOut },
+      );
+      if (roll === 20)
+        flash?.animate(
+          reduce.matches
+            ? [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0 }]
+            : [
+                { opacity: 1, transform: "scaleX(0)" },
+                { opacity: 1, transform: "scaleX(1)", offset: 0.35 },
+                { opacity: 0, transform: "scaleX(1)" },
+              ],
+          { duration: 900, easing: easeOut },
+        );
     });
   }
 </script>

@@ -72,7 +72,7 @@ const h = (cls: string) => (vertical ? "" : cls);
               station.name
             )}
           </p>
-          {station.note && <p class:list={["mt-1.5 text-[15px] leading-snug text-dim", vertical ? "max-w-[62ch]" : "max-w-[34ch]"]}>{station.note}</p>}
+          {station.note && <p class:list={["mt-1.5 type-meta", vertical ? "max-w-[62ch]" : "max-w-[34ch]"]}>{station.note}</p>}
         </li>
       ))
     }

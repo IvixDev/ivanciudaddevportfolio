@@ -11,6 +11,6 @@ const { id, title, href, linkLabel } = Astro.props;
 ---
 
 <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t-2 border-chalk pt-6">
-  <h2 id={id} class="font-condensed text-4xl leading-none font-extrabold md:text-5xl">{title}</h2>
+  <h2 id={id} class="type-h2">{title}</h2>
   {href && <a class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-jedi" href={href}>{linkLabel}</a>}
 </div>

@@ -11,6 +11,8 @@
   --color-sith: #ff453a;
   --color-core: #f5faff;
   --color-bolt-green: #4be37f;
+  /* Texto corrido: más claro que dim para separar lo que se lee de los datos secundarios. */
+  --color-body: #c9d0db;
 
   --font-sign: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
@@ -119,12 +121,12 @@
     35%,
     100% {
       transform: translateY(calc(-1 * var(--amp)));
-      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+      animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
     }
     50%,
     85% {
       transform: translateY(var(--amp));
-      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+      animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
     }
   }
   /* El morro solo se inclina durante la esquiva: baja al bajar, sube al subir, y vuelve a recto. */
@@ -308,6 +310,69 @@
 
 @utility font-condensed {
   font-stretch: 72%;
+}
+
+/* Escala de texto: entradilla, texto corrido y datos secundarios. Interlineado algo amplio por ser texto claro
+   sobre fondo oscuro. El ancho de línea lo pone cada bloque (máx. ~65 caracteres). */
+@utility type-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-body);
+  @media (width >= 48rem) {
+    font-size: 1.25rem;
+  }
+}
+@utility type-prose {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+@utility type-meta {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-dim);
+}
+
+/* Títulos: un tamaño por nivel en todas las páginas. Condensados y algo más juntos a tamaño grande. */
+@utility type-h2 {
+  font-stretch: 72%;
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  @media (width >= 48rem) {
+    font-size: 3rem;
+  }
+}
+/* Nombres de empresa en Trayectoria: por debajo del título de sección, por encima de las tarjetas. */
+@utility type-h3-lg {
+  font-stretch: 72%;
+  font-size: 1.875rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  @media (width >= 48rem) {
+    font-size: 2.25rem;
+  }
+}
+
+/* Entrada del hero, una vez al cargar: sube 8 px y aparece. Con movimiento reducido solo aparece. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+@utility enter {
+  animation: enter 500ms var(--ease-out-expo) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: enter-fade;
+  }
 }
 
 /* Hoja del sable: núcleo casi blanco y halo del color de la hoja. --blade lo pone cada sable. */
