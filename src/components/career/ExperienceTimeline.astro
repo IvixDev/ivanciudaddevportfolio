@@ -11,12 +11,12 @@ const { experiences } = m.career;
 >
   {
     experiences.map((experience, index) => (
-      <li class="lift max-tablet:hover:transform-none! max-tablet:hover:shadow-none! reveal relative flex flex-col gap-1.5 rounded-[22px] tablet:gap-2 tablet:border tablet:border-line-subtle tablet:bg-surface tablet:p-6 laptop:gap-2.5 laptop:rounded-card laptop:p-7">
+      <li class="reveal relative flex flex-col gap-1.5 rounded-[22px] tablet:gap-2 tablet:border tablet:border-line-subtle tablet:bg-surface tablet:p-6 laptop:gap-2.5 laptop:rounded-card laptop:p-7">
         <span
           aria-hidden="true"
           class={[
             "absolute -left-[31px] top-[3px] size-3.5 rounded-full tablet:-left-[42px] tablet:top-[30px] tablet:size-4 laptop:top-[34px]",
-            index === 0 ? "animate-pulse-ring bg-brand" : "border-2 border-line-hover bg-ink",
+            index === 0 ? "bg-brand" : "border-2 border-line-hover bg-ink",
           ].join(" ")}
         />
         <p class="flex flex-wrap items-center justify-start gap-x-2 font-mono text-xs tablet:justify-between tablet:text-[13px]">

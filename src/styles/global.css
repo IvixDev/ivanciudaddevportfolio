@@ -40,13 +40,12 @@
   --radius-card: 24px;
   --radius-card-lg: 28px;
   --radius-block: 32px;
-  --shadow-lift: 0 24px 48px -24px rgb(167 139 250 / 0.45);
   --shadow-float: 0 24px 60px -20px rgb(0 0 0 / 0.7);
 
   /* Movimiento */
   --ease-out-soft: cubic-bezier(.2, .7, .2, 1);
-  --duration-fast: 200ms;
-  --duration-base: 350ms;
+  --duration-fast: 180ms;
+  --duration-zoom: 400ms;
   --duration-slow: 700ms;
   --duration-enter: 900ms;
   --animate-up: up 900ms var(--ease-out-soft) both;
@@ -54,11 +53,7 @@
   --animate-rise: rise 900ms var(--ease-out-soft) both;
   --animate-drop: drop 500ms var(--ease-out-soft) both;
   --animate-fade: fade 450ms var(--ease-out-soft) both;
-  --animate-spin-slow: spin 7s linear infinite;
   --animate-blink: blink 1s steps(1) infinite;
-  --animate-marquee: marquee 30s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-pulse-ring: pulse-ring 2s ease-out infinite;
 
   @keyframes up {
     from { opacity: 0; transform: translateY(28px); }
@@ -80,27 +75,10 @@
     to { opacity: 1; transform: none; }
   }
 
-  @keyframes spin {
-    to { transform: rotate(1turn); }
-  }
-
   @keyframes blink {
     50% { opacity: 0; }
   }
 
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
-
-  @keyframes float {
-    50% { transform: translateY(-10px); }
-  }
-
-  @keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 rgb(34 211 238 / .5); }
-    70% { box-shadow: 0 0 0 12px rgb(34 211 238 / 0); }
-    100% { box-shadow: 0 0 0 0 rgb(34 211 238 / 0); }
-  }
 }
 
 @layer base {
@@ -173,21 +151,6 @@
 }
 
 @layer utilities {
-  /* Degradado solo en palabras destacadas (una por titular como máximo) */
-  .text-gradient {
-    background-image: linear-gradient(90deg, var(--color-brand), var(--color-accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  @media (forced-colors: active) {
-    .text-gradient {
-      background-image: none;
-      color: CanvasText;
-    }
-  }
-
   /* Entrada al hacer scroll; sin soporte, el contenido se ve sin animar */
   @supports (animation-timeline: view()) {
     /* Solo desplazamiento, sin opacidad: el texto mantiene siempre su contraste real (WCAG 1.4.3). */
@@ -202,29 +165,28 @@
     }
   }
 
-  /* Tarjetas: elevan en hover. Solo con puntero que hace hover (como las variantes hover: de Tailwind 4):
+  /* Tarjetas enlazadas (toda la tarjeta es clicable): suben 2px y se ilumina el borde.
+     Solo en tarjetas que son enlaces, y solo con puntero que hace hover (como las variantes hover: de Tailwind 4):
      en pantallas táctiles un toque activa :hover y deja el elemento "seleccionado". */
   .lift {
     transition:
-      transform var(--duration-base) var(--ease-out-soft),
-      border-color var(--duration-fast) ease,
-      box-shadow var(--duration-base) var(--ease-out-soft);
+      transform var(--duration-fast) var(--ease-out-soft),
+      border-color var(--duration-fast) var(--ease-out-soft);
   }
 
-  /* Imagen de tarjeta: zoom dentro de .lift */
+  /* Imagen de tarjeta: zoom suave dentro de .lift */
   .zoom {
-    transition: transform var(--duration-slow) var(--ease-out-soft);
+    transition: transform var(--duration-zoom) var(--ease-out-soft);
   }
 
   @media (hover: hover) {
     .lift:hover {
-      transform: translateY(-6px);
+      transform: translateY(-2px);
       border-color: var(--color-line-hover);
-      box-shadow: var(--shadow-lift);
     }
 
     .lift:hover .zoom {
-      transform: scale(1.05);
+      transform: scale(1.03);
     }
   }
 
