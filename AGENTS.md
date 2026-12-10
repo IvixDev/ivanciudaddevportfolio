@@ -30,6 +30,7 @@
 - No duplicar clases si se puede extraer un componente
 - Priorizar legibilidad frente a micro-optimizaciones visuales
 - Accesibilidad no es opcional: HTML semántico, roles ARIA cuando aplique y foco gestionado
+- `DESIGN.md` describe el sistema visual vigente. Nunca texto en degradado, eyebrows o etiquetas numeradas sobre los titulares (`01 —`, `~/ruta`), ni bucles decorativos infinitos (anillos, flotaciones, marquesinas). Una sola entrada animada por página (el hero)
 
 ## Testing y calidad
 - Revisar los workflows de CI en `.github/workflows` (`ci.yml` ejecuta `pnpm lint`, `pnpm test` y `pnpm build` en cada PR).
