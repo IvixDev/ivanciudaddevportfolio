@@ -29,13 +29,13 @@ const schemas = [buildProfilePageSchema(t, "career"), buildBreadcrumbSchema(t, "
     class="mx-auto flex w-full max-w-(--container-content) flex-col gap-14 px-4 pt-8 pb-14 tablet:gap-20 tablet:px-8 tablet:pt-16 laptop:gap-24 laptop:pt-[clamp(56px,7vw,96px)] desktop:px-[clamp(16px,4vw,40px)]"
   >
     <CareerIntro />
-    <CareerSection number="01" title={m.experience_title} intro={m.experience_intro} headingId="experience-heading">
+    <CareerSection title={m.experience_title} intro={m.experience_intro} headingId="experience-heading">
       <ExperienceTimeline />
     </CareerSection>
-    <CareerSection number="02" title={m.education_title} headingId="education-heading">
+    <CareerSection title={m.education_title} headingId="education-heading">
       <EducationList />
     </CareerSection>
-    <CareerSection number="03" title={m.stack_title} intro={m.stack_intro} headingId="stack-heading">
+    <CareerSection title={m.stack_title} intro={m.stack_intro} headingId="stack-heading">
       <StackGroups />
     </CareerSection>
     <CvCta />

@@ -6,7 +6,6 @@ import RichText from "../ui/RichText.astro";
 
 interface Props {
   headingId: string;
-  eyebrow: string;
   title: string;
   /** Texto largo (escritorio), un párrafo por elemento. */
   paragraphs: string[];
@@ -18,7 +17,7 @@ interface Props {
   reverse?: boolean;
 }
 
-const { headingId, eyebrow, title, paragraphs, short, image, alt, reverse = false } = Astro.props;
+const { headingId, title, paragraphs, short, image, alt, reverse = false } = Astro.props;
 
 const grid = reverse
   ? "tablet:grid-cols-[1fr_300px] laptop:grid-cols-[1fr_minmax(0,480px)]"
@@ -32,7 +31,7 @@ const imageCol = reverse ? "tablet:col-start-2" : "tablet:col-start-1";
   class:list={["grid grid-cols-1 gap-y-3.5 tablet:gap-x-7 laptop:gap-x-16", grid]}
 >
   <div class:list={["tablet:row-start-1 tablet:self-end", textCol]}>
-    <SectionHeader eyebrow={eyebrow} title={title} headingId={headingId} />
+    <SectionHeader title={title} headingId={headingId} />
   </div>
 
   <div class:list={["reveal tablet:row-span-2 tablet:row-start-1 tablet:self-center", imageCol]}>

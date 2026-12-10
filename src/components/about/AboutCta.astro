@@ -1,6 +1,5 @@
 ---
 import Button from "../ui/Button.astro";
-import GradientText from "../ui/GradientText.astro";
 import { socialMediaLinks } from "../../content/layout.consts";
 import { getMessages } from "../../i18n/utils";
 
@@ -18,7 +17,7 @@ const email = socialMediaLinks.find((link) => link.name === "gmail");
         id="about-cta-title"
         class="font-display text-[30px] leading-[1.05] font-extrabold tracking-[-0.03em] text-fg tablet:text-[40px] laptop:text-[clamp(32px,4vw,52px)]"
       >
-        {a.cta_title_before}<GradientText>{a.cta_title_highlight}</GradientText>{a.cta_title_after}
+        {a.cta_title}
       </h2>
       <p class="hidden text-muted laptop:block">{a.cta_text}</p>
     </div>

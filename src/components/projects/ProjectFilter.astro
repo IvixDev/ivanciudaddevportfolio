@@ -14,11 +14,11 @@ const filters = [
 <!-- Oculto sin JS: el script lo muestra. Sin JS se ven todos los proyectos. -->
 <div
   data-project-filter
-  data-count-template={m.projects.eyebrow}
-  data-count-template-one={m.projects.eyebrow_one}
+  data-count-template={m.projects.count}
+  data-count-template-one={m.projects.count_one}
   role="group"
   aria-label={m.projects.filter_label}
-  class="invisible animate-up flex flex-wrap gap-2 laptop:mt-2"
+  class="invisible animate-up flex flex-wrap gap-2"
   style="animation-delay: 300ms"
 >
   {
@@ -55,8 +55,6 @@ const filters = [
         const show = filter === "all" || row.dataset.category === filter;
         row.hidden = !show;
         if (!show) return;
-        const number = row.querySelector<HTMLElement>("[data-project-number]");
-        if (number) number.textContent = String(visible + 1).padStart(2, "0");
         row.dataset.reverse = visible % 2 === 1 ? "true" : "false";
         visible += 1;
       });

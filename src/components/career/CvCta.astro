@@ -1,7 +1,6 @@
 ---
 import IconDownload from "@tabler/icons/outline/download.svg";
 import Button from "../ui/Button.astro";
-import GradientText from "../ui/GradientText.astro";
 import { socialMediaLinks } from "../../content/layout.consts";
 import { getMessages } from "../../i18n/utils";
 
@@ -18,7 +17,7 @@ const linkedin = socialMediaLinks.find((link) => link.name === "linkedin");
         id="cv-heading"
         class="font-display text-[30px] leading-[1.05] font-extrabold tracking-[-0.03em] text-fg tablet:text-4xl laptop:text-[clamp(32px,4vw,52px)]"
       >
-        {career.cv_cta_before}<GradientText>{career.cv_cta_highlight}</GradientText>{career.cv_cta_after}
+        {career.cv_cta_title}
       </h2>
       <p class="text-[15px] text-muted tablet:text-[17px]">{career.cv_cta_text}</p>
     </div>
