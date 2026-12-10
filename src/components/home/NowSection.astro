@@ -15,7 +15,7 @@ const now = m.home.now;
   <SectionHeader title={m.home.now_title} headingId="ahora-titulo" />
 
   <ul class="grid gap-4 tablet:grid-cols-2 laptop:grid-cols-3 laptop:gap-5">
-    <li class="reveal tablet:max-laptop:col-span-2">
+    <li class="tablet:max-laptop:col-span-2">
       <NowCard
         icon={IconCode}
         tone="brand"
@@ -26,7 +26,7 @@ const now = m.home.now;
         wide
       />
     </li>
-    <li class="reveal">
+    <li>
       <NowCard
         icon={IconFlask}
         tone="accent"
@@ -37,7 +37,7 @@ const now = m.home.now;
         href={m.nav.projects_url}
       />
     </li>
-    <li class="reveal">
+    <li>
       <NowCard
         icon={IconCube}
         tone="brand"

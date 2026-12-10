@@ -34,7 +34,7 @@ const imageCol = reverse ? "tablet:col-start-2" : "tablet:col-start-1";
     <SectionHeader title={title} headingId={headingId} />
   </div>
 
-  <div class:list={["reveal tablet:row-span-2 tablet:row-start-1 tablet:self-center", imageCol]}>
+  <div class:list={["tablet:row-span-2 tablet:row-start-1 tablet:self-center", imageCol]}>
     <Picture
       src={image}
       alt={alt}
@@ -44,13 +44,13 @@ const imageCol = reverse ? "tablet:col-start-2" : "tablet:col-start-1";
       sizes="(min-width: 1024px) 480px, (min-width: 768px) 300px, calc(100vw - 32px)"
       formats={["avif", "webp"]}
       loading="lazy"
-      class="block aspect-[16/10] w-full rounded-card-sm border border-line bg-surface object-cover transition-[rotate,scale] duration-(--duration-slow) ease-(--ease-out-soft) tablet:aspect-square tablet:rounded-card tablet:hover:-rotate-2 tablet:hover:scale-[1.02] laptop:rounded-card-lg"
+      class="block aspect-[16/10] w-full rounded-card-sm border border-line bg-surface object-cover transition-[rotate,scale] duration-(--duration-slow) ease-(--ease-out) tablet:aspect-square tablet:rounded-card tablet:motion-safe:hover:-rotate-2 tablet:motion-safe:hover:scale-[1.02] laptop:rounded-card-lg"
     />
   </div>
 
   <div
     class:list={[
-      "reveal flex flex-col gap-4.5 text-[15px] text-muted tablet:row-start-2 tablet:self-start tablet:text-base laptop:text-[17px]",
+      "flex flex-col gap-4.5 text-[15px] text-muted tablet:row-start-2 tablet:self-start tablet:text-base laptop:text-[17px]",
       textCol,
     ]}
   >

@@ -14,7 +14,7 @@ interface Props {
 const { title, description, linkHref, linkLabel, linkFromTablet = false, headingId } = Astro.props;
 ---
 
-<div class="reveal flex flex-col gap-4 tablet:flex-row tablet:items-end tablet:justify-between">
+<div class="flex flex-col gap-4 tablet:flex-row tablet:items-end tablet:justify-between">
   <div class="flex max-w-3xl flex-col gap-3">
     <h2
       id={headingId}

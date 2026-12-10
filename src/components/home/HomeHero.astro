@@ -32,15 +32,15 @@ const mailto = `mailto:${m.common.email_address}`;
     </p>
 
     <h1
-      class="animate-up font-display text-[clamp(38px,11.8vw,46px)] leading-none font-extrabold tracking-[-0.035em] text-fg tablet:text-[72px] tablet:leading-[0.98] laptop:text-[clamp(46px,6.4vw,90px)]"
-      style="animation-delay: 0.1s"
+      class="animate-rise font-display text-[clamp(38px,11.8vw,46px)] leading-none font-extrabold tracking-[-0.035em] text-fg tablet:text-[72px] tablet:leading-[0.98] laptop:text-[clamp(46px,6.4vw,90px)]"
+      style="animation-delay: 60ms"
     >
       {h.hero_title_before}<span class="text-brand">{h.hero_title_highlight}</span>{h.hero_title_after}
     </h1>
 
     <p
       class="animate-up max-w-[620px] text-[17px] text-muted tablet:text-[19px] laptop:max-w-[560px] laptop:text-[clamp(17px,1.5vw,20px)]"
-      style="animation-delay: 0.2s"
+      style="animation-delay: 120ms"
     >
       <span class="tablet:hidden">{h.hero_subtitle_short}</span>
       <span class="hidden tablet:inline">{h.hero_subtitle}</span>
@@ -48,7 +48,7 @@ const mailto = `mailto:${m.common.email_address}`;
 
     <div
       class="animate-up flex flex-col gap-2.5 tablet:flex-row tablet:flex-wrap tablet:items-center tablet:gap-3"
-      style="animation-delay: 0.3s"
+      style="animation-delay: 180ms"
     >
       <Button href="#proyectos" arrow class="w-full justify-center tablet:w-auto">{m.common.view_projects}</Button>
       <div class="flex gap-2.5 tablet:contents">
@@ -96,7 +96,7 @@ const mailto = `mailto:${m.common.email_address}`;
 
   <div
     class="animate-rise order-first mx-auto w-full max-w-[420px] self-start tablet:order-none tablet:col-start-1 tablet:row-start-2 tablet:mx-0 tablet:max-w-none tablet:self-end laptop:col-start-2 laptop:row-start-1 laptop:mb-[72px] laptop:self-start"
-    style="animation-delay: 0.25s"
+    style="animation-delay: 240ms"
   >
     <Image
         src={portrait}
@@ -113,7 +113,7 @@ const mailto = `mailto:${m.common.email_address}`;
 
   <div
     class="animate-up tablet:col-start-2 tablet:row-start-2 tablet:self-end laptop:z-10 laptop:col-start-2 laptop:row-start-1 laptop:self-end laptop:-ml-8 laptop:mr-8"
-    style="animation-delay: 0.35s"
+    style="animation-delay: 240ms"
   >
     <TerminalCard />
   </div>

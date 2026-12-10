@@ -35,7 +35,7 @@ const linkBase =
   "inline-flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors duration-(--duration-fast) laptop:px-4";
 ---
 
-<header class="sticky top-0 z-40 border-b border-line-subtle bg-ink">
+<header transition:name="site-header" transition:animate="none" class="sticky top-0 z-40 border-b border-line-subtle bg-ink">
   <div class="mx-auto flex h-[72px] w-full max-w-(--container-content) items-center justify-between gap-4 px-4 tablet:px-8 desktop:px-[clamp(16px,4vw,40px)]">
     <a
       href={m.nav.home_url}
