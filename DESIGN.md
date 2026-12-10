@@ -95,10 +95,11 @@ One family, Archivo Variable, self-hosted from `@fontsource-variable/archivo` (`
   - blue border and glow, scanlines;
   - images in blue mono until hover or focus (mouse only).
 - **Chips** (`chip`) for technologies; they glow on hover.
-- **D20:** rolls a real fact; a 20 lights a red saber and offers to get in touch. The result is announced with `aria-live`.
+- **D20:** drawn as a red icosahedron (hexagonal outline, front face with the number). It tumbles for about 700ms while the number flickers, then shows a real fact; a 20 lights a red saber and offers to get in touch. The result is announced with `aria-live`.
 - **Header:**
   - The logo and name glow with both sabers fused (`neon-duo`).
   - The current page carries `saber-underline neon` and `aria-current="page"`.
+- **Back to top** (`BackToTop`): a fixed saber button in the bottom right that appears after one screen of scrolling, scrolls to the top and moves focus to `<main>`.
 - **Saber cursor** (`SaberCursor`): desktop with a mouse only.
   - A mini saber follows the pointer, with its tip on the click point. It swings on press and throws short sparks.
   - The system cursor returns over text fields.
@@ -112,7 +113,7 @@ One family, Archivo Variable, self-hosted from `@fontsource-variable/archivo` (`
   - Ranges are capped (`entry 0% entry min(55vh, 100%)`) so the last sections settle.
   - Headings keep `scroll-margin-top: 6rem`.
 - **Sabers:** each blade ignites the first time it enters the screen.
-- **Page changes:** a cross-document view transition jumps through hyperspace (`@view-transition` plus the `pagereveal` overlay in `Layout.astro`).
+- **Page changes:** a cross-document view transition jumps through hyperspace. The old page zooms out and brightens, the new one arrives from the back, and the `pagereveal` overlay in `Layout.astro` streaks white and blue stars for 1.1s.
 - **Documented exceptions to "no infinite loops":**
   - the ship chase under the home hero, with no pause button by the owner's decision (it does not meet WCAG 2.2.2);
   - a few twinkling stars.

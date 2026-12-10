@@ -1,0 +1,39 @@
+---
+import IconArrowUp from "@tabler/icons/outline/arrow-up.svg";
+import { getMessages } from "../../i18n/utils";
+
+/**
+ * Botón fijo para volver arriba: aparece cuando se ha bajado más de una pantalla y lleva al principio
+ * (suave salvo con movimiento reducido, por el scroll-behavior de global.css) y deja el foco en <main>.
+ */
+const label = getMessages(Astro.currentLocale).a11y.back_to_top;
+---
+
+<a
+  href="#contenido"
+  data-back-to-top
+  aria-label={label}
+  class="btn btn-saber fixed right-4 bottom-4 z-40 size-12 justify-center p-0 opacity-0 transition-[opacity,translate] duration-200 ease-out pointer-events-none translate-y-2 data-[shown]:pointer-events-auto data-[shown]:translate-y-0 data-[shown]:opacity-100 md:right-8 md:bottom-8 motion-reduce:transition-none"
+  tabindex="-1"
+>
+  <IconArrowUp width={22} height={22} aria-hidden="true" />
+</a>
+
+<script>
+  const button = document.querySelector<HTMLAnchorElement>("[data-back-to-top]");
+  if (button) {
+    const update = () => {
+      const shown = window.scrollY > window.innerHeight;
+      button.toggleAttribute("data-shown", shown);
+      button.tabIndex = shown ? 0 : -1;
+      button.toggleAttribute("aria-hidden", !shown);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0 });
+      document.querySelector<HTMLElement>("#contenido")?.focus({ preventScroll: true });
+    });
+  }
+</script>

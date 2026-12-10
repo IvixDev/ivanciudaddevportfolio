@@ -2,6 +2,7 @@
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SaberCursor from "../components/sables/SaberCursor.astro";
+import BackToTop from "../components/sables/BackToTop.astro";
 import { SEO } from "astro-seo";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import Analytics from "@vercel/analytics/astro";
@@ -92,6 +93,7 @@ const enUrl = toAbsolute(lang === "en" ? currentUrl : otherUrl);
     </main>
     <SiteFooter />
 
+    <BackToTop />
     <SaberCursor />
 
     <!-- Salto al hiperespacio al llegar desde otra página de la web (transición de vista entre documentos). -->
@@ -102,11 +104,12 @@ const enUrl = toAbsolute(lang === "en" ? currentUrl : otherUrl);
         if (!event.viewTransition) return;
         document.querySelector("[data-hyperspace]")?.animate(
           [
-            { opacity: 0, transform: "scale(0.35)" },
-            { opacity: 1, offset: 0.3 },
-            { opacity: 0, transform: "scale(2.6)" },
+            { opacity: 0, transform: "scale(0.2)" },
+            { opacity: 1, transform: "scale(0.9)", offset: 0.35 },
+            { opacity: 0.9, transform: "scale(1.6)", offset: 0.6 },
+            { opacity: 0, transform: "scale(3.4)" },
           ],
-          { duration: 750, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+          { duration: 1100, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
         );
       });
 
