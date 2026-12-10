@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import SablesShell from "../../../lab/redesign/sables/SablesShell.astro";
+import { toRoman } from "../../../lab/redesign/sables/roman";
 import SaberLine from "../../../lab/redesign/sables/SaberLine.astro";
 import SectionHead from "../../../lab/redesign/sables/SectionHead.astro";
 import { aiJourney, aiLinks, currentWork, method, providers } from "../../../lab/redesign/sables/copy";
@@ -61,7 +62,7 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
       {toc.map((item, index) => (
         <li>
           <a href={`#${item.id}`} class="group inline-flex min-h-11 items-center gap-3 font-condensed text-xl font-bold hover:text-jedi">
-            <span class="text-[0.8em] text-dim tabular-nums group-hover:text-jedi">{String(index + 1).padStart(2, "0")}</span>
+            <span class="min-w-[2ch] text-[0.8em] text-dim group-hover:text-jedi">{toRoman(index + 1)}</span>
             {item.label}
           </a>
         </li>
@@ -81,6 +82,7 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
               <li class="relative grid gap-x-10 gap-y-2 lg:grid-cols-12">
                 <span aria-hidden="true" class="absolute top-3 -left-[37px] h-px w-8 bg-dim/60" />
                 <div class="lg:col-span-4">
+                  <p class="mb-2 text-sm leading-none font-semibold tracking-[0.22em] text-crawl uppercase">Episodio {toRoman(jobs.length - index)}</p>
                   <p class:list={["font-semibold tabular-nums", index === 0 ? "text-jedi" : "text-dim"]}>{job.date}</p>
                   <p class="mt-1 type-meta">{job.company}</p>
                 </div>

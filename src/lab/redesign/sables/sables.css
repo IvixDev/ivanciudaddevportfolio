@@ -373,31 +373,15 @@
   }
 }
 
-/* Títulos en amarillo: guiño propio al texto de apertura de las películas. Encima, «Episodio» con su número
-   romano, contado por página. El texto del contador se oculta a lectores de pantalla (texto alternativo vacío). */
-main {
-  counter-reset: episode;
-}
+/* Títulos de sección en amarillo: guiño propio al texto de apertura de las películas. */
 @utility title-crawl {
   color: var(--color-crawl);
-  counter-increment: episode;
-  &::before {
-    content: "Episodio " counter(episode, upper-roman) / "";
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.875rem;
-    font-stretch: 100%;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    line-height: 1;
-    text-transform: uppercase;
-    color: var(--color-dim);
-  }
 }
 
 /* Secciones al hacer scroll, como el texto de las películas: cada sección entra inclinada desde abajo y,
    cuando ya casi ha salido por arriba, se inclina y se aleja. Solo en los bordes de la pantalla: mientras
-   se lee, la sección está recta y quieta (la entrada dura los primeros 55vh de scroll; la salida empieza
+   se lee, la sección está recta y quieta (la entrada dura los primeros 55vh de scroll, o hasta que la sección
+   está entera en pantalla si es más baja, para que las últimas de la página lleguen a asentarse; la salida empieza
    cuando su final está a 45vh del borde de arriba). Atado al scroll, sin JS. Sin soporte (Firefox) o con
    movimiento reducido las secciones están quietas. Los héroes (secciones sin aria-labelledby) no se mueven. */
 @keyframes section-crawl-in {
@@ -421,7 +405,7 @@ main {
         section-crawl-out linear forwards;
       animation-timeline: view(), view();
       animation-range:
-        entry 0% entry 55vh,
+        entry 0% entry min(55vh, 100%),
         exit calc(100% - 45vh) exit 100%;
     }
   }
@@ -460,24 +444,51 @@ main {
   mask-image: radial-gradient(circle at 50% 50%, transparent 0 6%, black 40%, transparent 75%);
 }
 
-/* Proyectos como hologramas al pasar el ratón: tinte azul y líneas de barrido sobre la captura.
-   Solo con ratón (en táctil el hover se queda pegado). */
-@utility holo {
+/* Proyectos como hologramas: la card entera es una proyección azul (borde y resplandor, líneas de barrido,
+   texto en azul claro) y la captura se ve en monocromo azul. Con ratón, al pasar por encima la proyección se
+   intensifica y la captura recupera su color; en táctil la captura se ve siempre en color. */
+@utility holo-card {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --color-body: #cfe5ff;
+  --color-dim: #8fbbe6;
+  border: 1px solid rgb(61 165 255 / 0.45);
+  background: linear-gradient(to bottom, rgb(61 165 255 / 0.14), rgb(61 165 255 / 0.04));
+  box-shadow:
+    0 0 28px rgb(61 165 255 / 0.14),
+    inset 0 0 32px rgb(61 165 255 / 0.1);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
   &::after {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 1;
     pointer-events: none;
-    opacity: 0;
-    background:
-      repeating-linear-gradient(to bottom, rgb(61 165 255 / 0.28) 0 1px, transparent 1px 4px),
-      linear-gradient(to bottom, rgb(61 165 255 / 0.25), rgb(61 165 255 / 0.1));
-    mix-blend-mode: screen;
-    transition: opacity 200ms ease;
+    background: repeating-linear-gradient(to bottom, rgb(61 165 255 / 0.09) 0 1px, transparent 1px 4px);
   }
   @media (hover: hover) and (pointer: fine) {
-    :where(.group):hover &::after {
+    &:hover,
+    &:has(:focus-visible) {
+      border-color: rgb(61 165 255 / 0.9);
+      box-shadow:
+        0 0 40px rgb(61 165 255 / 0.3),
+        inset 0 0 40px rgb(61 165 255 / 0.16);
+    }
+  }
+}
+@utility holo-img {
+  @media (hover: hover) and (pointer: fine) {
+    filter: grayscale(1) sepia(1) hue-rotate(175deg) saturate(2.4) brightness(0.8);
+    opacity: 0.85;
+    transition:
+      filter 300ms ease,
+      opacity 300ms ease;
+    :where(.group):hover &,
+    :where(.group):has(:focus-visible) & {
+      filter: none;
       opacity: 1;
     }
   }
