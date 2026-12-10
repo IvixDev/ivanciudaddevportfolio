@@ -5,10 +5,14 @@ import IconPlay from "@tabler/icons/outline/player-play.svg";
 import portraitImg from "../../../assets/ivan-ciudad-hero.webp";
 
 /**
- * Escena del hero: el retrato con dos naves (diseño propio) que se cruzan disparos por detrás.
- * - Primera visita de la sesión: las naves entran volando. Después flotan y disparan cada ~5 s.
+ * Escena del hero: sobre el retrato, una persecución. La nave blanca (dispara en verde) huye haciendo eses
+ * y la negra (dispara en rojo) la sigue por la misma trayectoria, disparando cada vez que llega a un extremo de la S.
+ * Los disparos rojos pasan por donde estaba la blanca, nunca por donde está: siempre esquiva.
  * - Movimiento continuo > 5 s: lleva botón de pausa (WCAG 2.2.2) y se para fuera de pantalla.
- * - prefers-reduced-motion: todo quieto, con los disparos congelados a medio camino.
+ * - prefers-reduced-motion: un fotograma quieto de la persecución, con un disparo rojo pasando por encima de la blanca.
+ *
+ * Tiempos (ver `chase`, `weave` y `shot` en sables.css): la blanca empieza a mitad de escena (-3.94 s),
+ * la negra 1.8 s más tarde (-2.14 s). Un disparo sale en el extremo superior (fase 0) o inferior (fase 2.1 s) de la S.
  */
 interface Props {
   alt: string;
@@ -16,46 +20,81 @@ interface Props {
 
 const { alt } = Astro.props;
 
-// Disparos: cada uno sale del morro de su nave. `delay` desfasa los ciclos (5.2 s).
-const greenBolts = [
-  { top: "25.4%", delay: "1.5s" },
-  { top: "27.6%", delay: "1.68s" },
-];
-const redBolts = [
-  { top: "62.6%", delay: "2.9s" },
-  { top: "64.8%", delay: "3.08s" },
+const white = "-3.94s";
+const black = "-2.14s";
+const blackShots = [
+  { top: "-0.95cqw", delay: black, still: true },
+  { top: "11.05cqw", delay: "-4.24s", still: false },
 ];
 ---
 
-<script is:inline>
-  // La entrada de las naves solo se ve la primera vez en cada sesión.
-  try {
-    if (sessionStorage.getItem("sables-intro")) document.documentElement.dataset.introSeen = "";
-    else sessionStorage.setItem("sables-intro", "1");
-  } catch {
-    /* sin sessionStorage la entrada se ve siempre */
-  }
-</script>
-
 <div data-scene class="@container relative mx-auto aspect-square w-full max-w-[34rem] [&[data-paused]_*]:[animation-play-state:paused]">
-  <!-- Disparos: detrás del retrato -->
-  <div aria-hidden="true">
-    {
-      greenBolts.map((bolt) => (
-        <span
-          class="saber-blade absolute left-[31%] h-[0.9cqw] w-[11cqw] origin-left rounded-full opacity-0 animate-bolt-right motion-reduce:translate-x-[36cqw] motion-reduce:animate-none motion-reduce:opacity-100"
-          style={`--blade: var(--color-bolt-green); top: ${bolt.top}; animation-delay: ${bolt.delay}`}
-        />
-      ))
-    }
-    {
-      redBolts.map((bolt) => (
-        <span
-          class="saber-blade absolute left-[60%] h-[0.9cqw] w-[11cqw] origin-right rounded-full opacity-0 animate-bolt-left motion-reduce:-translate-x-[50cqw] motion-reduce:animate-none motion-reduce:opacity-100"
-          style={`--blade: var(--color-sith); top: ${bolt.top}; animation-delay: ${bolt.delay}`}
-        />
-      ))
-    }
+  <!-- Franja de vuelo: por encima del retrato, con los bordes fundidos para que las naves entren y salgan sin corte -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-x-0 top-0 h-[30%] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+  >
+    <!-- Nave negra, detrás: ala delta con aletas, morro a la derecha -->
+    <div
+      class="absolute top-[9.5cqw] left-0 w-[22cqw] animate-chase motion-reduce:translate-x-[18cqw] motion-reduce:animate-none"
+      style={`animation-delay: ${black}`}
+    >
+      {
+        blackShots.map((shot) => (
+          <span
+            class:list={[
+              "saber-blade absolute left-[20cqw] h-[0.9cqw] w-[11cqw] origin-left rounded-full opacity-0 animate-shot motion-reduce:animate-none",
+              shot.still ? "motion-reduce:translate-x-[24cqw] motion-reduce:opacity-100" : "motion-reduce:hidden",
+            ]}
+            style={`--blade: var(--color-sith); top: ${shot.top}; animation-delay: ${shot.delay}`}
+          />
+        ))
+      }
+      <div class="animate-weave motion-reduce:-translate-y-[6cqw] motion-reduce:animate-none" style={`animation-delay: ${black}`}>
+        <svg viewBox="0 0 120 60" class="w-full -scale-x-100" fill="none">
+          <defs>
+            <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
+              <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+            </filter>
+          </defs>
+          <polygon points="6,30 60,15 104,6 94,30 104,54 60,45" fill="#07080b" stroke="#4a515d" stroke-width="1.5" stroke-linejoin="round"></polygon>
+          <polygon points="22,30 62,20 88,17 82,30 88,43 62,40" fill="#15181e"></polygon>
+          <rect x="26" y="28" width="16" height="4" rx="2" fill="var(--color-sith)"></rect>
+          <circle cx="100" cy="20" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
+          <circle cx="100" cy="40" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Nave blanca, delante: dardo con las alas hacia atrás, morro a la derecha -->
+    <div
+      class="absolute top-[9.5cqw] left-0 w-[22cqw] animate-chase motion-reduce:translate-x-[62cqw] motion-reduce:animate-none"
+      style={`animation-delay: ${white}`}
+    >
+      <span
+        class="saber-blade absolute top-[-0.95cqw] left-[20cqw] h-[0.9cqw] w-[11cqw] origin-left rounded-full opacity-0 animate-shot motion-reduce:hidden"
+        style={`--blade: var(--color-bolt-green); animation-delay: ${white}`}
+      ></span>
+      <div class="animate-weave motion-reduce:translate-y-[5cqw] motion-reduce:animate-none" style={`animation-delay: ${white}`}>
+        <svg viewBox="0 0 120 60" class="w-full" fill="none">
+          <defs>
+            <filter id="glow-green" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
+              <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+            </filter>
+          </defs>
+          <polygon points="74,23 46,4 36,6 54,24" fill="#e4e8ee"></polygon>
+          <polygon points="74,37 46,56 36,54 54,36" fill="#e4e8ee"></polygon>
+          <polygon points="12,30 30,19 92,24 116,30 92,36 30,41" fill="#f8fafc"></polygon>
+          <polygon points="34,25 82,27 82,33 34,35" fill="#c3cad4"></polygon>
+          <ellipse cx="90" cy="30" rx="9" ry="3.6" fill="#1f242d"></ellipse>
+          <rect x="36" y="4" width="10" height="2" fill="var(--color-bolt-green)"></rect>
+          <rect x="36" y="54" width="10" height="2" fill="var(--color-bolt-green)"></rect>
+          <circle cx="12" cy="30" r="5" fill="#eafff1" stroke="var(--color-bolt-green)" stroke-width="2" filter="url(#glow-green)"></circle>
+        </svg>
+      </div>
+    </div>
   </div>
 
   <Image
@@ -65,51 +104,8 @@ const redBolts = [
     sizes="(min-width: 1024px) 300px, 60vw"
     loading="eager"
     fetchpriority="high"
-    class="absolute top-[21%] left-[21%] z-10 size-[58%] rounded-full object-cover ring-2 ring-jedi/70 ring-offset-4 ring-offset-void"
+    class="absolute top-[34%] left-[21%] size-[58%] rounded-full object-cover ring-2 ring-jedi/70 ring-offset-4 ring-offset-void"
   />
-
-  <!-- Nave blanca: dardo con dos alas, morro a la derecha; dispara en verde -->
-  <div
-    aria-hidden="true"
-    class="absolute top-[17%] left-0 z-20 w-[32%] animate-arrive-left motion-reduce:animate-none [[data-intro-seen]_&]:animate-none"
-  >
-    <svg viewBox="0 0 120 60" class="w-full animate-hover motion-reduce:animate-none" fill="none">
-      <defs>
-        <filter id="glow-green" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
-          <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
-        </filter>
-      </defs>
-      <polygon points="40,22 60,4 70,6 58,24" fill="#e4e8ee"></polygon>
-      <polygon points="40,38 60,56 70,54 58,36" fill="#e4e8ee"></polygon>
-      <polygon points="12,30 30,19 92,24 116,30 92,36 30,41" fill="#f8fafc"></polygon>
-      <polygon points="34,25 82,27 82,33 34,35" fill="#c3cad4"></polygon>
-      <ellipse cx="90" cy="30" rx="9" ry="3.6" fill="#1f242d"></ellipse>
-      <rect x="62" y="5" width="9" height="2" fill="var(--color-bolt-green)"></rect>
-      <rect x="62" y="53" width="9" height="2" fill="var(--color-bolt-green)"></rect>
-      <circle cx="12" cy="30" r="5" fill="#eafff1" stroke="var(--color-bolt-green)" stroke-width="2" filter="url(#glow-green)"></circle>
-    </svg>
-  </div>
-
-  <!-- Nave negra: ala delta con aletas, morro a la izquierda; dispara en rojo -->
-  <div
-    aria-hidden="true"
-    class="absolute top-[55%] right-0 z-20 w-[30%] animate-arrive-right motion-reduce:animate-none [[data-intro-seen]_&]:animate-none"
-  >
-    <svg viewBox="0 0 120 60" class="w-full animate-hover motion-reduce:animate-none [animation-delay:-3s]" fill="none">
-      <defs>
-        <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
-          <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
-        </filter>
-      </defs>
-      <polygon points="6,30 60,15 104,6 94,30 104,54 60,45" fill="#07080b" stroke="#4a515d" stroke-width="1.5" stroke-linejoin="round"></polygon>
-      <polygon points="22,30 62,20 88,17 82,30 88,43 62,40" fill="#15181e"></polygon>
-      <rect x="26" y="28" width="16" height="4" rx="2" fill="var(--color-sith)"></rect>
-      <circle cx="100" cy="20" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
-      <circle cx="100" cy="40" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
-    </svg>
-  </div>
 
   <button
     type="button"

@@ -30,65 +30,58 @@
     }
   }
 
-  /* Escena del hero (HeroScene.astro). Distancias en cqw: la escena es un contenedor de tamaño. */
-  --animate-arrive-left: arrive-left 1100ms var(--ease-out-expo) 250ms both;
-  --animate-arrive-right: arrive-right 1100ms var(--ease-out-expo) 550ms both;
-  --animate-hover: hover 6s ease-in-out infinite alternate;
-  --animate-bolt-right: bolt-right 5.2s linear infinite;
-  --animate-bolt-left: bolt-left 5.2s linear infinite;
+  /* Escena del hero (HeroScene.astro): persecución en S. Distancias en cqw (la escena es un contenedor).
+     Las dos naves recorren la misma trayectoria; la negra va 1.8 s por detrás, así que pasa por donde pasó la blanca.
+     El zigzag dura 4.2 s: cuando un disparo rojo llega a la altura de la blanca, ella ya está en el otro extremo de la S. */
+  --animate-chase: chase 8.75s linear infinite;
+  --animate-weave: weave 4.2s infinite;
+  --animate-shot: shot 4.2s linear infinite;
 
-  @keyframes arrive-left {
-    from {
-      opacity: 0;
-      transform: translate(-70cqw, 22cqw) rotate(-10deg);
+  /* 7 s cruzando y 1.75 s fuera de escena, para que la vuelta no se vea: la negra sale antes de que la blanca reaparezca. */
+  @keyframes chase {
+    0% {
+      transform: translateX(-30cqw);
+    }
+    80%,
+    100% {
+      transform: translateX(110cqw);
     }
   }
-  @keyframes arrive-right {
-    from {
-      opacity: 0;
-      transform: translate(70cqw, -18cqw) rotate(10deg);
+  /* Una S: arriba, baja inclinando el morro, abajo, sube. Cada tramo acelera y frena como una curva real. */
+  @keyframes weave {
+    0%,
+    100% {
+      transform: translateY(-6cqw) rotate(0deg);
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    50% {
+      transform: translateY(6cqw) rotate(0deg);
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    25% {
+      transform: translateY(0) rotate(9deg);
+    }
+    75% {
+      transform: translateY(0) rotate(-9deg);
     }
   }
-  @keyframes hover {
-    to {
-      transform: translateY(-2cqw);
-    }
-  }
-  /* Un disparo dura ~15% del ciclo; el resto del tiempo la hoja está apagada. */
-  @keyframes bolt-right {
+  /* Un disparo sale al llegar a un extremo de la S y se apaga a ~45 cqw. */
+  @keyframes shot {
     0% {
       opacity: 0;
       transform: translateX(0) scaleX(0.4);
     }
-    2% {
+    1% {
       opacity: 1;
     }
-    15% {
+    10% {
       opacity: 1;
-      transform: translateX(78cqw) scaleX(1);
+      transform: translateX(45cqw) scaleX(1);
     }
-    17%,
+    12%,
     100% {
       opacity: 0;
-      transform: translateX(84cqw) scaleX(1);
-    }
-  }
-  @keyframes bolt-left {
-    0% {
-      opacity: 0;
-      transform: translateX(0) scaleX(0.4);
-    }
-    2% {
-      opacity: 1;
-    }
-    15% {
-      opacity: 1;
-      transform: translateX(-78cqw) scaleX(1);
-    }
-    17%,
-    100% {
-      opacity: 0;
-      transform: translateX(-84cqw) scaleX(1);
+      transform: translateX(50cqw) scaleX(1);
     }
   }
 }
