@@ -1,43 +1,166 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import CareerIntro from "../components/career/CareerIntro.astro";
-import CareerSection from "../components/career/CareerSection.astro";
-import CvCta from "../components/career/CvCta.astro";
-import EducationList from "../components/career/EducationList.astro";
-import ExperienceTimeline from "../components/career/ExperienceTimeline.astro";
-import StackGroups from "../components/career/StackGroups.astro";
+import SaberLine from "../components/sables/SaberLine.astro";
+import SectionHead from "../components/sables/SectionHead.astro";
+import { aiLinks, linkedinUrl, providers } from "../content/layout.consts";
+import { toRoman } from "../helpers/roman";
 import { seoMapper } from "../helpers/seo.helper";
 import { buildBreadcrumbSchema, buildProfilePageSchema } from "../helpers/schema.helper";
-import { getLang, getMessages, useTranslations } from "../i18n/utils";
+import { format, getLang, getMessages, useTranslations } from "../i18n/utils";
+import suitImg from "../assets/trayectoria-profesional.webp";
 
 const lang = Astro.currentLocale;
 const t = useTranslations(lang);
-const m = getMessages(lang).career;
+const { career, common, a11y } = getMessages(lang);
 
 const infoSeo = seoMapper(t("career.title"), t("career.description"), t("career.url"), t("career.image_url"), t("career.image_alt"), undefined, getLang(lang));
-
 const schemas = [buildProfilePageSchema(t, "career"), buildBreadcrumbSchema(t, "career")];
+
+/** Un apartado por trabajo, del más reciente al más antiguo. */
+const jobs = career.experiences;
+
+const toc = [
+  { id: "exp-title", label: career.experience_title },
+  { id: "edu-title", label: career.education_title },
+  { id: "stack-title", label: career.stack_title },
+  { id: "metodo", label: career.method_title },
+];
+
+// La última parada (Orca) enlaza a su web.
+const journey = career.journey.map((step, index) => (index === career.journey.length - 1 ? { ...step, href: aiLinks.orca, external: true } : step));
+const [harnessesBefore, harnessesAfter] = career.harnesses.split("{omp}");
 ---
 
 <Layout infoSeo={infoSeo}>
-  {
-    schemas.map((schema) => (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
-    ))
-  }
-  <div
-    class="mx-auto flex w-full max-w-(--container-content) flex-col gap-14 px-4 pt-8 pb-14 tablet:gap-20 tablet:px-8 tablet:pt-16 laptop:gap-24 laptop:pt-[clamp(56px,7vw,96px)] desktop:px-[clamp(16px,4vw,40px)]"
-  >
-    <CareerIntro />
-    <CareerSection title={m.experience_title} intro={m.experience_intro} headingId="experience-heading">
-      <ExperienceTimeline />
-    </CareerSection>
-    <CareerSection title={m.education_title} headingId="education-heading">
-      <EducationList />
-    </CareerSection>
-    <CareerSection title={m.stack_title} intro={m.stack_intro} headingId="stack-heading">
-      <StackGroups />
-    </CareerSection>
-    <CvCta />
-  </div>
+  {schemas.map((schema) => <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+
+  <section class="mx-auto grid max-w-[1320px] gap-10 px-5 pt-10 md:px-10 md:pt-16 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      <h1 class="font-condensed text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.01em] text-crawl enter">{career.heading}</h1>
+      <p class="mt-6 max-w-[60ch] type-lead enter [animation-delay:60ms]">{career.intro}</p>
+      <div class="mt-8 flex flex-wrap gap-3 enter [animation-delay:120ms]">
+        <a href={career.cv_url} class="btn btn-saber">{common.download_cv_pdf}</a>
+        <a href={linkedinUrl} class="btn btn-saber neon-sith">{common.view_linkedin}</a>
+      </div>
+    </div>
+    <Image src={suitImg} alt={career.portrait_alt} widths={[320, 560]} sizes="(min-width: 1024px) 28vw, 60vw" loading="eager" class="aspect-[4/5] w-56 rounded-md object-cover lg:col-span-4 lg:w-full lg:max-w-80 lg:justify-self-end" />
+  </section>
+
+  <!-- Índice: salta a cada sección de la página -->
+  <nav aria-label={a11y.page_index} class="mx-auto mt-16 max-w-[1320px] px-5 md:px-10">
+    <ol class="flex flex-wrap gap-x-8 gap-y-2 border-y border-rail py-4">
+      {toc.map((item, index) => (
+        <li>
+          <a href={`#${item.id}`} class="group inline-flex min-h-11 items-center gap-3 font-condensed text-xl font-bold hover:neon">
+            <span class="min-w-[2ch] text-[0.8em] text-dim">{toRoman(index + 1)}</span>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  <!-- Experiencia: un apartado por trabajo colgando de un sable, del más reciente al más antiguo -->
+  <section aria-labelledby="exp-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="exp-title" title={career.experience_title} />
+    <p class="mt-4 max-w-[65ch] type-prose">{career.experience_intro}</p>
+    <div class="mt-10">
+      <SaberLine label={career.experience_title} color="jedi" vertical delayMs={150}>
+        <ol class="grid gap-12">
+          {jobs.map((job, index) => (
+            <li class="group relative grid gap-x-10 gap-y-2 lg:grid-cols-12">
+              <span aria-hidden="true" class="glow-ease absolute top-3 -left-[37px] h-px w-8 bg-dim/60 group-hover:glow-line" />
+              <div class="lg:col-span-4">
+                <p class="mb-2 text-sm leading-none font-semibold tracking-[0.22em] text-crawl uppercase">{career.episode} {toRoman(jobs.length - index)}</p>
+                <p class:list={["font-semibold tabular-nums", index === 0 ? "text-crawl" : "text-dim"]}>{job.date}</p>
+                <p class="mt-1 type-meta">{job.company}</p>
+              </div>
+              <div class="lg:col-span-8">
+                <h3 class="glow-ease type-h3-lg group-hover:neon-strong">{job.title}</h3>
+                <p class="mt-3 max-w-[65ch] type-prose">{job.description}</p>
+                {job.points.length > 0 && (
+                  <ul class="mt-5 grid gap-4 md:grid-cols-3">
+                    {job.points.map((point) => (
+                      <li class="group/point">
+                        <h4 class="glow-ease font-condensed text-xl font-bold group-hover/point:neon-strong">{point.name}</h4>
+                        <p class="mt-1 type-meta">{point.note}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {job.tags.length > 0 && (
+                  <ul aria-label={a11y.technologies} class="mt-4 flex flex-wrap gap-2" translate="no">
+                    {job.tags.map((tag) => (
+                      <li class="chip text-sm text-dim hover:glow-ring hover:text-core">{tag}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </SaberLine>
+    </div>
+  </section>
+
+  <!-- Estudios -->
+  <section aria-labelledby="edu-title" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="edu-title" title={career.education_title} />
+    <ul class="mt-8 grid gap-10 md:grid-cols-2">
+      {career.educations.map((edu) => (
+        <li class="group glow-ease border-t border-rail pt-6 hover:border-jedi">
+          <p class="font-semibold text-dim tabular-nums">{edu.date} · {edu.institution}</p>
+          <h3 class="glow-ease mt-2 type-h3-lg group-hover:neon-strong">{edu.title}</h3>
+          <p class="mt-3 max-w-[60ch] type-prose">{edu.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Tecnologías -->
+  <section aria-labelledby="stack-title" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="stack-title" title={career.stack_title} />
+    <p class="mt-4 max-w-[65ch] type-prose">{career.stack_intro}</p>
+    <dl class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+      {career.stack.map((group) => (
+        <div class="group glow-ease border-t border-rail pt-5 hover:border-jedi">
+          <dt class="glow-ease font-condensed text-2xl font-bold neon group-hover:neon-strong">{group.name}</dt>
+          <dd class="mt-3" translate="no">
+            <ul class="flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li class="chip text-[15px] text-body hover:glow-ring hover:text-core">{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- Cómo trabajo con agentes: al final, con el método y mi evolución con la IA -->
+  <section aria-labelledby="metodo" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
+    <SectionHead id="metodo" title={career.method_title} />
+    <div class="mt-6 grid gap-x-10 gap-y-4 type-prose lg:grid-cols-2">
+      <p>{career.method_p1}</p>
+      <p>{format(career.method_p2, { providers: providers.join(", ") })}</p>
+    </div>
+    <p class="mt-4 type-meta">
+      {harnessesBefore}<a class="underline underline-offset-4 hover:neon" href={aiLinks.omp}>OMP</a>{harnessesAfter}
+    </p>
+    <div class="mt-14 grid gap-16 lg:grid-cols-2">
+      <div>
+        <h3 class="font-condensed text-3xl font-bold neon-sith">{career.method_steps_title}</h3>
+        <div class="mt-8">
+          <SaberLine label={career.method_label} color="sith" stations={career.method_steps} vertical delayMs={150} />
+        </div>
+      </div>
+      <div>
+        <h3 class="font-condensed text-3xl font-bold">{career.journey_title}</h3>
+        <div class="mt-8">
+          <SaberLine label={career.journey_title} color="jedi" stations={journey} vertical delayMs={350} />
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>

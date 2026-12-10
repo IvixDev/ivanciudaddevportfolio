@@ -2,14 +2,12 @@
     "a11y": {
         "skip_to_content": "Saltar al contenido",
         "main_nav": "Principal",
-        "footer_nav": "Páginas",
-        "language_group": "Idioma",
         "switch_language": "Cambiar a inglés",
-        "menu_open": "Abrir menú de navegación",
-        "menu_close": "Cerrar menú de navegación",
         "technologies": "Tecnologías",
         "new_tab": "(se abre en una pestaña nueva)",
-        "home_link": "Iván Ciudad, página de inicio"
+        "page_index": "En esta página",
+        "saber_on": "Sable encendido: {label}",
+        "station_fire": "Disparar el rayo de la estación"
     },
     "nav": {
         "home_url": "/",
@@ -26,11 +24,8 @@
     },
     "footer": {
         "copyright": "© {year} Iván Ciudad Espinar",
-        "made_with": "Hecho con Astro y Tailwind",
         "github": "GitHub",
-        "linkedin": "LinkedIn",
-        "email": "Email",
-        "source_code": "Código de esta web"
+        "linkedin": "LinkedIn"
     },
     "common": {
         "view_all": "Ver todos",
@@ -44,66 +39,80 @@
         "know_me": "Conóceme",
         "know_me_better": "Conóceme mejor",
         "view_linkedin": "Ver en LinkedIn",
-        "view_github": "Ver mi GitHub",
-        "view_projects": "Ver proyectos",
-        "featured": "Destacado",
         "email_address": "ivanciudad98@gmail.com",
-        "cv_language_note": ""
+        "cv_short": "CV (PDF)"
     },
     "home": {
         "title": "Iván Ciudad Espinar - AI Software Developer e Ingeniero Telemático",
         "description": "Portfolio de Iván Ciudad Espinar, AI Software Developer e Ingeniero Telemático. Aplicaciones hechas con IA agéntica, trayectoria profesional y lo que hago fuera del código.",
         "image_url": "https://www.ivanciudad.com/og-trayectoria.jpg",
         "image_alt": "Iván Ciudad Espinar en traje, AI Software Developer e Ingeniero Telemático",
-        "eyebrow": "AI Software Developer · Ingeniero Telemático",
-        "eyebrow_short": "AI Software Developer",
-        "hero_title_before": "Hola, soy Iván. Construyo software con ",
-        "hero_title_highlight": "agentes de IA",
-        "hero_title_after": ".",
-        "hero_subtitle": "Desarrollo aplicaciones completas con la IA agéntica en el centro de cómo trabajo, y sé llevarlas a producción: más de cuatro años en la plataforma que hoy genera las eShops de 11 marcas, del navegador al clúster. Aquí enseño lo que construyo y lo que me gusta cuando cierro el editor.",
-        "hero_subtitle_short": "Aplicaciones completas con IA agéntica, llevadas a producción del navegador al clúster.",
         "portrait_alt": "Retrato de Iván Ciudad Espinar",
-        "terminal": {
-            "label": "Sesión de un agente de IA trabajando en esta web",
-            "window_title": "ivanciudad.com",
-            "command": "claude",
-            "prompt": "reposiciona mi perfil hacia IA",
-            "steps": [
-                "Leo PRODUCT.md y DESIGN.md",
-                "Edito es.json y en.json",
-                "pnpm lint · test · build"
-            ],
-            "result": "PR #20 fusionado"
-        },
         "projects_title": "Cosas que he construido",
-        "now_title": "En qué ando estos días",
-        "now": {
-            "work_label": "Trabajando en",
-            "work_text": "La eShop multimarca de Orange: 11 marcas con Next.js, React y TypeScript.",
-            "work_link": "Mi trayectoria",
-            "lab_label": "Experimentando con",
-            "lab_text": "Partial Prerendering con Cache Components en Next.js y desarrollo con agentes de IA (Claude Code, Opencode, Orca).",
-            "lab_text_short": "PPR con Cache Components en Next.js y agentes de IA.",
-            "lab_link": "Ver experimentos",
-            "life_label": "Fuera del código",
-            "life_text": "Campañas de D&D, sets de LEGO y PCs montados por piezas.",
-            "life_link": "Sobre mí"
-        },
         "about_title": "Dados, LEGO y PCs montados a mano",
         "about_text": "Empecé programando un videojuego en el instituto y una calculadora de notas. Hoy los videojuegos son mi desconexión, junto a las partidas de rol, el gym y los sets de LEGO.",
-        "about_text_short": "Videojuegos para desconectar, partidas de rol, gym y sets de LEGO.",
-        "about_photos": {
-            "japan_caption": "Kioto, Japón",
-            "japan_alt": "Iván en Japón frente al templo Kinkaku-ji",
-            "dice_caption": "Dragones y Mazmorras",
-            "dice_alt": "Cuenco de dados de rol",
-            "lego_caption": "LEGO · Star Wars",
-            "lego_alt": "Figuras LEGO de Star Wars"
-        },
-        "contact_title": "¿Construimos algo juntos?",
-        "contact_text": "Proyectos, ideas o una charla sobre desarrollo de software. Contesto lo más rápido que puedo.",
-        "contact_text_short": "Proyectos, ideas o una charla sobre desarrollo de software.",
-        "contact_linkedin_mobile": "Conectar en LinkedIn"
+        "hero_title": "Hola, soy Iván. Construyo software con agentes de IA.",
+        "hero_lead": "Ingeniero Telemático y AI Software Developer en Orange desde diciembre de 2026. Diseño y construyo aplicaciones completas, de los requisitos de producto a producción, con agentes de IA en el centro del proceso. Llevo más de cuatro años en su tienda online de 11 marcas.",
+        "method_title": "Cómo construyo con agentes",
+        "method_link": "El método completo",
+        "method_text": "Primero pienso el producto y la arquitectura; después entran los agentes. Trabajo con varios proveedores ({providers}) y elijo el modelo según la dificultad de cada paso.",
+        "method_label": "Método de trabajo con agentes, resumido",
+        "method_steps": [
+            {
+                "name": "Requisitos",
+                "note": "Producto, viabilidad y estrategia."
+            },
+            {
+                "name": "Arquitectura",
+                "note": "Tecnologías, proceso y diseño."
+            },
+            {
+                "name": "Skills",
+                "note": "Instrucciones reutilizables por tecnología."
+            },
+            {
+                "name": "Planes",
+                "note": "Fable u Opus para lo complejo."
+            },
+            {
+                "name": "Implementación",
+                "note": "Sonnet construye; Haiku remata lo pequeño."
+            }
+        ],
+        "career_link": "Ver trayectoria y CV",
+        "companies_label": "Empresas en las que he trabajado",
+        "companies": [
+            {
+                "name": "Capgemini",
+                "note": "2022–2024 · Empiezo en prácticas y acabo como consultor para MasMovil."
+            },
+            {
+                "name": "MasMovil",
+                "note": "2023–2024 · Mi cliente, como consultor externo de Capgemini."
+            },
+            {
+                "name": "MasOrange",
+                "note": "Nov 2024 · Entro en plantilla."
+            },
+            {
+                "name": "Orange",
+                "note": "Sep 2026 · Nuevo nombre. Aquí sigo."
+            }
+        ],
+        "current_work": [
+            {
+                "name": "Tienda online multimarca",
+                "note": "Desarrollo la aplicación de la que salen las tiendas online de 11 marcas."
+            },
+            {
+                "name": "Conectividad",
+                "note": "Nginx, proxies y redirecciones para que cada visita llegue a la aplicación que le toca."
+            },
+            {
+                "name": "Plataforma de marcas",
+                "note": "Una herramienta para configurar cada marca y previsualizar sus componentes antes de publicarlos."
+            }
+        ]
     },
     "projects": {
         "title": "Iván Ciudad Espinar - Proyectos de Desarrollo de Software",
@@ -113,27 +122,18 @@
         "image_alt": "Captura del juego Buscaminas, proyecto de desarrollo web de Iván Ciudad Espinar",
         "count": "{count} proyectos",
         "count_one": "{count} proyecto",
-        "heading": "Cosas que he construido.",
+        "heading": "Cosas que he construido",
         "intro": "Webs, aplicaciones y experimentos. Algunos nacen para aprender una tecnología; otros, porque los necesitaba en mi día a día.",
-        "intro_short": "Webs, aplicaciones y experimentos para aprender o para usar a diario.",
-        "filter_label": "Filtrar proyectos",
-        "filters": {
-            "all": "Todos",
-            "app": "Apps",
-            "experiment": "Experimentos",
-            "game": "Juegos"
-        },
         "categories": {
             "app": "App",
             "experiment": "Experimento",
             "game": "Juego"
         },
-        "list_label": "Lista de proyectos",
         "items": {
             "eshop": {
                 "title": "eShop Cache Lab",
-                "description": "Laboratorio en Next.js para comparar SSR, ISR, SSG y Cache Components por su impacto en rendimiento, SEO y accesibilidad. Montado como monorepo con Nx, sirvió de spike para migrar la eShop de Orange a Partial Prerendering.",
-                "description_short": "SSR, ISR, SSG y Cache Components en Next.js. Spike de la migración a PPR de la eShop de Orange.",
+                "description": "Laboratorio en Next.js para comparar SSR, ISR, SSG y Cache Components por su impacto en rendimiento, SEO y accesibilidad. Montado como monorepo con Nx, me sirvió para decidir cómo migrar una tienda real a Partial Prerendering.",
+                "description_short": "SSR, ISR, SSG y Cache Components en Next.js, medidos uno contra otro.",
                 "img_alt": "Captura del proyecto eShop Cache Lab de Iván Ciudad Espinar para probar métodos de caché de Next.js",
                 "tags": [
                     "Next.js",
@@ -196,21 +196,39 @@
         "url": "https://www.ivanciudad.com/trayectoria-profesional",
         "image_url": "https://www.ivanciudad.com/og-trayectoria.jpg",
         "image_alt": "Iván Ciudad Espinar en traje, AI Software Developer e Ingeniero Telemático",
-        "updated": "Actualizado en {date}",
-        "updated_date": "octubre de 2026",
-        "updated_date_short": "oct. 2026",
-        "heading": "Mi trayectoria.",
-        "intro": "Un recorrido por los retos técnicos, los proyectos y la formación que han dado forma a mi perfil como desarrollador de software.",
-        "intro_short": "Retos técnicos, proyectos y formación que han dado forma a mi perfil.",
+        "heading": "Trayectoria",
+        "intro": "Más de cuatro años en la misma tienda online, de MasMovil a Orange: empecé en el backend, pasé al frontend y hoy trabajo también en la plataforma. Construyo con agentes de IA y me oriento a ser ingeniero de producto: entender qué hay que construir antes de construirlo.",
         "portrait_alt": "Iván Ciudad Espinar con traje",
         "cv_url": "/CV_IvanCiudadEspinar.pdf?v=2026-10",
         "experience_title": "Experiencia",
         "experience_intro": "Más de cuatro años en la misma eShop, de MasMovil a Orange: del backend al frontend y a la plataforma en producción.",
         "experiences": [
             {
-                "id": "orange",
-                "date": "Nov 2024 — hoy",
+                "id": "orange-ai",
+                "date": "Dic 2026 – hoy",
                 "company": "Orange",
+                "title": "AI Software Developer",
+                "description": "Sigo en la misma tienda online, ahora construyendo con agentes de IA en el centro del proceso.",
+                "tags": [],
+                "points": [
+                    {
+                        "name": "Tienda online multimarca",
+                        "note": "Desarrollo la aplicación de la que salen las tiendas online de 11 marcas."
+                    },
+                    {
+                        "name": "Conectividad",
+                        "note": "Nginx, proxies y redirecciones para que cada visita llegue a la aplicación que le toca."
+                    },
+                    {
+                        "name": "Plataforma de marcas",
+                        "note": "Una herramienta para configurar cada marca y previsualizar sus componentes antes de publicarlos."
+                    }
+                ]
+            },
+            {
+                "id": "orange",
+                "date": "Nov 2024 – Nov 2026",
+                "company": "MasOrange, hoy Orange",
                 "title": "Senior Frontend Developer",
                 "description": "Plataforma que genera las eShops de 11 marcas. Creé un generador de proxies (Helm + Nginx) para cientos de redirects y reverse proxies entre microfrontales, y participo en el enrutado con Istio, la migración de SSR a PPR con Cache Components y el seguimiento de Core Web Vitals en cada versión.",
                 "tags": [
@@ -224,11 +242,12 @@
                     "Istio",
                     "Prometheus",
                     "Grafana"
-                ]
+                ],
+                "points": []
             },
             {
                 "id": "capgemini-multibrand",
-                "date": "Ene 2023 — Oct 2024",
+                "date": "Ene 2023 – Oct 2024",
                 "company": "Capgemini",
                 "title": "Ingeniero de Software",
                 "description": "Consultor para MasMovil: creación desde cero en Next.js de la plataforma multimarca para Euskaltel, Telecable, R, Guuk, Racctel, MasMovil, Yoigo, Lyca y Lebara, en un monorepo Nx. Participé en la mayoría de las salidas a producción sin pérdida de ventas ni disponibilidad, y después el cliente me contrató.",
@@ -240,11 +259,12 @@
                     "Kubernetes",
                     "ArgoCD",
                     "Contentful"
-                ]
+                ],
+                "points": []
             },
             {
                 "id": "capgemini-yoigo",
-                "date": "Sep 2022 — Dic 2022",
+                "date": "Sep 2022 – Dic 2022",
                 "company": "Capgemini",
                 "title": "Ingeniero de Software",
                 "description": "Paso de backend a frontend por necesidad del equipo: eShop de Yoigo en Angular con SSR, apoyando también al backend.",
@@ -253,11 +273,12 @@
                     "TypeScript",
                     "Spring Boot",
                     "Kubernetes"
-                ]
+                ],
+                "points": []
             },
             {
                 "id": "capgemini-internship",
-                "date": "Feb 2022 — Jul 2022",
+                "date": "Feb 2022 – Jul 2022",
                 "company": "Capgemini",
                 "title": "Prácticas de Backend",
                 "description": "Microservicios con Spring Boot para la eShop de Yoigo: tarifas desde MongoDB y el CRM, y datos de ventas a BigQuery para informes.",
@@ -267,21 +288,22 @@
                     "MongoDB",
                     "BigQuery",
                     "Microservicios"
-                ]
+                ],
+                "points": []
             }
         ],
         "education_title": "Estudios",
         "educations": [
             {
                 "id": "edem",
-                "date": "2023 — 2024",
+                "date": "2023 – 2024",
                 "institution": "EDEM",
                 "title": "Máster High Potential Technical Booster",
                 "description": "Liderazgo, gestión de equipos, resolución de conflictos y Google Cloud."
             },
             {
                 "id": "uv",
-                "date": "2017 — 2022",
+                "date": "2017 – 2022",
                 "institution": "Universitat de València",
                 "title": "Grado en Ingeniería Telemática",
                 "description": "Matrículas de Honor en Programación, Desarrollo Web e Ingeniería del Software."
@@ -392,8 +414,78 @@
                 "wide": true
             }
         ],
-        "cv_cta_title": "¿Prefieres el PDF?",
-        "cv_cta_text": "Todo lo anterior en una página, listo para compartir."
+        "episode": "Episodio",
+        "method_title": "Cómo trabajo con agentes",
+        "method_p1": "Antes de que un agente escriba una línea, defino el producto: requisitos, viabilidad, tecnologías, proceso y arquitectura. Después preparo skills para cada tecnología y escribo especificaciones con el contexto del proyecto.",
+        "method_p2": "Trabajo con varios proveedores ({providers}) y reparto el trabajo según la dificultad: Fable u Opus para planificar lo complejo, Sonnet para implementar y Haiku para las tareas pequeñas.",
+        "harnesses": "Harnesses que uso: Claude Code, {omp} y OpenCode.",
+        "method_steps_title": "El método, paso a paso",
+        "method_label": "Método de trabajo con agentes",
+        "method_steps": [
+            {
+                "name": "Requisitos de producto",
+                "note": "Qué problema resolvemos y para quién."
+            },
+            {
+                "name": "Viabilidad y estrategia",
+                "note": "Si merece la pena, cuánto cuesta y por dónde empezar."
+            },
+            {
+                "name": "Tecnologías",
+                "note": "El stack que encaja con el producto, no al revés."
+            },
+            {
+                "name": "Proceso y arquitectura",
+                "note": "Cómo se construye y cómo encajan las piezas."
+            },
+            {
+                "name": "Skills",
+                "note": "Instrucciones reutilizables para cada tecnología: uso las que existen o escribo las mías."
+            },
+            {
+                "name": "Especificaciones",
+                "note": "Describo qué hay que construir. Los agentes trabajan con el contexto del proyecto."
+            },
+            {
+                "name": "Planes",
+                "note": "Fable u Opus, los modelos que más razonan, convierten lo complejo en un plan."
+            },
+            {
+                "name": "Implementación",
+                "note": "Sonnet ejecuta el plan, repartido entre subagentes cuando se puede."
+            },
+            {
+                "name": "Tareas pequeñas",
+                "note": "Haiku resuelve lo sencillo y rápido, sin gastar tokens de más."
+            }
+        ],
+        "journey_title": "Mi evolución con la IA",
+        "journey": [
+            {
+                "name": "2024 · Autocompletado y ChatGPT",
+                "note": "Sugerencias de código en el editor y ChatGPT para documentarme."
+            },
+            {
+                "name": "Chat en el editor",
+                "note": "Unos meses después, plugins para conversar con el código abierto."
+            },
+            {
+                "name": "Agentes en la terminal",
+                "note": "Claude Code, OMP y OpenCode: agentes que leen el proyecto, editan y ejecutan."
+            },
+            {
+                "name": "MCP",
+                "note": "Conecto mis agentes con herramientas y servicios externos."
+            },
+            {
+                "name": "Skills y subagentes",
+                "note": "Hoy mi forma habitual de trabajar."
+            },
+            {
+                "name": "Orca",
+                "note": "Varios agentes en paralelo, cada uno en su propia copia del repositorio."
+            }
+        ]
     },
     "about": {
         "title": "Iván Ciudad Espinar - Sobre mí",
@@ -403,23 +495,17 @@
         "image_alt": "Iván Ciudad Espinar posando en Japón con el Templo Dorado Kinkaku-ji de fondo",
         "heading": "Soy Iván, y esto es lo que no sale en el CV.",
         "origin": "**Mi origen como programador** está en el instituto: en clase de informática nos retaron a crear un pequeño videojuego. Esa chispa me llevó a mi primera aplicación real, una calculadora de notas. Ver que el código servía para algo fue lo que me terminó de enganchar.",
-        "origin_short": "**Mi origen como programador** está en el instituto, con un pequeño videojuego de clase y mi primera app real: una calculadora de notas.",
         "work": "**En el trabajo** soy comunicativo y proactivo. Me adapto rápido a proyectos nuevos, me atrevo con lo que nadie domina todavía y suelo ser a quien acuden los compañeros con dudas. Disfruto compartiendo lo que sé para que el equipo crezca.",
-        "work_short": "**En el trabajo** me adapto rápido, me atrevo con lo nuevo y disfruto ayudando a que el equipo crezca.",
         "japan_alt": "Iván Ciudad Espinar en Kioto, con el templo dorado Kinkaku-ji de fondo",
-        "japan_caption": "Kinkaku-ji · Kioto, Japón",
-        "passions_title": "Pasiones y desconexión",
+        "passions_title": "En la mesa",
         "passions_p1": "Los **videojuegos** son una de mis grandes pasiones. Decidí no dedicarme a desarrollarlos para que siguieran siendo mi espacio para desconectar.",
         "passions_p2": "Mi forma favorita de desconectar es una mesa con amigos: **juegos de mesa** y largas campañas de **Dragones y Mazmorras**. Para equilibrar, caminar y el gym.",
-        "passions_short": "Los **videojuegos** son mi desconexión, por eso decidí no dedicarme a desarrollarlos. Y nada como una mesa con amigos: **juegos de mesa** y campañas de **D&D**.",
         "dice_alt": "Cuenco con dados de rol y juegos de mesa",
-        "build_title": "Hardware y LEGO",
+        "build_title": "Construir con las manos",
         "build_p1": "La curiosidad por cómo funcionan las cosas llega al **hardware**: monto mis ordenadores por piezas, los limpio, mido tensiones y los exprimo con overclocking.",
         "build_p2": "Mi pasatiempo favorito es montar sets de **LEGO**, sobre todo de Star Wars. Me gustan tanto las estructuras que llegué a plantearme estudiar arquitectura.",
-        "build_short": "Monto mis PCs por piezas y los exprimo con overclocking. Y me encantan los sets de **LEGO**: casi estudio arquitectura por mi amor a las estructuras.",
         "lego_alt": "Figuras LEGO de Grogu, R2-D2 y C-3PO",
         "favorites_title": "Mi lista de guardados",
-        "favorites_tabs_label": "Categorías de favoritos",
         "favorites": [
             {
                 "id": "games",
@@ -477,7 +563,21 @@
             }
         ],
         "cta_title": "¿Hablamos de código… o de rol?",
-        "cta_text": "Me vale cualquiera de los dos temas."
+        "cta_text": "Me vale cualquiera de los dos temas.",
+        "d20_title": "Tira y descubre algo de mí",
+        "d20_button": "Tira un d20",
+        "d20_result": "Has sacado un {roll}.",
+        "d20_crit": "¡Crítico! Escríbeme y lo celebramos",
+        "d20_facts": [
+            "Empecé a programar en el instituto, con un pequeño videojuego de clase.",
+            "Mi primera app real fue una calculadora de notas.",
+            "Decidí no dedicarme a los videojuegos para que siguieran siendo mi desconexión.",
+            "Monto mis ordenadores por piezas, mido tensiones y les hago overclocking.",
+            "Me gustan tanto las estructuras que llegué a plantearme estudiar arquitectura.",
+            "Mi mesa favorita: juegos de mesa y largas campañas de Dragones y Mazmorras.",
+            "Star Wars y El Señor de los Anillos: fan incondicional.",
+            "Harry Potter en Navidad es maratón obligatorio."
+        ]
     },
     "error_404": {
         "title": "Página no encontrada - Iván Ciudad Espinar",

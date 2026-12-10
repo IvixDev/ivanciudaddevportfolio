@@ -1,13 +1,11 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import SaberCursor from "../components/sables/SaberCursor.astro";
 import { SEO } from "astro-seo";
-import { ClientRouter } from "astro:transitions";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import Analytics from "@vercel/analytics/astro";
-import onestLatin from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
-import bricolageLatin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
-import jetbrainsLatin from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
+import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import type { InfoSeoProps } from "../types/types";
 import { getLang, getMessages, getOppositeLocaleUrl } from "../i18n/utils";
 import "../styles/global.css";
@@ -42,6 +40,7 @@ const enUrl = toAbsolute(lang === "en" ? currentUrl : otherUrl);
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#04060c" />
 
     <meta
       name="google-site-verification"
@@ -49,9 +48,7 @@ const enUrl = toAbsolute(lang === "en" ? currentUrl : otherUrl);
     />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <link rel="preload" href={onestLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={jetbrainsLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
 
     {
       infoSeo && (
@@ -63,56 +60,15 @@ const enUrl = toAbsolute(lang === "en" ? currentUrl : otherUrl);
       )
     }
 
-    <ClientRouter />
-
     <!-- Color crítico: evita el frame blanco antes de cargar el CSS -->
     <style is:inline>
       :root {
-        background-color: #0B1120;
+        background-color: #04060c;
         color-scheme: dark;
       }
-
-      /* Bloqueo de transiciones durante la carga/navegación */
-      .no-transitions *,
-      .no-transitions *::before,
-      .no-transitions *::after {
-        transition: none !important;
-        animation: none !important;
-      }
     </style>
-
-    <script>
-      import { isLanguageSwitch } from "../i18n/utils";
-
-      // Ciclo de vida de View Transitions.
-      // data-nav marca las navegaciones en cliente: "page" (otra página) o "lang" (misma página en otro idioma).
-      // global.css lo usa para no repetir animaciones de entrada; en "lang" se conserva además el scroll.
-      let navKind: "page" | "lang" = "page";
-      let savedScroll = 0;
-
-      document.addEventListener("astro:before-preparation", (event) => {
-        navKind = isLanguageSwitch(event.from.pathname, event.to.pathname) ? "lang" : "page";
-        savedScroll = window.scrollY;
-        document.documentElement.dataset.nav = navKind;
-      });
-
-      document.addEventListener("astro:before-swap", (event) => {
-        document.documentElement.classList.add("no-transitions");
-        event.newDocument.documentElement.dataset.nav = navKind;
-      });
-
-      document.addEventListener("astro:after-swap", () => {
-        if (navKind === "lang") window.scrollTo({ top: savedScroll, behavior: "instant" });
-      });
-
-      document.addEventListener("astro:page-load", () => {
-        // Doble rAF: reactiva las transiciones una vez pintado el nuevo estado
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            document.documentElement.classList.remove("no-transitions");
-          });
-        });
-      });
+    <script is:inline>
+      document.documentElement.classList.add("js");
     </script>
 
     {infoSeo && <SEO {...infoSeo} />}
@@ -122,19 +78,48 @@ const enUrl = toAbsolute(lang === "en" ? currentUrl : otherUrl);
           <title>{errorMeta.title}</title>
           <meta name="description" content={errorMeta.description} />
           <meta name="robots" content="noindex" />
-          <meta name="theme-color" content="#0B1120" />
         </>
       )
     }
     <SpeedInsights />
     <Analytics />
   </head>
-  <body class="flex min-h-screen flex-col bg-ink text-fg selection:bg-brand/30 selection:text-fg">
-    <a class="skip-link" href="#contenido">{m.a11y.skip_to_content}</a>
+  <body class="starfield flex min-h-screen flex-col">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:bg-chalk focus:px-4 focus:py-2 focus:text-void">{m.a11y.skip_to_content}</a>
     <SiteHeader currentPath={path} />
     <main id="contenido" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
     <SiteFooter />
+
+    <SaberCursor />
+
+    <!-- Salto al hiperespacio al llegar desde otra página de la web (transición de vista entre documentos). -->
+    <div data-hyperspace aria-hidden="true" class="hyperspace pointer-events-none fixed inset-0 z-50 opacity-0"></div>
+    <script is:inline>
+      // pagereveal solo trae viewTransition si la navegación usa la transición (no con movimiento reducido ni en Firefox).
+      addEventListener("pagereveal", (event) => {
+        if (!event.viewTransition) return;
+        document.querySelector("[data-hyperspace]")?.animate(
+          [
+            { opacity: 0, transform: "scale(0.35)" },
+            { opacity: 1, offset: 0.3 },
+            { opacity: 0, transform: "scale(2.6)" },
+          ],
+          { duration: 750, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+        );
+      });
+
+      // Al cambiar de idioma se conserva el punto de lectura: la página es la misma en el otro idioma.
+      const scrollKey = "lang-switch-scroll";
+      const saved = sessionStorage.getItem(scrollKey);
+      if (saved !== null) {
+        sessionStorage.removeItem(scrollKey);
+        window.scrollTo({ top: Number(saved), behavior: "instant" });
+      }
+      document.querySelector("[data-lang-switch]")?.addEventListener("click", () => {
+        sessionStorage.setItem(scrollKey, String(window.scrollY));
+      });
+    </script>
   </body>
 </html>

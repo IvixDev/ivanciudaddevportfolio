@@ -30,7 +30,7 @@
 - No duplicar clases si se puede extraer un componente
 - Priorizar legibilidad frente a micro-optimizaciones visuales
 - Accesibilidad no es opcional: HTML semántico, roles ARIA cuando aplique y foco gestionado
-- `DESIGN.md` describe el sistema visual vigente. Nunca texto en degradado, eyebrows o etiquetas numeradas sobre los titulares (`01 —`, `~/ruta`), ni bucles decorativos infinitos (anillos, flotaciones, marquesinas). Una sola entrada animada por página (el hero)
+- `DESIGN.md` describe el sistema visual vigente (Sables). Nunca texto en degradado ni eyebrows o etiquetas numeradas sobre los titulares (`01 —`, `~/ruta`); los números romanos del índice de Trayectoria y los «Episodio» de la experiencia son las únicas excepciones. Nada de bucles decorativos infinitos aparte de la persecución de naves del hero y las estrellas que titilan. El brillo de neón en reposo solo va en titulares y palabras resaltadas; el resto, al pasar el ratón. Nada de logos, personajes ni naves de las películas: todo es de diseño propio
 
 ## Testing y calidad
 - Revisar los workflows de CI en `.github/workflows` (`ci.yml` ejecuta `pnpm lint`, `pnpm test` y `pnpm build` en cada PR).

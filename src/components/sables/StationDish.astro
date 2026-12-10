@@ -1,0 +1,72 @@
+---
+/**
+ * Antena parabólica de la estación (guiño propio, no copia): va pegada por fuera al borde del retrato,
+ * arriba a la derecha. Al cargar la página carga energía en el receptor y dispara un rayo verde que se apaga.
+ * Pulsar la antena o la foto del retrato repite la carga y el disparo (la antena es el botón accesible por teclado;
+ * la foto es solo un atajo para ratón y táctil, por eso no se duplica como botón). Con prefers-reduced-motion el rayo se ve quieto.
+ * Se coloca dentro del contenedor `relative` del retrato; las posiciones son porcentajes de ese contenedor.
+ */
+import { getMessages } from "../../i18n/utils";
+
+const label = getMessages(Astro.currentLocale).a11y.station_fire;
+---
+
+<div data-station class="contents">
+  <!-- Rayo: sale del receptor hacia arriba a la derecha y se funde antes del borde -->
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute top-[-2.6%] left-[106.9%] flex h-16 w-[60%] origin-left -translate-y-1/2 -rotate-[20deg] items-center [mask-image:linear-gradient(to_right,black_45%,transparent)]"
+  >
+    <span class="saber-blade h-1 w-full origin-left animate-fire rounded-full [--blade:var(--color-bolt-green)] motion-reduce:animate-none"></span>
+  </span>
+  <button
+    type="button"
+    data-fire
+    class="absolute top-[-20.6%] left-[77.4%] w-[40%] cursor-pointer rounded-full transition-[scale] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chalk active:scale-[0.97]"
+  >
+    <span class="sr-only">{label}</span>
+    <!-- Plato, brazo con el receptor, tirantes y mástil hasta el borde del círculo.
+         Plato inclinado 20° hacia arriba; la base (20, 88) cae sobre el borde a 45°. -->
+    <svg aria-hidden="true" viewBox="0 0 100 100" class="block w-full overflow-visible" fill="none">
+      <polyline points="34.2,59.4 26,72 20,88" stroke="#7d8592" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      <rect x="14" y="86" width="12" height="4" rx="1" fill="#5c6370"></rect>
+      <ellipse cx="35.6" cy="58.9" rx="26" ry="8" transform="rotate(70 35.6 58.9)" fill="#5c6370"></ellipse>
+      <ellipse cx="38" cy="58" rx="26" ry="8" transform="rotate(70 38 58)" fill="#d9dde3" stroke="#9aa2ae" stroke-width="1.2"></ellipse>
+      <ellipse cx="39" cy="57.6" rx="20" ry="5" transform="rotate(70 39 57.6)" fill="#c3cad4"></ellipse>
+      <line x1="46.9" y1="82.4" x2="60.6" y2="49.8" stroke="#9aa2ae" stroke-width="1"></line>
+      <line x1="29.1" y1="33.6" x2="60.6" y2="49.8" stroke="#9aa2ae" stroke-width="1"></line>
+      <line x1="40.8" y1="57" x2="70" y2="46.4" stroke="#aeb6c2" stroke-width="2.2" stroke-linecap="round"></line>
+      <rect x="66" y="43.9" width="8" height="5" rx="1" transform="rotate(-20 70 46.4)" fill="#7d8592"></rect>
+      <!-- Energía que se acumula en el receptor antes del disparo -->
+      <circle
+        cx="73.8"
+        cy="45"
+        r="7"
+        fill="var(--color-bolt-green)"
+        class="origin-center animate-charge [transform-box:fill-box] motion-reduce:hidden"
+        style="filter: blur(1.5px)"></circle>
+      <circle
+        cx="73.8"
+        cy="45"
+        r="6"
+        stroke="var(--color-bolt-green)"
+        stroke-width="1.2"
+        class="origin-center animate-gather [transform-box:fill-box] motion-reduce:hidden"></circle>
+      <circle cx="73.8" cy="45" r="2" fill="#eafff1" stroke="var(--color-bolt-green)" stroke-width="1"></circle>
+    </svg>
+  </button>
+</div>
+
+<script>
+  // Pulsar la antena o la foto vuelve a cargar y disparar: reinicia la carga y el rayo justo tras su retardo inicial.
+  for (const station of document.querySelectorAll<HTMLElement>("[data-station]")) {
+    const fire = () => {
+      for (const anim of station.getAnimations({ subtree: true })) {
+        anim.currentTime = Number(anim.effect?.getTiming().delay ?? 0);
+        anim.play();
+      }
+    };
+    station.querySelector("[data-fire]")?.addEventListener("click", fire);
+    station.parentElement?.querySelector("img")?.addEventListener("click", fire);
+  }
+</script>

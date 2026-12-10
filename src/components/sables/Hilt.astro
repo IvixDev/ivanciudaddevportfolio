@@ -1,0 +1,30 @@
+---
+/** Empuñadura genérica de sable, dibujada a mano (no replica ninguna concreta). Se pinta a 96×32; en vertical gira 90° sobre (16, 16) y ocupa 32×96 con el emisor abajo. */
+interface Props {
+  color: "jedi" | "sith";
+  vertical?: boolean;
+  class?: string;
+}
+
+const { color, vertical = false, class: className } = Astro.props;
+const button = color === "jedi" ? "var(--color-jedi)" : "var(--color-sith)";
+---
+
+<svg
+  aria-hidden="true"
+  class={className}
+  width="96"
+  height="32"
+  viewBox="0 0 72 24"
+  fill="none"
+  style={vertical ? "transform-origin: 16px 16px; transform: rotate(90deg)" : undefined}
+>
+  <rect x="0" y="5" width="6" height="14" rx="2" fill="#5c6370"></rect>
+  <rect x="6" y="6" width="34" height="12" fill="#1f242d"></rect>
+  {[10, 15, 20, 25, 30, 35].map((x) => <rect x={x} y="6" width="2" height="12" fill="#3a414d" />)}
+  <rect x="40" y="4" width="16" height="16" rx="1" fill="#9aa2ae"></rect>
+  <rect x="45" y="1" width="6" height="3" rx="1" fill={button}></rect>
+  <rect x="56" y="2" width="14" height="20" rx="2" fill="#c9ced6"></rect>
+  <rect x="58" y="2" width="2" height="20" fill="#7d8592"></rect>
+  <rect x="70" y="7" width="2" height="10" fill="#e6e9ee"></rect>
+</svg>

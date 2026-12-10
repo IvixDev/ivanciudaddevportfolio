@@ -1,32 +1,128 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import HomeHero from "../components/home/HomeHero.astro";
-import ProjectsSection from "../components/home/ProjectsSection.astro";
-import NowSection from "../components/home/NowSection.astro";
-import AboutSection from "../components/home/AboutSection.astro";
-import ContactBlock from "../components/home/ContactBlock.astro";
+import SaberLine from "../components/sables/SaberLine.astro";
+import SectionHead from "../components/sables/SectionHead.astro";
+import ShipChase from "../components/sables/ShipChase.astro";
+import StationDish from "../components/sables/StationDish.astro";
+import { getLocalizedProjects } from "../content/projects";
+import { providers } from "../content/layout.consts";
 import { seoMapper } from "../helpers/seo.helper";
 import { buildPersonSchema, buildWebsiteSchema } from "../helpers/schema.helper";
-import { getLang, useTranslations } from "../i18n/utils";
+import { format, getLang, getMessages, useTranslations } from "../i18n/utils";
+import portraitImg from "../assets/ivan-ciudad-hero.webp";
+import japanImg from "../assets/ivan-japon.webp";
+import diceImg from "../assets/juegos-de-mesa-dados.webp";
+import legoImg from "../assets/legos.webp";
 
 const lang = Astro.currentLocale;
 const t = useTranslations(lang);
+const { home, common, career, about, header, nav, a11y } = getMessages(lang);
+const email = common.email_address;
+const projects = getLocalizedProjects(lang);
 
 const url = lang === "en" ? "https://www.ivanciudad.com/en" : "https://www.ivanciudad.com";
 const infoSeo = seoMapper(t("home.title"), t("home.description"), url, t("home.image_url"), t("home.image_alt"), undefined, getLang(lang));
-
 const schemas = [buildPersonSchema(t), buildWebsiteSchema(t)];
+
+const photos = [
+  { img: japanImg, alt: about.japan_alt },
+  { img: diceImg, alt: about.dice_alt },
+  { img: legoImg, alt: about.lego_alt },
+];
 ---
 
 <Layout infoSeo={infoSeo}>
-  {
-    schemas.map((schema) => (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
-    ))
-  }
-  <HomeHero />
-  <ProjectsSection />
-  <NowSection />
-  <AboutSection />
-  <ContactBlock />
+  {schemas.map((schema) => <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+
+  <!-- Hero -->
+  <section class="relative overflow-x-clip">
+    <div class="relative mx-auto w-full max-w-[1320px] px-5 pt-10 md:px-10 md:pt-16">
+      <div class="grid w-full items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h1 class="max-w-[16ch] font-condensed text-[clamp(2.75rem,5.6vw,5.25rem)] leading-[0.92] font-extrabold tracking-[-0.01em] text-crawl enter">{home.hero_title}</h1>
+          <p class="mt-6 max-w-[56ch] type-lead enter [animation-delay:60ms]">{home.hero_lead}</p>
+          <div class="mt-8 flex flex-wrap gap-3 enter [animation-delay:120ms]">
+            <a href={`mailto:${email}`} class="btn btn-saber">{email}</a>
+            <a href={career.cv_url} class="btn btn-saber neon-sith">{common.download_cv_pdf}</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <!-- El retrato como una estación espacial: borde gris y, pegada por fuera, una antena que dispara un rayo al entrar y al pulsarla. -->
+          <div class="relative mx-auto w-full max-w-[18rem] lg:max-w-[24rem]">
+            <Image
+              src={portraitImg}
+              alt={home.portrait_alt}
+              widths={[320, 480, 640]}
+              sizes="(min-width: 1024px) 380px, 70vw"
+              loading="eager"
+              fetchpriority="high"
+              class="relative aspect-square w-full cursor-pointer rounded-full object-cover ring-[6px] ring-[#5c6370] ring-offset-2 ring-offset-void"
+            />
+            <StationDish />
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Las naves pasan por debajo del hero: dejan ver que la página sigue -->
+    <ShipChase />
+  </section>
+
+  <!-- Cómo trabajo: el sable rojo -->
+  <section aria-labelledby="method-title" class="mx-auto mt-4 max-w-[1320px] px-5 md:mt-6 md:px-10">
+    <SectionHead id="method-title" title={home.method_title} href={`${nav.career_url}#metodo`} linkLabel={home.method_link} />
+    <p class="mt-4 max-w-[62ch] type-prose">{format(home.method_text, { providers: providers.join(", ") })}</p>
+    <div class="mt-10">
+      <SaberLine label={home.method_label} color="sith" stations={home.method_steps} delayMs={200} />
+    </div>
+  </section>
+
+  <!-- Trayectoria: el sable azul con las empresas -->
+  <section aria-labelledby="career-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:mt-28 md:px-10">
+    <SectionHead id="career-title" title={header.career} href={nav.career_url} linkLabel={home.career_link} />
+    <p class="mt-4 max-w-[62ch] type-prose">{career.experience_intro}</p>
+    <div class="mt-10">
+      <SaberLine label={home.companies_label} color="jedi" stations={home.companies} delayMs={450} />
+    </div>
+    <ul class="mt-12 grid gap-6 border-t border-rail pt-8 md:grid-cols-3">
+      {home.current_work.map((item) => (
+        <li class="group">
+          <h3 class="glow-ease font-condensed text-2xl font-bold group-hover:neon-strong">{item.name}</h3>
+          <p class="mt-1.5 type-meta">{item.note}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Proyectos -->
+  <section aria-labelledby="projects-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:mt-28 md:px-10">
+    <SectionHead id="projects-title" title={home.projects_title} href={nav.projects_url} linkLabel={common.view_all_projects} />
+    <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {projects.map((project) => (
+        <li>
+          <a href={project.href} class="holo-card group block h-full rounded-lg p-3" {...(project.external ? { target: "_blank", rel: "noopener" } : {})}>
+            <div class="overflow-hidden rounded-md">
+              <Image src={project.image} alt="" widths={[320, 560]} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" class="holo-img aspect-[4/3] w-full object-cover object-top" />
+            </div>
+            <h3 class="mt-3 font-condensed text-2xl font-bold">{project.title}</h3>
+            <p class="mt-1 type-meta">{project.description_short}</p>
+            {project.external && <span class="sr-only"> {a11y.new_tab}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Sobre mí -->
+  <section aria-labelledby="about-title" class="mx-auto mt-20 max-w-[1320px] px-5 md:mt-28 md:px-10">
+    <SectionHead id="about-title" title={home.about_title} href={nav.about_url} linkLabel={common.know_me_better} />
+    <p class="mt-4 max-w-[62ch] type-prose">{home.about_text}</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+      {photos.map((photo) => (
+        <li>
+          <Image src={photo.img} alt={photo.alt} widths={[360, 640]} sizes="(min-width: 640px) 30vw, 100vw" class="glow-ease aspect-[4/3] w-full rounded-md object-cover hover:glow-ring" />
+        </li>
+      ))}
+    </ul>
+  </section>
 </Layout>

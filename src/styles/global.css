@@ -1,288 +1,748 @@
+/* Sistema visual "Sables": espacio, sables de luz azul y rojo y títulos en el amarillo de apertura. Ver DESIGN.md. */
 @import "tailwindcss";
-@import "@fontsource-variable/onest";
-@import "@fontsource-variable/bricolage-grotesque";
-@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/archivo/wdth.css";
 
 @theme {
-  /* Breakpoints */
-  --breakpoint-mobile: 0px;
-  --breakpoint-small-tablet: 640px;
-  --breakpoint-tablet: 768px;
-  --breakpoint-laptop: 1024px;
-  --breakpoint-desktop: 1280px;
-  --breakpoint-big-desktop: 1536px;
+  --color-void: #04060c;
+  --color-void-raised: #0b0f19;
+  --color-chalk: #eef2f8;
+  /* Arena apagada para datos secundarios (fechas, notas, etiquetas): ~6:1 sobre void. */
+  --color-dim: #9e8e66;
+  --color-rail: #232937;
+  --color-jedi: #3da5ff;
+  --color-sith: #ff453a;
+  --color-core: #f5faff;
+  --color-bolt-green: #4be37f;
+  /* Texto corrido en arena clara, de la familia del amarillo de los títulos: ~11:1 sobre void. */
+  --color-body: #d9c9a0;
+  /* Amarillo de los títulos: guiño propio al texto de apertura de las películas. */
+  --color-crawl: #ffd23f;
 
-  /* Color */
-  --color-ink: #0B1120;
-  --color-ink-raised: #0E1526;
-  --color-surface: #121A2B;
-  --color-line-subtle: #1A2338;
-  --color-line: #1F2A40;
-  --color-line-strong: #2A3654;
-  --color-line-hover: #34406A;
-  --color-fg: #E8ECF4;
-  --color-muted: #A3AEC2;
-  --color-subtle: #8A97B0;
-  --color-faint: #7D89A3;
-  --color-chip: #C9D1DE;
-  --color-brand: #22D3EE;
-  --color-accent: #A78BFA;
+  --font-sign: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Tipografía (nombres de familia de @fontsource-variable/*) */
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-ignite: ignite 760ms var(--ease-out-expo) both;
+  --animate-twinkle: twinkle 4.5s ease-in-out infinite;
 
-  /* Layout y forma */
-  --container-content: 1200px;
-  --radius-tag: 8px;
-  --radius-card-sm: 20px;
-  --radius-card: 24px;
-  --radius-card-lg: 28px;
-  --radius-block: 32px;
-  --shadow-float: 0 24px 60px -20px rgb(0 0 0 / 0.7);
-
-  /* Movimiento */
-  /* Una sola curva: ease-out fuerte (arranca rápido y frena suave). Sustituye también al ease-out de Tailwind. */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --duration-fast: 180ms;
-  --duration-zoom: 400ms;
-  --duration-slow: 700ms;
-  --duration-enter: 600ms;
-  /* Entrada del hero de cada página (la única entrada de la página), escalonada de 60 en 60 ms. */
-  --animate-up: up 600ms var(--ease-out) both;
-  /* Como `up` pero sin opacidad: para el h1 y la imagen principal, que se ven desde el primer frame. */
-  --animate-rise: rise 600ms var(--ease-out) both;
-  --animate-drop: drop 500ms var(--ease-out) both;
-  --animate-fade: fade 300ms var(--ease-out) both;
-  --animate-blink: blink 1s steps(1) infinite;
-
-  @keyframes up {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: none; }
+  @keyframes ignite {
+    from {
+      transform: scale(var(--ignite-x, 1), var(--ignite-y, 1));
+    }
   }
-
-  @keyframes rise {
-    from { transform: translateY(16px); }
-    to { transform: none; }
-  }
-
-  @keyframes drop {
-    from { opacity: 0; transform: translateY(-6px); }
-    to { opacity: 1; transform: none; }
-  }
-
-  @keyframes fade {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: none; }
-  }
-
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
-
-}
-
-@layer base {
-  :root {
-    color-scheme: dark;
-  }
-
-  html {
-    font-family: var(--font-sans);
-    background-color: var(--color-ink);
-    color: var(--color-fg);
-    scroll-padding-top: 88px; /* altura del header sticky (WCAG 2.4.11) */
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
+  @keyframes twinkle {
+    50% {
+      opacity: 0.25;
+      transform: scale(0.6);
     }
   }
 
-  /* Titulares equilibrados y párrafos sin viudas. */
+  /* Franja bajo el hero (ShipChase.astro): persecución en bucle de 12 s a todo el ancho, con una copia de cada
+     nave por pasada. El bucle dura justo cinco ciclos de carriles (5 × 2.4 s), así esquivas y tiros caen siempre
+     en el mismo punto de cada pasada y no se desfasan de una vuelta a otra.
+     Ida (0–4.6 s): la blanca delante de izquierda a derecha, la negra 1 s detrás. Vuelta (6–10.6 s): la negra
+     delante de derecha a izquierda, la blanca detrás. Recorridos en cqw (la franja es el contenedor).
+     Vuelo en tramos: recto 0.84 s, esquiva rápida de 0.36 s al otro carril, recto, esquiva de vuelta (2.4 s).
+     La de detrás cambia de carril 0.3 s más tarde: primero esquiva la de delante y luego la sigue la de detrás. */
+  --animate-pass-a-lead: pass-a-lead 12s linear infinite;
+  --animate-pass-a-chase: pass-a-chase 12s linear infinite;
+  --animate-pass-b-lead: pass-b-lead 12s linear infinite;
+  --animate-pass-b-chase: pass-b-chase 12s linear infinite;
+  --animate-armed-a: armed-a 12s step-end infinite;
+  --animate-armed-b: armed-b 12s step-end infinite;
+  --animate-weave: weave 2.4s infinite;
+  --animate-bank: bank 2.4s infinite;
+  --animate-shot: shot 2.4s linear infinite;
+
+  /* Ida, de izquierda a derecha: delante de 0 a 3.6 s, detrás de 1 a 4.6 s. Fuera de escena el resto del bucle. */
+  @keyframes pass-a-lead {
+    0% {
+      transform: translateX(calc(-1 * var(--ship) - 4cqw));
+    }
+    30%,
+    100% {
+      transform: translateX(104cqw);
+    }
+  }
+  @keyframes pass-a-chase {
+    0%,
+    8.33% {
+      transform: translateX(calc(-1 * var(--ship) - 4cqw));
+    }
+    38.33%,
+    100% {
+      transform: translateX(104cqw);
+    }
+  }
+  /* Vuelta, de derecha a izquierda y mirando a la izquierda: delante de 6 a 9.6 s, detrás de 7 a 10.6 s. */
+  @keyframes pass-b-lead {
+    0%,
+    50% {
+      transform: translateX(104cqw) scaleX(-1);
+    }
+    80%,
+    100% {
+      transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(-1);
+    }
+  }
+  @keyframes pass-b-chase {
+    0%,
+    58.33% {
+      transform: translateX(104cqw) scaleX(-1);
+    }
+    88.33%,
+    100% {
+      transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(-1);
+    }
+  }
+  /* Los tiros solo se ven con la que persigue ya en pantalla: se activan justo antes de su primer tiro
+     (1.92 s en la ida, 7.92 s en la vuelta) y se apagan cuando el último ya ha salido por el borde. Así ninguno
+     aparece a medio camino. */
+  @keyframes armed-a {
+    0% {
+      opacity: 0;
+    }
+    15.42% {
+      opacity: 1;
+    }
+    45% {
+      opacity: 0;
+    }
+  }
+  @keyframes armed-b {
+    0% {
+      opacity: 0;
+    }
+    65.42% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 0;
+    }
+  }
+  /* Carril de arriba, esquiva hacia abajo, carril de abajo, esquiva hacia arriba. */
+  @keyframes weave {
+    0%,
+    35%,
+    100% {
+      transform: translateY(calc(-1 * var(--amp)));
+      animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    50%,
+    85% {
+      transform: translateY(var(--amp));
+      animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+  }
+  /* El morro solo se inclina durante la esquiva: baja al bajar, sube al subir, y vuelve a recto. */
+  @keyframes bank {
+    0%,
+    35%,
+    50%,
+    85%,
+    100% {
+      transform: rotate(0deg);
+      animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    }
+    42.5% {
+      transform: rotate(12deg);
+      animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    }
+    92.5% {
+      transform: rotate(-12deg);
+      animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    }
+  }
+  /* Un disparo cruza la página de lado a lado (110 cqw en 1 s) y se apaga hasta el siguiente ciclo. */
+  @keyframes shot {
+    0% {
+      opacity: 0;
+      transform: translateX(0) scaleX(0.5);
+    }
+    1% {
+      opacity: 1;
+    }
+    42% {
+      opacity: 1;
+      transform: translateX(110cqw) scaleX(1);
+    }
+    43%,
+    100% {
+      opacity: 0;
+      transform: translateX(110cqw) scaleX(1);
+    }
+  }
+
+  /* Antena de la estación (StationDish.astro): carga energía 1.8 s (el brillo del receptor crece a golpes y tres
+     anillos se cierran sobre él) y dispara; el rayo aguanta y se apaga. Empieza 0.5 s después de cargar la página
+     y se repite al pulsar la antena o la foto. */
+  --animate-charge: charge 3s 0.5s linear both;
+  --animate-gather: gather 3s 0.5s both;
+  --animate-fire: fire 3s 0.5s both;
+  @keyframes charge {
+    0% {
+      opacity: 0;
+      transform: scale(0.2);
+    }
+    12% {
+      opacity: 0.6;
+      transform: scale(0.6);
+    }
+    18% {
+      opacity: 0.35;
+      transform: scale(0.5);
+    }
+    30% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    36% {
+      opacity: 0.5;
+      transform: scale(0.85);
+    }
+    48% {
+      opacity: 1;
+      transform: scale(1.5);
+    }
+    52% {
+      opacity: 0.7;
+      transform: scale(1.3);
+    }
+    58% {
+      opacity: 1;
+      transform: scale(1.9);
+    }
+    61% {
+      opacity: 1;
+      transform: scale(2.8);
+    }
+    75% {
+      opacity: 0.7;
+      transform: scale(1.2);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.2);
+    }
+  }
+  /* Anillos de energía que se cierran sobre el receptor: tres, cada vez más rápidos. */
+  @keyframes gather {
+    0% {
+      opacity: 0;
+      transform: scale(3.2);
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+    }
+    4% {
+      opacity: 0.9;
+    }
+    22% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    23% {
+      opacity: 0;
+      transform: scale(3.2);
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+    }
+    27% {
+      opacity: 1;
+    }
+    42% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    43% {
+      opacity: 0;
+      transform: scale(3.2);
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+    }
+    46% {
+      opacity: 1;
+    }
+    58%,
+    100% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+  @keyframes fire {
+    0%,
+    60% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    61% {
+      opacity: 1;
+      transform: scaleX(0.05);
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    70%,
+    86% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+    scrollbar-color: var(--color-rail) var(--color-void);
+  }
+  body {
+    @apply bg-void font-sign text-chalk antialiased;
+  }
+  ::selection {
+    @apply bg-crawl text-void;
+  }
+  /* Títulos de página y de sección en el amarillo de apertura; subtítulos en blanco con neón de sable
+     (azul por defecto, rojo con .neon-sith). Los hologramas los tiñen de azul claro (holo-card). */
+  main h2 {
+    color: var(--color-crawl);
+  }
+  main :is(h3, h4) {
+    color: var(--color-core);
+    text-shadow:
+      0 0 3px color-mix(in oklab, var(--neon, var(--color-jedi)) 85%, transparent),
+      0 0 14px color-mix(in oklab, var(--neon, var(--color-jedi)) 75%, transparent),
+      0 0 30px color-mix(in oklab, var(--neon, var(--color-jedi)) 40%, transparent);
+  }
   h1,
   h2,
   h3 {
     text-wrap: balance;
   }
-
-  p,
-  li,
-  figcaption {
+  p {
     text-wrap: pretty;
   }
-
-  /* Toque en móvil: destello con el color de marca en vez del gris del navegador, y sin espera de doble toque. */
-  a,
-  button {
-    -webkit-tap-highlight-color: rgb(34 211 238 / 0.15);
-    touch-action: manipulation;
+  /* Saltos del índice: suaves salvo con movimiento reducido, y con aire sobre el título. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
-
-  body {
-    @apply min-h-screen antialiased;
-    background-color: var(--color-ink);
-    color: var(--color-fg);
+  /* 6rem deja el título fuera del tramo en el que se aleja (title-crawl). */
+  h2[id] {
+    scroll-margin-top: 6rem;
   }
-
+  /* Foco de teclado como una hoja de sable: borde de núcleo claro y resplandor azul. */
   :focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 3px;
-  }
-
-  /* Scrollbar con los tokens del tema */
-  ::-webkit-scrollbar {
-    width: 12px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--color-ink);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background-color: var(--color-line-strong);
-    border-radius: 10px;
-    border: 3px solid var(--color-ink);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-subtle);
+    @apply rounded-sm outline-2 outline-offset-4 outline-core;
+    box-shadow:
+      0 0 0 6px color-mix(in oklab, var(--color-jedi) 55%, transparent),
+      0 0 22px 8px color-mix(in oklab, var(--color-jedi) 45%, transparent);
   }
 }
 
-@layer utilities {
-  /* Tarjetas enlazadas (toda la tarjeta es clicable): suben 2px y se ilumina el borde.
-     Solo en tarjetas que son enlaces, y solo con puntero que hace hover (como las variantes hover: de Tailwind 4):
-     en pantallas táctiles un toque activa :hover y deja el elemento "seleccionado". */
-  .lift {
-    transition:
-      transform var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out);
-  }
+@utility font-condensed {
+  font-stretch: 72%;
+}
 
-  /* Imagen de tarjeta: zoom suave dentro de .lift */
-  .zoom {
-    transition: transform var(--duration-zoom) var(--ease-out);
+/* Escala de texto: entradilla, texto corrido y datos secundarios. Interlineado algo amplio por ser texto claro
+   sobre fondo oscuro. El ancho de línea lo pone cada bloque (máx. ~65 caracteres). */
+@utility type-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-body);
+  @media (width >= 48rem) {
+    font-size: 1.25rem;
   }
+}
+@utility type-prose {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+@utility type-meta {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-dim);
+}
 
-  @media (hover: hover) {
-    .lift:hover {
-      transform: translateY(-2px);
-      border-color: var(--color-line-hover);
+/* Títulos: un tamaño por nivel en todas las páginas. Condensados y algo más juntos a tamaño grande. */
+@utility type-h2 {
+  font-stretch: 72%;
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  @media (width >= 48rem) {
+    font-size: 3rem;
+  }
+}
+/* Nombres de empresa en Trayectoria: por debajo del título de sección, por encima de las tarjetas. */
+@utility type-h3-lg {
+  font-stretch: 72%;
+  font-size: 1.875rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  @media (width >= 48rem) {
+    font-size: 2.25rem;
+  }
+}
+
+/* Neón de sable: texto blanco con resplandor azul (rojo con .neon-sith). Por defecto en lo que va en blanco
+   (titulares y palabras resaltadas) y en hovers y navegación; el resto de textos solo brilla al pasar el ratón. */
+@utility neon {
+  color: var(--color-core);
+  text-shadow:
+    0 0 3px color-mix(in oklab, var(--neon, var(--color-jedi)) 85%, transparent),
+      0 0 14px color-mix(in oklab, var(--neon, var(--color-jedi)) 75%, transparent),
+      0 0 30px color-mix(in oklab, var(--neon, var(--color-jedi)) 40%, transparent);
+}
+@utility neon-sith {
+  --neon: var(--color-sith);
+}
+/* Más brillo de sable al pasar el ratón por bloques y textos (las variantes hover: de Tailwind ya se limitan a
+   dispositivos con hover). El color sale de --neon: azul por defecto, rojo con .neon-sith en un antepasado y el
+   de la hoja dentro de cada SaberLine. */
+@utility glow-ease {
+  transition-property: color, text-shadow, box-shadow, border-color, background-color;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+@utility neon-strong {
+  color: var(--color-core);
+  text-shadow:
+    0 0 4px var(--neon, var(--color-jedi)),
+    0 0 22px color-mix(in oklab, var(--neon, var(--color-jedi)) 90%, transparent),
+    0 0 48px color-mix(in oklab, var(--neon, var(--color-jedi)) 55%, transparent);
+}
+@utility glow-ring {
+  border-color: color-mix(in oklab, var(--neon, var(--color-jedi)) 85%, white);
+  box-shadow:
+    0 0 6px color-mix(in oklab, var(--neon, var(--color-jedi)) 70%, transparent),
+    0 0 24px color-mix(in oklab, var(--neon, var(--color-jedi)) 40%, transparent);
+}
+@utility glow-line {
+  background-color: var(--color-core);
+  box-shadow:
+    0 0 6px var(--neon, var(--color-jedi)),
+    0 0 14px var(--neon, var(--color-jedi));
+}
+/* Etiqueta de tecnología: caja fina que se enciende al pasar el ratón (hover:glow-ring). */
+@utility chip {
+  border: 1px solid var(--color-rail);
+  border-radius: var(--radius-sm);
+  padding: 0.125rem 0.5rem;
+  transition-property: color, box-shadow, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* Logo y nombre: los dos sables fundidos, resplandor azul a un lado y rojo al otro sobre núcleo blanco.
+   Al pasar el ratón brillan más. */
+@utility neon-duo {
+  color: var(--color-core);
+  text-shadow:
+    0 0 2px rgb(245 250 255 / 0.9),
+    -3px 0 10px color-mix(in oklab, var(--color-jedi) 85%, transparent),
+    3px 0 10px color-mix(in oklab, var(--color-sith) 85%, transparent);
+  transition: text-shadow 200ms ease;
+  & svg {
+    filter: drop-shadow(-2px 0 4px var(--color-jedi)) drop-shadow(2px 0 4px var(--color-sith));
+    transition: filter 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      text-shadow:
+        0 0 3px var(--color-core),
+        -4px 0 16px var(--color-jedi),
+        4px 0 16px var(--color-sith);
     }
-
-    .lift:hover .zoom {
-      transform: scale(1.03);
+    &:hover svg {
+      filter: drop-shadow(-3px 0 7px var(--color-jedi)) drop-shadow(3px 0 7px var(--color-sith));
     }
   }
+}
 
-  /* Flecha que se desplaza al hacer hover en el enlace o botón padre.
-     Sin `display`: los SVG ya son block por preflight y así `hidden`/`laptop:block` siguen funcionando. */
-  .arrow {
-    transition: transform var(--duration-fast) var(--ease-out);
-  }
+/* Cursor de sable (SaberCursor.astro): con él activo se oculta el cursor del sistema salvo en campos de texto. */
+.saber-cursor-on,
+.saber-cursor-on * {
+  cursor: none;
+}
+.saber-cursor-on :is(input, textarea, select, [contenteditable]) {
+  cursor: auto;
+}
+.saber-cursor-blade {
+  filter: drop-shadow(0 0 3px var(--color-jedi)) drop-shadow(0 0 6px rgb(61 165 255 / 0.6));
+}
+.saber-spark {
+  position: fixed;
+  z-index: 60;
+  width: 9px;
+  height: 2px;
+  border-radius: 9999px;
+  pointer-events: none;
+  box-shadow:
+    0 0 4px 1px var(--color-jedi),
+    0 0 10px 2px rgb(61 165 255 / 0.7);
+}
 
-  :is(a, button):hover > .arrow {
-    transform: translateX(4px);
-  }
-
-  /* Enlace "Saltar al contenido": oculto hasta recibir foco */
-  .skip-link {
+/* Página actual en el menú: una hoja de sable fina bajo el enlace en lugar del subrayado. */
+@utility saber-underline {
+  position: relative;
+  &::after {
+    content: "";
     position: absolute;
-    top: 8px;
-    left: 16px;
-    z-index: 50;
-    min-height: 44px;
-    padding: 10px 20px;
+    inset-inline: 0;
+    bottom: 0.5rem;
+    height: 2px;
     border-radius: 9999px;
-    background-color: var(--color-accent);
-    color: var(--color-ink);
-    font-weight: 700;
-    transform: translateY(-200%);
-    transition: transform var(--duration-fast) ease;
-  }
-
-  .skip-link:focus {
-    transform: none;
+    background: var(--color-core);
+    box-shadow:
+      0 0 4px var(--color-jedi),
+      0 0 10px var(--color-jedi);
   }
 }
 
-/* Movimiento reducido: nada se desplaza, pero el feedback se mantiene.
-   Las entradas pasan a un fundido corto, los bucles se paran y los hover conservan color, borde y opacidad. */
-@keyframes fade-in {
-  from { opacity: 0; }
+/* Títulos de sección en amarillo: guiño propio al texto de apertura de las películas. */
+@utility title-crawl {
+  color: var(--color-crawl);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-up,
-  .animate-fade,
-  .animate-drop {
-    animation-name: fade-in;
-    animation-duration: 200ms;
-  }
-
-  .animate-rise,
-  .animate-blink {
-    animation: none;
-  }
-
-  .lift,
-  .zoom,
-  .arrow,
-  .skip-link {
-    transition-property: color, background-color, border-color, opacity;
-  }
-
-  .lift:hover,
-  .lift:hover .zoom,
-  :is(a, button):hover > .arrow {
-    transform: none;
-  }
-
-  /* View Transitions: el fundido (opacidad) se queda; el desplazamiento de los grupos no. */
-  ::view-transition-group(*) {
-    animation: none;
+/* Secciones al hacer scroll, como el texto de las películas: cada sección entra inclinada desde abajo y,
+   cuando ya casi ha salido por arriba, se inclina y se aleja. Solo en los bordes de la pantalla: mientras
+   se lee, la sección está recta y quieta (la entrada dura los primeros 55vh de scroll, o hasta que la sección
+   está entera en pantalla si es más baja, para que las últimas de la página lleguen a asentarse; la salida empieza
+   cuando su final está a 45vh del borde de arriba). Atado al scroll, sin JS. Sin soporte (Firefox) o con
+   movimiento reducido las secciones están quietas. Los héroes (secciones sin aria-labelledby) no se mueven. */
+@keyframes section-crawl-in {
+  from {
+    opacity: 0;
+    transform: perspective(50rem) rotateX(40deg) translateY(10rem) scale(0.92);
   }
 }
-
-/* Navegación en cliente (data-nav lo pone Layout.astro).
-   Fuera de capas para ganar a las utilidades animate-*. */
-
-/* El logo y la sesión del terminal solo se animan en la primera carga, no en cada cambio de página. */
-html[data-nav] .animate-drop,
-html[data-nav] [data-terminal] .animate-fade {
-  animation: none;
+@keyframes section-crawl-out {
+  to {
+    opacity: 0;
+    transform: perspective(50rem) rotateX(40deg) translateY(-6rem) scale(0.8);
+  }
 }
-
-/* Cambio de página: entrada más corta y sin opacidad, para que el contenido esté ahí nada más hacer clic. */
-@keyframes rise-short {
-  from { transform: translateY(12px); }
-}
-
-html[data-nav="page"] .animate-up,
-html[data-nav="page"] .animate-rise {
-  animation-name: rise-short;
-  animation-duration: 400ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-nav="page"] .animate-up,
-  html[data-nav="page"] .animate-rise {
-    animation: none;
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section[aria-labelledby] {
+      transform-origin: 50% 100%;
+      animation:
+        section-crawl-in linear both,
+        section-crawl-out linear forwards;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry min(55vh, 100%),
+        exit calc(100% - 45vh) exit 100%;
+    }
   }
 }
 
-/* Cambio de idioma: misma página, solo cambia el texto. Sin entradas ni fundido de la vista. */
-html[data-nav="lang"] .animate-up,
-html[data-nav="lang"] .animate-rise,
-html[data-nav="lang"] .animate-fade {
-  animation: none;
+/* Hiperespacio entre páginas de la web: la página que sale se acerca y se apaga, la que entra llega
+   desde el fondo y las estrellas se estiran en rayas (capa [data-hyperspace] de Layout.astro). Solo con
+   movimiento permitido; donde no hay transiciones entre documentos (Firefox) la navegación es normal. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root) {
+  animation: hyper-out 320ms cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+::view-transition-new(root) {
+  animation: hyper-in 520ms var(--ease-out-expo) 120ms both;
+}
+@keyframes hyper-out {
+  to {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+@keyframes hyper-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+.hyperspace {
+  background:
+    repeating-conic-gradient(from 3deg at 50% 50%, rgb(245 250 255 / 0.85) 0deg 0.35deg, transparent 0.35deg 7.3deg),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgb(61 165 255 / 0.7) 0deg 0.25deg, transparent 0.25deg 4.1deg);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 0 6%, black 40%, transparent 75%);
 }
 
-html[data-nav="lang"]::view-transition-old(*),
-html[data-nav="lang"]::view-transition-new(*),
-html[data-nav="lang"]::view-transition-group(*) {
-  animation: none;
+/* Proyectos como hologramas: la card entera es una proyección azul (borde y resplandor, líneas de barrido,
+   texto en azul claro) y la captura se ve en monocromo azul. Con ratón, al pasar por encima la proyección se
+   intensifica y la captura recupera su color; en táctil la captura se ve siempre en color. */
+@utility holo-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --color-body: #cfe5ff;
+  --color-dim: #8fbbe6;
+  border: 1px solid rgb(61 165 255 / 0.45);
+  background: linear-gradient(to bottom, rgb(61 165 255 / 0.14), rgb(61 165 255 / 0.04));
+  box-shadow:
+    0 0 28px rgb(61 165 255 / 0.14),
+    inset 0 0 32px rgb(61 165 255 / 0.1);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+  & :is(h2, h3) {
+    color: #e6f2ff;
+    text-shadow: none;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgb(61 165 255 / 0.09) 0 1px, transparent 1px 4px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover,
+    &:has(:focus-visible) {
+      border-color: rgb(61 165 255 / 0.9);
+      box-shadow:
+        0 0 40px rgb(61 165 255 / 0.3),
+        inset 0 0 40px rgb(61 165 255 / 0.16);
+    }
+  }
+}
+@utility holo-img {
+  @media (hover: hover) and (pointer: fine) {
+    filter: grayscale(1) sepia(1) hue-rotate(175deg) saturate(2.4) brightness(0.8);
+    opacity: 0.85;
+    transition:
+      filter 300ms ease,
+      opacity 300ms ease;
+    :where(.group):hover &,
+    :where(.group):has(:focus-visible) & {
+      filter: none;
+      opacity: 1;
+    }
+  }
+}
+
+/* Entrada del hero, una vez al cargar: sube 8 px y aparece. Con movimiento reducido solo aparece. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+@utility enter {
+  animation: enter 500ms var(--ease-out-expo) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: enter-fade;
+  }
+}
+
+/* Hoja del sable: núcleo casi blanco y halo del color de la hoja. --blade lo pone cada sable. */
+@utility saber-blade {
+  background: var(--color-core);
+  box-shadow:
+    0 0 2px 1px #fff,
+    0 0 7px 2px var(--blade),
+    0 0 18px 4px var(--blade),
+    0 0 44px 6px color-mix(in oklab, var(--blade) 45%, transparent);
+}
+
+/* Cielo: tres capas de estrellas con mosaicos de tamaño primo entre sí para que no se vea la repetición. */
+@utility starfield {
+  background-color: var(--color-void);
+  background-image:
+    radial-gradient(1.6px 1.6px at 37px 58px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 151px 112px, rgb(255 255 255 / 0.85), transparent),
+    radial-gradient(2px 2px at 262px 213px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 331px 38px, rgb(190 220 255 / 0.9), transparent),
+    radial-gradient(1.4px 1.4px at 84px 268px, rgb(255 255 255 / 0.8), transparent),
+    radial-gradient(1px 1px at 203px 337px, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 47px 512px, rgb(255 230 230 / 0.85), transparent),
+    radial-gradient(2.2px 2.2px at 388px 141px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 512px 433px, rgb(255 255 255 / 0.75), transparent),
+    radial-gradient(1px 1px at 289px 571px, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(1px 1px at 120px 640px, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(1.4px 1.4px at 700px 90px, rgb(200 225 255 / 0.85), transparent),
+    radial-gradient(1px 1px at 640px 520px, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(1.8px 1.8px at 860px 330px, #fff, transparent);
+  background-size:
+    397px 397px,
+    397px 397px,
+    397px 397px,
+    397px 397px,
+    397px 397px,
+    397px 397px,
+    613px 613px,
+    613px 613px,
+    613px 613px,
+    613px 613px,
+    613px 613px,
+    977px 977px,
+    977px 977px,
+    977px 977px;
+}
+
+/* Botones: sables de neón (azul el principal, rojo el secundario con .neon-sith) y, dentro de los hologramas,
+   contorno azul. Forma común en .btn. */
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  padding-inline: 1.25rem;
+  font-weight: 700;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease,
+    transform 120ms var(--ease-out-expo);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+/* Botón sable: contorno de núcleo blanco con resplandor azul (o rojo con .neon-sith), texto blanco con neón.
+   Al pasar el ratón la hoja brilla más y se tiñe el interior. */
+@utility btn-saber {
+  border-color: color-mix(in oklab, var(--color-core) 80%, var(--neon, var(--color-jedi)));
+  background-color: color-mix(in oklab, var(--neon, var(--color-jedi)) 8%, transparent);
+  color: var(--color-core);
+  text-shadow: 0 0 10px color-mix(in oklab, var(--neon, var(--color-jedi)) 80%, transparent);
+  box-shadow:
+    0 0 4px var(--neon, var(--color-jedi)),
+    0 0 14px color-mix(in oklab, var(--neon, var(--color-jedi)) 55%, transparent),
+    inset 0 0 8px color-mix(in oklab, var(--neon, var(--color-jedi)) 40%, transparent);
+  &:hover {
+    background-color: color-mix(in oklab, var(--neon, var(--color-jedi)) 22%, transparent);
+    box-shadow:
+      0 0 6px var(--neon, var(--color-jedi)),
+      0 0 28px color-mix(in oklab, var(--neon, var(--color-jedi)) 75%, transparent),
+      inset 0 0 14px color-mix(in oklab, var(--neon, var(--color-jedi)) 60%, transparent);
+  }
+}
+@utility btn-holo {
+  border-color: rgb(61 165 255 / 0.8);
+  background-color: rgb(61 165 255 / 0.08);
+  color: #cfe5ff;
+  &:hover {
+    border-color: var(--color-jedi);
+    background-color: var(--color-jedi);
+    color: var(--color-void);
+  }
+}
+
+/* Sables bajo el pliegue: con JS, la hoja espera a verse para encenderse (SaberLine). Sin JS se ve encendida. */
+@utility saber-wait {
+  .js &:not([data-lit]) .saber-blade {
+    animation-play-state: paused;
+  }
 }

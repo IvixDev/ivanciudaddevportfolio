@@ -1,32 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Button from "../components/ui/Button.astro";
+import Stars from "../components/sables/Stars.astro";
 import { useTranslations } from "../i18n/utils";
 
-const lang = Astro.currentLocale;
-const t = useTranslations(lang);
+const t = useTranslations(Astro.currentLocale);
 
 // Página de error: solo título, descripción y noindex (sin canonical, hreflang ni Open Graph).
 const errorMeta = { title: t("error_404.title"), description: t("error_404.description") };
 ---
 
 <Layout errorMeta={errorMeta}>
-  <section
-    class="mx-auto flex w-full max-w-(--container-content) flex-col items-start gap-5 px-4 py-20 tablet:gap-6 tablet:px-8 tablet:py-28 desktop:px-[clamp(16px,4vw,40px)] laptop:py-[clamp(96px,10vw,160px)]"
-  >
-    <h1
-      class="animate-rise font-display text-[42px] leading-none font-extrabold tracking-[-0.035em] text-fg tablet:text-[68px] laptop:text-[clamp(46px,6.4vw,90px)]"
-    >
-      {t("error_404.heading")}
-    </h1>
-    <p
-      class="animate-up max-w-[620px] text-[17px] text-muted tablet:text-[19px] laptop:text-[clamp(17px,1.5vw,20px)]"
-      style="animation-delay: 60ms"
-    >
-      {t("error_404.body")}
-    </p>
-    <div class="animate-up pt-2" style="animation-delay: 120ms">
-      <Button href={t("error_404.home_url")} variant="primary">{t("error_404.return_home")}</Button>
+  <section class="relative">
+    <Stars />
+    <div class="relative mx-auto max-w-[1320px] px-5 py-20 md:px-10 md:py-28">
+      <h1 class="max-w-[16ch] font-condensed text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.01em] text-crawl enter">{t("error_404.heading")}</h1>
+      <p class="mt-6 max-w-[60ch] type-lead enter [animation-delay:60ms]">{t("error_404.body")}</p>
+      <a href={t("error_404.home_url")} class="mt-8 btn btn-saber enter [animation-delay:120ms]">{t("error_404.return_home")}</a>
     </div>
   </section>
 </Layout>
