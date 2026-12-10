@@ -574,6 +574,10 @@
                     },
                     {
                         "name": "Naruto"
+                    },
+                    {
+                        "name": "Hazbin Hotel and Helluva Boss",
+                        "note": "And I know their songs."
                     }
                 ],
                 "status": [
@@ -620,18 +624,20 @@
                 "label": "Music",
                 "top": {
                     "name": "Metalcore",
-                    "note": "What I listen to most lately."
+                    "note": "What I listen to most now: Bring Me The Horizon, Poppy, Bad Omens and Slipknot."
                 },
                 "items": [
                     {
-                        "name": "Rock"
+                        "name": "Guns N’ Roses",
+                        "note": "The band I have always loved."
                     },
                     {
-                        "name": "Heavy metal"
+                        "name": "Musicals and soundtracks",
+                        "note": "Epic above all, plus the songs from Hazbin Hotel and Helluva Boss."
                     },
                     {
                         "name": "Anime lofi",
-                        "note": "While I code. Sometimes I know the opening before I know which series it's from."
+                        "note": "While I code. Sometimes I know the opening before I know which series it is from."
                     }
                 ],
                 "status": []
@@ -656,7 +662,7 @@
             "Star Wars is my favourite saga. My character: Ahsoka Tano.",
             "Harry Potter at Christmas is a mandatory marathon.",
             "While I code I usually put on lofi from anime series.",
-            "Lately what I listen to most is metalcore.",
+            "What I listen to most now: Bring Me The Horizon, Poppy, Bad Omens and Slipknot.",
             "In Japan, an old Japanese man invited me to lunch at his home with his wife and then drove me to the station, in the middle of a mountain.",
             "In Japan I saw the snow monkeys and dipped my feet in their waters.",
             "In Kyoto I took a photo with the golden Kinkaku-ji temple behind me.",
