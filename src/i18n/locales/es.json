@@ -511,25 +511,49 @@
             {
                 "id": "games",
                 "label": "Videojuegos",
+                "top": {
+                    "name": "World of Warcraft",
+                    "note": "Soy Horda y he raideado en mítico. Si pudiera, viviría en él."
+                },
                 "items": [
                     {
-                        "name": "World of Warcraft",
-                        "note": "Al que más he jugado. Viviría en él."
+                        "name": "The Witcher 3",
+                        "note": "Espero el 4 con muchas ganas."
                     },
                     {
-                        "name": "The Witcher 3"
+                        "name": "Kingdom Come: Deliverance II",
+                        "note": "Lo recomiendo muchísimo."
+                    },
+                    {
+                        "name": "God of War",
+                        "note": "Cualquiera de las dos sagas."
                     },
                     {
                         "name": "Dark Souls"
                     },
                     {
-                        "name": "League of Legends"
+                        "name": "League of Legends",
+                        "note": "Sobre todo, ver el competitivo."
+                    }
+                ],
+                "status": [
+                    {
+                        "label": "Jugando",
+                        "value": "The Legend of Zelda: Ocarina of Time (remake)"
+                    },
+                    {
+                        "label": "Pendiente",
+                        "value": "Red Dead Redemption 2"
                     }
                 ]
             },
             {
                 "id": "series",
-                "label": "Series",
+                "label": "Series y anime",
+                "top": {
+                    "name": "Cómo conocí a vuestra madre",
+                    "note": "Mi serie de confort: la he visto varias veces."
+                },
                 "items": [
                     {
                         "name": "Juego de tronos"
@@ -538,34 +562,62 @@
                         "name": "Breaking Bad"
                     },
                     {
-                        "name": "Naruto"
+                        "name": "Clone Wars",
+                        "note": "La serie de Ahsoka Tano."
                     },
                     {
-                        "name": "Clone Wars"
+                        "name": "Jujutsu Kaisen"
+                    },
+                    {
+                        "name": "Naruto"
+                    }
+                ],
+                "status": [
+                    {
+                        "label": "Pendiente",
+                        "value": "Neon Genesis Evangelion y seguir con One Piece"
                     }
                 ]
             },
             {
                 "id": "films",
                 "label": "Películas",
+                "top": {
+                    "name": "Star Wars",
+                    "note": "Mi saga favorita, porque fue mi infancia. Mi personaje es Ahsoka Tano; en las películas, Anakin Skywalker."
+                },
                 "items": [
                     {
-                        "name": "Star Wars",
-                        "note": "Fan incondicional."
+                        "name": "El viaje de Chihiro",
+                        "note": "Mi obsesión de pequeño. Me encanta todo Studio Ghibli."
                     },
                     {
-                        "name": "El Señor de los Anillos",
-                        "note": "Fan incondicional."
+                        "name": "Vengadores: Infinity War",
+                        "note": "Mi Marvel favorita, junto a Guardianes de la Galaxia Vol. 3."
+                    },
+                    {
+                        "name": "Spider-Man de Tobey Maguire"
+                    },
+                    {
+                        "name": "Un ciudadano ejemplar"
+                    },
+                    {
+                        "name": "El Señor de los Anillos"
                     },
                     {
                         "name": "Harry Potter",
                         "note": "Maratón navideño obligatorio."
                     }
-                ]
+                ],
+                "status": []
             },
             {
                 "id": "music",
                 "label": "Música",
+                "top": {
+                    "name": "Metalcore",
+                    "note": "Lo que más escucho últimamente."
+                },
                 "items": [
                     {
                         "name": "Rock"
@@ -574,14 +626,11 @@
                         "name": "Heavy metal"
                     },
                     {
-                        "name": "Metalcore",
-                        "note": "Lo que más suena últimamente."
-                    },
-                    {
                         "name": "Lofi de anime",
-                        "note": "Mientras programo."
+                        "note": "Mientras programo. A veces me sé el opening antes de saber de qué serie es."
                     }
-                ]
+                ],
+                "status": []
             }
         ],
         "cta_title": "¿Hablamos de código… o de rol?",
@@ -594,13 +643,13 @@
             "Empecé a programar en el instituto con Scratch: un juego para aprender valenciano a base de pelear contra zombis.",
             "Mi primera app real fue una calculadora de notas.",
             "Decidí no dedicarme a los videojuegos para que siguieran siendo mi desconexión.",
-            "World of Warcraft es el juego al que más he jugado en mi vida. Si pudiera, viviría en él.",
+            "World of Warcraft es el juego al que más he jugado. Soy Horda y he raideado en mítico.",
             "En Dragones y Mazmorras soy jugador, no máster.",
             "Mis clases de Dragones y Mazmorras: pícaro y hechicero.",
             "Monto mis ordenadores por piezas, mido tensiones y les hago overclocking.",
             "Me gustan tanto las estructuras que llegué a plantearme estudiar arquitectura.",
             "Mi LEGO favorito de los que tengo es el Venator en miniatura.",
-            "Star Wars y El Señor de los Anillos: fan incondicional.",
+            "Star Wars es mi saga favorita. Mi personaje: Ahsoka Tano.",
             "Harry Potter en Navidad es maratón obligatorio.",
             "Mientras programo suelo poner lofi de series de anime.",
             "Últimamente lo que más escucho es metalcore.",
@@ -612,7 +661,8 @@
             "Soy Ingeniero Telemático.",
             "Un 20 natural: como buen pícaro, sé apreciar un crítico."
         ],
-        "everyday": "Me gusta mucho el **rock**, el **heavy metal** y, últimamente, el **metalcore**, aunque mientras programo suelo poner **lofi de series de anime**. De **Japón** me quedo con un yayo japonés que me invitó a comer a su casa con su mujer y luego me llevó en coche hasta la estación, en medio de una montaña. Allí también vi a los monos de las nieves y metí los pies en sus aguas."
+        "everyday": "Me gusta mucho el **rock**, el **heavy metal** y, últimamente, el **metalcore**, aunque mientras programo suelo poner **lofi de series de anime**. De **Japón** me quedo con un yayo japonés que me invitó a comer a su casa con su mujer y luego me llevó en coche hasta la estación, en medio de una montaña. Allí también vi a los monos de las nieves y metí los pies en sus aguas.",
+        "favorites_intro": "Soy más de juegos para un jugador, aunque también juego mucho a MMOs y competitivos. Los shooters son lo que menos me tira."
     },
     "error_404": {
         "title": "Página no encontrada - Iván Ciudad Espinar",
