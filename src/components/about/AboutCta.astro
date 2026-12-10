@@ -22,15 +22,15 @@ const email = socialMediaLinks.find((link) => link.name === "gmail");
       </h2>
       <p class="hidden text-muted laptop:block">{a.cta_text}</p>
     </div>
-    <div class="flex flex-col gap-3 tablet:flex-row">
+    <div class="flex flex-col gap-3 tablet:flex-row laptop:shrink-0">
       {
         email && (
-          <Button href={email.href} variant="primary" class="justify-center">
+          <Button href={email.href} variant="primary" class="justify-center whitespace-nowrap">
             {m.common.write_me}
           </Button>
         )
       }
-      <Button href={m.nav.projects_url} variant="secondary" class="justify-center">
+      <Button href={m.nav.projects_url} variant="secondary" class="justify-center whitespace-nowrap">
         {m.common.view_projects}
       </Button>
     </div>

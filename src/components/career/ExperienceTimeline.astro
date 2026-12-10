@@ -20,7 +20,7 @@ const { experiences } = m.career;
           ].join(" ")}
         />
         <p class="flex flex-wrap items-center justify-start gap-x-2 font-mono text-xs tablet:justify-between tablet:text-[13px]">
-          <span class={index === 0 ? "text-brand" : "text-subtle"}>{experience.date}</span>
+          <span class={index === 0 ? "text-brand tabular-nums" : "text-subtle tabular-nums"}>{experience.date}</span>
           <span class="text-subtle tablet:hidden" aria-hidden="true">·</span>
           <span class="text-subtle">{experience.company}</span>
         </p>
