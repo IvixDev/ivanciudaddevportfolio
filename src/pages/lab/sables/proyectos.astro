@@ -19,7 +19,7 @@ const projects = getLocalizedProjects("es").map((project) => ({ ...project, ...p
   <section class="relative">
     <Stars />
     <div class="relative mx-auto max-w-[1320px] px-5 pt-10 md:px-10 md:pt-16">
-      <h1 class="max-w-[14ch] font-condensed text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.01em] enter">Cosas que he construido</h1>
+      <h1 class="max-w-[14ch] font-condensed text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.01em] text-crawl enter">Cosas que he construido</h1>
       <p class="mt-6 max-w-[60ch] type-lead enter [animation-delay:60ms]">{p.intro}</p>
     </div>
   </section>
@@ -43,7 +43,7 @@ const projects = getLocalizedProjects("es").map((project) => ({ ...project, ...p
 
   <section aria-labelledby="idea-title" class="mx-auto mt-24 max-w-[1320px] px-5 md:px-10">
     <div class="border-t-2 border-chalk pt-6">
-      <h2 id="idea-title" class="type-h2">{p.idea_title}</h2>
+      <h2 id="idea-title" class="type-h2 title-crawl">{p.idea_title}</h2>
       <p class="mt-3 max-w-[65ch] type-prose">{p.idea_text}</p>
       <a href={`mailto:${common.email_address}`} class="mt-6 btn-press inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{common.write_me}</a>
     </div>

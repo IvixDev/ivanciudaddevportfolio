@@ -13,6 +13,8 @@
   --color-bolt-green: #4be37f;
   /* Texto corrido: más claro que dim para separar lo que se lee de los datos secundarios. */
   --color-body: #c9d0db;
+  /* Amarillo de los títulos: guiño propio al texto de apertura de las películas. */
+  --color-crawl: #ffd23f;
 
   --font-sign: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
@@ -309,8 +311,9 @@
       scroll-behavior: smooth;
     }
   }
+  /* 6rem deja el título fuera del tramo en el que se aleja (title-crawl). */
   h2[id] {
-    scroll-margin-top: 2rem;
+    scroll-margin-top: 6rem;
   }
   :focus-visible {
     @apply rounded-sm outline-3 outline-offset-4 outline-jedi;
@@ -362,6 +365,36 @@
   letter-spacing: -0.01em;
   @media (width >= 48rem) {
     font-size: 2.25rem;
+  }
+}
+
+/* Títulos de sección: amarillos y, al hacer scroll, entran inclinados desde abajo y se alejan al salir por arriba,
+   como el texto de las películas. Solo el título se mueve; el texto que se lee queda quieto.
+   Va atado al scroll (sin JS). Sin soporte (Firefox) o con movimiento reducido el título queda quieto. */
+@keyframes title-crawl {
+  0% {
+    opacity: 0;
+    transform: perspective(40rem) rotateX(45deg) translateY(1.5rem);
+  }
+  25%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(40rem) rotateX(45deg) translateY(-0.5rem) scale(0.9);
+  }
+}
+@utility title-crawl {
+  color: var(--color-crawl);
+  transform-origin: 50% 100%;
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: title-crawl linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
   }
 }
 
