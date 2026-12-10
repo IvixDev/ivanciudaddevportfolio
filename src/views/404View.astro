@@ -6,37 +6,11 @@ import { useTranslations } from "../i18n/utils";
 const lang = Astro.currentLocale;
 const t = useTranslations(lang);
 
-const title = t("error_404.title");
-const description = t("error_404.description");
-const url = t("error_404.url");
-const image = t("error_404.image");
-
-// Páginas de error: sin indexar y sin handles de redes.
-const infoSeo = {
-  title,
-  description,
-  canonical: url,
-  openGraph: {
-    basic: {
-      title,
-      type: "website",
-      image,
-      url,
-    },
-  },
-  twitter: {
-    title,
-    description,
-    image,
-  },
-  extend: {
-    link: [{ rel: "icon", href: "/favicon.svg" }],
-    meta: [{ name: "robots", content: "noindex" }],
-  },
-};
+// Página de error: solo título, descripción y noindex (sin canonical, hreflang ni Open Graph).
+const errorMeta = { title: t("error_404.title"), description: t("error_404.description") };
 ---
 
-<Layout infoSeo={infoSeo}>
+<Layout errorMeta={errorMeta}>
   <section
     class="mx-auto flex w-full max-w-(--container-content) flex-col items-start gap-5 px-4 py-20 tablet:gap-6 tablet:px-8 tablet:py-28 desktop:px-[clamp(16px,4vw,40px)] laptop:py-[clamp(96px,10vw,160px)]"
   >
