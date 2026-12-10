@@ -1,87 +1,90 @@
 ---
 /**
- * Franja bajo el hero, a todo el ancho de la pantalla: una persecución entre dos naves de diseño propio.
- * La blanca huye haciendo eses; la negra la sigue por la misma trayectoria 1 s por detrás y dispara en rojo
- * en los extremos de la S. Los disparos pasan por donde estaba la blanca, nunca por donde está: siempre esquiva.
+ * Franja bajo el hero, a todo el ancho de la pantalla: una persecución en bucle entre dos naves de diseño propio.
+ * Ida: la blanca huye de izquierda a derecha haciendo eses y la negra la persigue disparando en rojo.
+ * Vuelta, un poco después: la negra huye de derecha a izquierda y la blanca la persigue disparando en verde.
+ * La que persigue va 1 s por detrás por la misma trayectoria y dispara dos tiros en cada extremo de la S;
+ * cuando llegan, la otra ya está en el extremo contrario: siempre esquiva.
  *
- * Es una sola pasada de 4.6 s (la blanca cruza en 3.6 s y la negra sale 1 s después). Al durar menos de 5 s
- * no necesita botón de pausa (WCAG 2.2.2). Vuelve a pasar cada vez que la franja entra de nuevo en pantalla.
- * prefers-reduced-motion: un fotograma quieto, con un disparo rojo pasando por encima de la blanca.
- *
- * Tiempos (ver `chase`, `weave` y `shot` en sables.css): una S completa dura 2.4 s. La negra está en el
- * extremo de abajo a los 2.2 s y en el de arriba a los 3.4 s; en ese momento la blanca está en el extremo contrario.
+ * Tiempos (ver `chase-*`, `armed-*`, `weave` y `shot` en sables.css): bucle de 12 s, S de 2 s.
+ * La S de la blanca empieza en 0 s y la de la negra en -1 s; los tiros salen en los extremos de quien persigue
+ * (`armed-*` deja ver solo los de esa nave en su turno).
+ * Sin botón de pausa por decisión de Iván: no cumple WCAG 2.2.2 (movimiento de más de 5 s); ver README.
+ * Se para fuera de pantalla y con prefers-reduced-motion es un fotograma quieto.
  * Tamaños: --ship es el ancho de cada nave y --amp la altura de la S; la franja mide lo justo para los dos.
  */
-const white = "0s";
-const black = "1s";
-const shots = [
-  { top: "calc(var(--ship) / 4 - var(--amp) - 2px)", delay: "3.4s", still: true },
-  { top: "calc(var(--ship) / 4 + var(--amp) - 2px)", delay: "2.2s", still: false },
-];
+const top = "calc(var(--ship) / 4 - var(--amp) - 2px)";
+const bottom = "calc(var(--ship) / 4 + var(--amp) - 2px)";
+const ships = {
+  black: { weave: "-1s", bolt: "var(--color-sith)", shots: [["-1s", top], ["-0.85s", top], ["0s", bottom], ["0.15s", bottom]] },
+  white: { weave: "0s", bolt: "var(--color-bolt-green)", shots: [["0s", top], ["0.15s", top], ["-1s", bottom], ["-0.85s", bottom]] },
+} as const;
+const shotClass =
+  "saber-blade absolute left-[calc(var(--ship)-0.5rem)] h-1 w-[clamp(3rem,10cqw,10rem)] origin-left rounded-full opacity-0 animate-shot motion-reduce:animate-none";
 ---
 
 <div
   data-scene
-  class="@container relative h-[calc(var(--ship)/2+2*var(--amp)+1rem)] w-full [--amp:clamp(1.25rem,2.4vw,2.25rem)] [--ship:clamp(3.5rem,6vw,6rem)]"
+  class="@container relative h-[calc(var(--ship)/2+2*var(--amp)+1rem)] w-full [--amp:clamp(1.25rem,2.4vw,2.25rem)] [--ship:clamp(3.5rem,6vw,6rem)] [&[data-paused]_*]:[animation-play-state:paused]"
 >
   <div
     aria-hidden="true"
     class="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
   >
-    <!-- Nave negra, detrás: ala delta con aletas, morro a la derecha -->
-    <div
-      class="absolute top-[calc(50%-var(--ship)/4)] left-0 w-(--ship) animate-chase motion-reduce:translate-x-[28cqw] motion-reduce:animate-none"
-      style={`animation-delay: ${black}`}
-    >
-      {
-        shots.map((shot) => (
-          <span
-            class:list={[
-              "saber-blade absolute left-[calc(var(--ship)-0.5rem)] h-1 w-[clamp(3rem,10cqw,10rem)] origin-left rounded-full opacity-0 animate-shot motion-reduce:animate-none",
-              shot.still ? "motion-reduce:translate-x-[22cqw] motion-reduce:opacity-100" : "motion-reduce:hidden",
-            ]}
-            style={`--blade: var(--color-sith); top: ${shot.top}; animation-delay: ${shot.delay}`}
-          />
-        ))
-      }
-      <div class="animate-weave motion-reduce:-translate-y-(--amp) motion-reduce:animate-none" style={`animation-delay: ${black}`}>
+    <!-- Nave negra: ala delta con aletas -->
+    <div class="absolute top-[calc(50%-var(--ship)/4)] left-0 w-(--ship) animate-chase-black motion-reduce:translate-x-[28cqw] motion-reduce:animate-none">
+      <div class="animate-armed-black motion-reduce:animate-none">
+        {
+          ships.black.shots.map(([delay, y], i) => (
+            <span
+              class:list={[shotClass, i === 0 ? "motion-reduce:translate-x-[22cqw] motion-reduce:opacity-100" : "motion-reduce:hidden"]}
+              style={`--blade: ${ships.black.bolt}; top: ${y}; animation-delay: ${delay}`}
+            />
+          ))
+        }
+      </div>
+      <div class="animate-weave motion-reduce:-translate-y-(--amp) motion-reduce:animate-none" style={`animation-delay: ${ships.black.weave}`}>
         <svg viewBox="0 0 120 60" class="w-full -scale-x-100" fill="none">
-          <defs>
-            <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
-              <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
-            </filter>
-          </defs>
-          <polygon points="6,30 60,15 104,6 94,30 104,54 60,45" fill="#07080b" stroke="#4a515d" stroke-width="1.5" stroke-linejoin="round"></polygon>
-          <polygon points="22,30 62,20 88,17 82,30 88,43 62,40" fill="#15181e"></polygon>
-          <rect x="26" y="28" width="16" height="4" rx="2" fill="var(--color-sith)"></rect>
-          <circle cx="100" cy="20" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
-          <circle cx="100" cy="40" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
+        <defs>
+        <filter id="glow-red" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
+        <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+        </filter>
+        </defs>
+        <polygon points="6,30 60,15 104,6 94,30 104,54 60,45" fill="#07080b" stroke="#4a515d" stroke-width="1.5" stroke-linejoin="round"></polygon>
+        <polygon points="22,30 62,20 88,17 82,30 88,43 62,40" fill="#15181e"></polygon>
+        <rect x="26" y="28" width="16" height="4" rx="2" fill="var(--color-sith)"></rect>
+        <circle cx="100" cy="20" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
+        <circle cx="100" cy="40" r="4" fill="#ffecec" stroke="var(--color-sith)" stroke-width="2" filter="url(#glow-red)"></circle>
         </svg>
       </div>
     </div>
 
-    <!-- Nave blanca, delante: dardo con las alas hacia atrás, morro a la derecha. No dispara: huye. -->
-    <div
-      class="absolute top-[calc(50%-var(--ship)/4)] left-0 w-(--ship) animate-chase motion-reduce:translate-x-[62cqw] motion-reduce:animate-none"
-      style={`animation-delay: ${white}`}
-    >
-      <div class="animate-weave motion-reduce:translate-y-(--amp) motion-reduce:animate-none" style={`animation-delay: ${white}`}>
+    <!-- Nave blanca: dardo con las alas hacia atrás -->
+    <div class="absolute top-[calc(50%-var(--ship)/4)] left-0 w-(--ship) animate-chase-white motion-reduce:translate-x-[62cqw] motion-reduce:animate-none">
+      <div class="animate-armed-white motion-reduce:hidden">
+        {
+          ships.white.shots.map(([delay, y]) => (
+            <span class={shotClass} style={`--blade: ${ships.white.bolt}; top: ${y}; animation-delay: ${delay}`} />
+          ))
+        }
+      </div>
+      <div class="animate-weave motion-reduce:translate-y-(--amp) motion-reduce:animate-none" style={`animation-delay: ${ships.white.weave}`}>
         <svg viewBox="0 0 120 60" class="w-full" fill="none">
-          <defs>
-            <filter id="glow-green" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
-              <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
-            </filter>
-          </defs>
-          <polygon points="74,23 46,4 36,6 54,24" fill="#e4e8ee"></polygon>
-          <polygon points="74,37 46,56 36,54 54,36" fill="#e4e8ee"></polygon>
-          <polygon points="12,30 30,19 92,24 116,30 92,36 30,41" fill="#f8fafc"></polygon>
-          <polygon points="34,25 82,27 82,33 34,35" fill="#c3cad4"></polygon>
-          <ellipse cx="90" cy="30" rx="9" ry="3.6" fill="#1f242d"></ellipse>
-          <rect x="36" y="4" width="10" height="2" fill="var(--color-bolt-green)"></rect>
-          <rect x="36" y="54" width="10" height="2" fill="var(--color-bolt-green)"></rect>
-          <circle cx="12" cy="30" r="5" fill="#eafff1" stroke="var(--color-bolt-green)" stroke-width="2" filter="url(#glow-green)"></circle>
+        <defs>
+        <filter id="glow-green" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
+        <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+        </filter>
+        </defs>
+        <polygon points="74,23 46,4 36,6 54,24" fill="#e4e8ee"></polygon>
+        <polygon points="74,37 46,56 36,54 54,36" fill="#e4e8ee"></polygon>
+        <polygon points="12,30 30,19 92,24 116,30 92,36 30,41" fill="#f8fafc"></polygon>
+        <polygon points="34,25 82,27 82,33 34,35" fill="#c3cad4"></polygon>
+        <ellipse cx="90" cy="30" rx="9" ry="3.6" fill="#1f242d"></ellipse>
+        <rect x="36" y="4" width="10" height="2" fill="var(--color-bolt-green)"></rect>
+        <rect x="36" y="54" width="10" height="2" fill="var(--color-bolt-green)"></rect>
+        <circle cx="12" cy="30" r="5" fill="#eafff1" stroke="var(--color-bolt-green)" stroke-width="2" filter="url(#glow-green)"></circle>
         </svg>
       </div>
     </div>
@@ -89,18 +92,10 @@ const shots = [
 </div>
 
 <script>
-  // Cada vez que la franja vuelve a entrar en pantalla, las naves pasan otra vez (la primera, al cargar).
+  // Fuera de pantalla la persecución se para: no hace falta gastar GPU ni batería.
   for (const scene of document.querySelectorAll<HTMLElement>("[data-scene]")) {
-    let seen = true;
     new IntersectionObserver(([entry]) => {
-      const visible = entry?.isIntersecting ?? false;
-      if (visible && !seen) {
-        for (const animation of scene.getAnimations({ subtree: true })) {
-          animation.currentTime = 0;
-          animation.play();
-        }
-      }
-      seen = visible;
+      scene.toggleAttribute("data-paused", !(entry?.isIntersecting ?? true));
     }).observe(scene);
   }
 </script>

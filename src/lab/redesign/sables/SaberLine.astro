@@ -4,7 +4,9 @@ import Hilt from "./Hilt.astro";
 /**
  * Un sable de luz con paradas: la empuñadura, la hoja encendida y las estaciones colgando de ella.
  * Vertical por debajo de `lg`; horizontal desde `lg` salvo que `vertical` lo fije.
- * La hoja se enciende una vez al cargar (desactivado con prefers-reduced-motion).
+ * La hoja se enciende la primera vez que entra en pantalla (desactivado con prefers-reduced-motion).
+ * La empuñadura es un botón: al pulsarla la hoja se recoge y, al pulsarla otra vez, vuelve a salir.
+ * El apagado usa la propiedad `scale` (transición) y el encendido inicial `transform` (animación), así no se pisan.
  */
 interface Station {
   name: string;
@@ -27,15 +29,26 @@ const h = (cls: string) => (vertical ? "" : cls);
 ---
 
 <div class="saber-wait relative" data-saber style={`--blade: ${blade}`}>
-  <!-- Empuñadura: vertical en móvil (o siempre si `vertical`), horizontal en escritorio. -->
-  <Hilt color={color} vertical class:list={["absolute top-0 left-0", h("lg:hidden")]} />
-  {!vertical && <Hilt color={color} class="absolute top-0 left-0 hidden lg:block" />}
+  <!-- Empuñadura: vertical en móvil (o siempre si `vertical`), horizontal en escritorio. Pulsarla apaga o enciende la hoja. -->
+  <button
+    type="button"
+    data-saber-toggle
+    aria-pressed="true"
+    class:list={[
+      "absolute top-0 left-0 z-10 h-[98px] w-8 cursor-pointer rounded-sm transition-transform duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-chalk active:scale-[0.97]",
+      h("lg:h-8 lg:w-[98px]"),
+    ]}
+  >
+    <span class="sr-only">Sable encendido: {label}</span>
+    <Hilt color={color} vertical class:list={["absolute top-0 left-0", h("lg:hidden")]} />
+    {!vertical && <Hilt color={color} class="absolute top-0 left-0 hidden lg:block" />}
+  </button>
 
   <span
     aria-hidden="true"
     class:list={[
-      "saber-blade absolute top-[98px] bottom-0 left-[13px] w-1.5 origin-top rounded-b-full animate-ignite [--ignite-y:0] motion-reduce:animate-none",
-      h("lg:top-[13px] lg:right-0 lg:bottom-auto lg:left-[98px] lg:h-1.5 lg:w-auto lg:origin-left lg:rounded-r-full lg:rounded-bl-none lg:[--ignite-x:0] lg:[--ignite-y:1]"),
+      "saber-blade absolute top-[98px] bottom-0 left-[13px] w-1.5 origin-top rounded-b-full animate-ignite transition-[scale] duration-300 ease-(--ease-out-expo) [--ignite-y:0] motion-reduce:animate-none motion-reduce:transition-none [[data-off]_&]:scale-y-0",
+      h("lg:top-[13px] lg:right-0 lg:bottom-auto lg:left-[98px] lg:h-1.5 lg:w-auto lg:origin-left lg:rounded-r-full lg:rounded-bl-none lg:[--ignite-x:0] lg:[--ignite-y:1] lg:[[data-off]_&]:scale-x-0 lg:[[data-off]_&]:scale-y-100"),
     ]}
     style={`animation-delay: ${delayMs}ms`}
   ></span>
@@ -79,5 +92,13 @@ const h = (cls: string) => (vertical ? "" : cls);
     },
     { rootMargin: "0px 0px -20% 0px" },
   );
-  for (const saber of sabers) observer.observe(saber);
+  for (const saber of sabers) {
+    observer.observe(saber);
+    // Pulsar la empuñadura recoge la hoja; pulsarla otra vez la vuelve a sacar.
+    const toggle = saber.querySelector<HTMLButtonElement>("[data-saber-toggle]");
+    toggle?.addEventListener("click", () => {
+      const off = saber.toggleAttribute("data-off");
+      toggle.setAttribute("aria-pressed", String(!off));
+    });
+  }
 </script>

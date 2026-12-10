@@ -148,7 +148,13 @@ Iván chose the lightsaber variant and asked for visible sabers and stars, a per
 
 The eShop Cache Lab description was rewritten so it no longer mentions the employer. The d20 facts are all from `es.json`.
 
-**Hero chase.** A low full-width band right below the home hero (`ShipChase.astro`), so the first screen also shows the top of the next section and reads as "there is more below". Two original ships drawn as SVG, not film ships: the white one (swept-back wings) runs away in an S and does not fire; the black one follows the same path 1 s behind and fires red at the ends of the S, always where the white ship was, so it always dodges. It is a single pass of 4.6 s, replayed each time the band scrolls back into view. Because it lasts under 5 s it needs no pause button (WCAG 2.2.2), as Iván asked. No infinite animations. Ship size and S height scale with the viewport (`--ship`, `--amp`). Only `transform`/`opacity`. Under reduced motion it is a still frame with a red bolt passing above the white ship. On mobile the band sits below the portrait, so the pass plays when it scrolls into view. Screens: `screens/sables-chase-desktop-{1..4}.png`, `screens/sables-chase-mobile-2.png` and `screens/sables-home-desktop-reduced-motion.png`.
+**Hero chase.** A low full-width band right below the home hero (`ShipChase.astro`), so the first screen also shows the top of the next section. Two original ships drawn as SVG (not film ships) in a 12 s loop: first the white one (swept-back wings) runs left to right in an S while the black one chases it firing red; a little later they come back right to left with the roles swapped, the white one chasing and firing green. The chaser follows the same path 1 s behind and fires a double shot at each end of the S (2 s), always where the other ship was, so it always dodges. Ships turn around off screen. Size and S height scale with the viewport (`--ship`, `--amp`). Only `transform`/`opacity`; the loop stops off screen; under reduced motion it is a still frame.
+
+**Accessibility gap, by Iván's decision.** The loop has no pause button. Moving content over 5 s without a pause control fails WCAG 2.2.2 (level A). Reduced-motion users get a still frame, but before this goes to production it needs a pause control or a finite run.
+
+**Saber toggle.** Each saber hilt is a button (`aria-pressed`): pressing it retracts the blade and pressing again ignites it (300 ms on the `scale` property, so it does not fight the first-view `ignite` animation on `transform`). Works with keyboard and shows a focus ring.
+
+Screens: `screens/sables-chase-loop-{1..5}.png` (outbound at 2.1 and 3.1 s, return at 7.1, 8.1 and 9.1 s), `screens/sables-saber-{off,on}.png` and `screens/sables-home-desktop-reduced-motion.png`.
 
 **Logo.** The header and footer use the current IC/E logo (`src/components/ui/Logo.astro`, without `animated`), in `chalk`, turning saber-blue on hover.
 
