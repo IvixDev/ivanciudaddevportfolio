@@ -30,71 +30,75 @@
     }
   }
 
-  /* Franja bajo el hero (ShipChase.astro): persecución en bucle de 10.4 s a todo el ancho, con una copia de cada
-     nave por pasada. Ida (0–5 s): la blanca delante de izquierda a derecha, la negra 1.4 s detrás. Vuelta (5.4–10.4 s):
-     la negra delante de derecha a izquierda, la blanca detrás. Recorridos en cqw (la franja es el contenedor).
+  /* Franja bajo el hero (ShipChase.astro): persecución en bucle de 12 s a todo el ancho, con una copia de cada
+     nave por pasada. El bucle dura justo cinco ciclos de carriles (5 × 2.4 s), así esquivas y tiros caen siempre
+     en el mismo punto de cada pasada y no se desfasan de una vuelta a otra.
+     Ida (0–4.6 s): la blanca delante de izquierda a derecha, la negra 1 s detrás. Vuelta (6–10.6 s): la negra
+     delante de derecha a izquierda, la blanca detrás. Recorridos en cqw (la franja es el contenedor).
      Vuelo en tramos: recto 0.84 s, esquiva rápida de 0.36 s al otro carril, recto, esquiva de vuelta (2.4 s).
      La de detrás cambia de carril 0.3 s más tarde: primero esquiva la de delante y luego la sigue la de detrás. */
-  --animate-pass-a-lead: pass-a-lead 10.4s linear infinite;
-  --animate-pass-a-chase: pass-a-chase 10.4s linear infinite;
-  --animate-pass-b-lead: pass-b-lead 10.4s linear infinite;
-  --animate-pass-b-chase: pass-b-chase 10.4s linear infinite;
-  --animate-armed-a: armed-a 10.4s step-end infinite;
-  --animate-armed-b: armed-b 10.4s step-end infinite;
+  --animate-pass-a-lead: pass-a-lead 12s linear infinite;
+  --animate-pass-a-chase: pass-a-chase 12s linear infinite;
+  --animate-pass-b-lead: pass-b-lead 12s linear infinite;
+  --animate-pass-b-chase: pass-b-chase 12s linear infinite;
+  --animate-armed-a: armed-a 12s step-end infinite;
+  --animate-armed-b: armed-b 12s step-end infinite;
   --animate-weave: weave 2.4s infinite;
   --animate-bank: bank 2.4s infinite;
   --animate-shot: shot 2.4s linear infinite;
 
-  /* Ida, de izquierda a derecha: delante de 0 a 3.6 s, detrás de 1.4 a 5 s. Fuera de escena el resto del bucle. */
+  /* Ida, de izquierda a derecha: delante de 0 a 3.6 s, detrás de 1 a 4.6 s. Fuera de escena el resto del bucle. */
   @keyframes pass-a-lead {
     0% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw));
     }
-    34.62%,
+    30%,
     100% {
       transform: translateX(104cqw);
     }
   }
   @keyframes pass-a-chase {
     0%,
-    13.46% {
+    8.33% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw));
     }
-    48.08%,
+    38.33%,
     100% {
       transform: translateX(104cqw);
     }
   }
-  /* Vuelta, de derecha a izquierda y mirando a la izquierda: delante de 5.4 a 9 s, detrás de 6.8 a 10.4 s. */
+  /* Vuelta, de derecha a izquierda y mirando a la izquierda: delante de 6 a 9.6 s, detrás de 7 a 10.6 s. */
   @keyframes pass-b-lead {
     0%,
-    51.92% {
+    50% {
       transform: translateX(104cqw) scaleX(-1);
     }
-    86.54%,
+    80%,
     100% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(-1);
     }
   }
   @keyframes pass-b-chase {
     0%,
-    65.38% {
+    58.33% {
       transform: translateX(104cqw) scaleX(-1);
     }
+    88.33%,
     100% {
       transform: translateX(calc(-1 * var(--ship) - 4cqw)) scaleX(-1);
     }
   }
   /* Los tiros solo se ven con la que persigue ya en pantalla: se activan justo antes de su primer tiro
-     (1.92 s en la ida, 7.92 s en la vuelta), así ninguno aparece a medio camino. */
+     (1.92 s en la ida, 7.92 s en la vuelta) y se apagan cuando el último ya ha salido por el borde. Así ninguno
+     aparece a medio camino. */
   @keyframes armed-a {
     0% {
       opacity: 0;
     }
-    17.79% {
+    15.42% {
       opacity: 1;
     }
-    50.96% {
+    45% {
       opacity: 0;
     }
   }
@@ -102,8 +106,11 @@
     0% {
       opacity: 0;
     }
-    75% {
+    65.42% {
       opacity: 1;
+    }
+    90% {
+      opacity: 0;
     }
   }
   /* Carril de arriba, esquiva hacia abajo, carril de abajo, esquiva hacia arriba. */
@@ -156,6 +163,120 @@
     100% {
       opacity: 0;
       transform: translateX(110cqw) scaleX(1);
+    }
+  }
+
+  /* Antena de la estación (StationDish.astro): carga energía 1.8 s (el brillo del receptor crece a golpes y tres
+     anillos se cierran sobre él) y dispara; el rayo aguanta y se apaga. Empieza 0.5 s después de cargar la página
+     y se repite al pulsar la antena o la foto. */
+  --animate-charge: charge 3s 0.5s linear both;
+  --animate-gather: gather 3s 0.5s both;
+  --animate-fire: fire 3s 0.5s both;
+  @keyframes charge {
+    0% {
+      opacity: 0;
+      transform: scale(0.2);
+    }
+    12% {
+      opacity: 0.6;
+      transform: scale(0.6);
+    }
+    18% {
+      opacity: 0.35;
+      transform: scale(0.5);
+    }
+    30% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    36% {
+      opacity: 0.5;
+      transform: scale(0.85);
+    }
+    48% {
+      opacity: 1;
+      transform: scale(1.5);
+    }
+    52% {
+      opacity: 0.7;
+      transform: scale(1.3);
+    }
+    58% {
+      opacity: 1;
+      transform: scale(1.9);
+    }
+    61% {
+      opacity: 1;
+      transform: scale(2.8);
+    }
+    75% {
+      opacity: 0.7;
+      transform: scale(1.2);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.2);
+    }
+  }
+  /* Anillos de energía que se cierran sobre el receptor: tres, cada vez más rápidos. */
+  @keyframes gather {
+    0% {
+      opacity: 0;
+      transform: scale(3.2);
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+    }
+    4% {
+      opacity: 0.9;
+    }
+    22% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    23% {
+      opacity: 0;
+      transform: scale(3.2);
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+    }
+    27% {
+      opacity: 1;
+    }
+    42% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    43% {
+      opacity: 0;
+      transform: scale(3.2);
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+    }
+    46% {
+      opacity: 1;
+    }
+    58%,
+    100% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+  @keyframes fire {
+    0%,
+    60% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    61% {
+      opacity: 1;
+      transform: scaleX(0.05);
+      animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    70%,
+    86% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(1);
     }
   }
 }
