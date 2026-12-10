@@ -1,0 +1,50 @@
+/* Dirección C · "Lámina": una hoja de plano técnico con cajetín y tabla de revisiones. Solo para /lab/redesign/c. */
+@import "tailwindcss";
+
+@theme {
+  --color-sheet: #ecede8;
+  --color-graphite: #1f2226;
+  --color-lead: #50555c;
+  --color-hairline: #a7abb0;
+  --color-pencil: #b8321f;
+
+  --font-plex: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-sheet font-plex text-graphite antialiased;
+  }
+  ::selection {
+    @apply bg-graphite text-sheet;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-pencil;
+  }
+}
+
+/* Cuadrícula de papel milimetrado: 8px fina, 40px marcada. Es el soporte, no decoración. */
+@utility drafting-grid {
+  background-image:
+    linear-gradient(to right, rgb(31 34 38 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(31 34 38 / 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgb(31 34 38 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(31 34 38 / 0.03) 1px, transparent 1px);
+  background-size:
+    40px 40px,
+    40px 40px,
+    8px 8px,
+    8px 8px;
+}

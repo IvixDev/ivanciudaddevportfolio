@@ -1,0 +1,114 @@
+# Redesign directions: three prototypes to compare
+
+Exploration only, branch `claude/redesign-options-86913f`. Nothing in production changed: no existing component, layout, `global.css`, `DESIGN.md` or locale file was touched. The prototypes live in their own sandbox:
+
+| Path | What |
+|---|---|
+| `src/pages/lab/redesign/index.astro` | Index linking the three directions |
+| `src/pages/lab/redesign/{a,b,c}.astro` | One page per direction |
+| `src/lab/redesign/LabDoc.astro` | Bare HTML shell (noindex, no `Layout.astro`, no `global.css`) |
+| `src/lab/redesign/{a,b,c}.css` | Each direction's own Tailwind theme |
+| `src/lab/redesign/{a,b,c}/*.astro` | Each direction's small components |
+| `src/lab/redesign/links.ts` | Real PR #20, LinkedIn and GitHub URLs |
+| `redesign/screens/` | Screenshots (full page and first viewport, 1440 and 390 px) |
+
+## How to view
+
+```powershell
+fnm exec --using=24 pnpm.cmd astro dev --port 4417
+```
+
+Then open `http://localhost:4417/lab/redesign` (index), or `/lab/redesign/a`, `/b`, `/c`.
+
+All copy comes from `src/i18n/locales/es.json`, `src/content/projects.ts` and the git history. The few connecting sentences I wrote are listed under each direction as draft copy. Spanish only.
+
+## Starting point
+
+The audit (`audit/REPORT.md`) found a solid craft floor wearing the "AI dev portfolio" template: gradient headline word, numbered mono eyebrows, a spinning conic ring, a fake terminal, a tech marquee, a violet lift glow and the same entrance on every block. The content is what nobody else can copy: the real agent session (PR #20), the 11-brand Orange platform, and the personal photos. The audit also flagged *positioning without proof* (H1/H2): the AI claim has no production bridge and the session can't be verified.
+
+None of the three directions uses gradient text, eyebrows or kickers, section numbers, glows, a fake terminal window, a marquee or an infinite loop. Each one links the agent session to the real PR, shows the email as text (audit H7), offers the CV from the home page (H28) and gives the personal photos real space with captions on mobile (H22). Each one rejects the template in its own way:
+
+- **A** swaps the dark-tech look for print and a reading voice.
+- **B** keeps a dark ground but makes the platform work itself the main graphic.
+- **C** makes the page a document whose metadata is the proof.
+
+Impeccable's launcher could not download its engine (same curl error as in the audit), so `concept-seed` did not run. The directions come from the new-work-world derivation done by hand: the audience is Spanish tech recruiters and leads; the candidate worlds were broadsheet supplement, transit line map, technical drawing sheet, LEGO instruction booklet, D&D character sheet, Swiss poster and photo zine; the three picked cover three different material families.
+
+---
+
+## A · Suplemento
+
+![A desktop](screens/a-desktop-fold.png)
+
+**Concept.** The home page is a Sunday-supplement feature about Iván. A serif headline with *agentes de IA* in italic (the emphasis comes from the type, not a gradient), a standfirst, a byline with the visible email and the CV, and the Kyoto photo as the lead photograph with a real caption. The agent session is a *despiece*, the boxed sidebar a magazine uses for "how it was made": the prompt as a large pull-quote, the three steps as a ruled row, and "PR #20 fusionado" linking to GitHub. Career reads as a long-form piece headed by the platform ("La plataforma que genera las eShops de 11 marcas"), with one drop cap on the Orange role. The back page is the About CTA ("¿Hablamos de código… o de rol?"), the email set large, and the dice and LEGO photos.
+
+**Palette and type.** Warm paper `#F3EEE4`, ink `#1C1915`, soft ink `#574F46`, rules `#CBC1B0`, one accent: tile red `#A8361B` (underlines, drop cap, selection). Newsreader (optical-size serif) for the voice, Public Sans for bylines, dates and controls. No monospace anywhere. Light theme: recruiters reading during the working day.
+
+**Proof.** The session is told as a story with its PR link; the platform heads the career; the Kyoto photo shows his face and a life in the first viewport.
+
+**Risks.**
+- It is the furthest from "developer" in tone. Some tech leads may read "writer" before "engineer"; the platform headline has to carry that.
+- Editorial serif portfolios are becoming a trend of their own. It needs a real editorial grid and real editing to avoid being a costume.
+- On mobile the Kyoto photo falls below the fold, after the name (good for the H21 finding, but the face arrives later).
+- Draft copy to review: "Así se reescribió esta web", the paragraph about the agent, "La orden, en claude:", the Kyoto caption extension and the career headline.
+
+Screens: `screens/a-desktop.png`, `screens/a-desktop-fold.png`, `screens/a-mobile.png`, `screens/a-mobile-fold.png`
+
+---
+
+## B · Línea
+
+![B desktop](screens/b-desktop-fold.png)
+
+**Concept.** A metro map at night. The positioning line *"del navegador al clúster"* becomes the main graphic: **L1 · Plataforma eShop · 11 marcas** draws the path of a request through the stations he works on (Navegador → Istio → Nginx with the Helm proxy generator → Next.js SSR→PPR), with a band noting that they run on Kubernetes on Google Cloud. **L2 · Esta web, con un agente de IA** is the real session as a second line, and its terminus is a working link to PR #20. Career is a vertical line from the 2022 internship to Orange today, and the personal photos are the *Salidas* (exits). The colour of a line carries meaning (L1 = production platform, L2 = agentic work), and the line badges are real labels, not decorative numbering.
+
+**Palette and type.** Near-black warm ground `#131313` (not navy), chalk `#F4F1EA`, dim `#B5B0A6`, line yellow `#F5C400` and line red `#FF5C70`. Archivo with the width axis (condensed 72% for display, normal for body), in the spirit of signage. Primary action: a solid yellow email button.
+
+**Proof.** The strongest of the three. It turns the 11-brand platform from a sentence into a diagram a tech lead can check, and puts the AI work on the same map as the production work (PRODUCT principle 2: AI claims backed by production).
+
+**Risks.**
+- **Factual check needed:** I ordered the stations as Navegador → Istio → Nginx → Next.js from the career text. Iván must confirm the real order of the hops and whether anything (CDN, ingress, microfrontends) is missing. The diagram is only worth showing if it is exact.
+- The metro metaphor can turn into a gimmick if it spreads to every page. It should stay on the home page and career, and leave the rest plain.
+- Dark again: less of a break from the current look than A or C, even though it drops the navy and the neon.
+- Draft copy to review: line titles and notes, "Trabajo en todo el recorrido", "El final de línea es el PR", "Salidas".
+
+Screens: `screens/b-desktop.png`, `screens/b-desktop-fold.png`, `screens/b-mobile.png`, `screens/b-mobile-fold.png`
+
+---
+
+## C · Lámina
+
+![C desktop](screens/c-desktop-fold.png)
+
+**Concept.** The site is a sheet of technical drawing, the kind a Telematics Engineer signs: a 1.5px frame around the page, real drafting-grid paper, and in the corner the two blocks every drawing carries. The **cajetín** (title block) holds author, title, degree and contact (email as text, LinkedIn, GitHub, CV). The **revision table** lists real PRs from this repository's history (#21, #20, #17, #16, #12) with dates. Revision #20 is the agent's: written in red pencil, with the prompt and its steps, and linked to GitHub. Projects are figures ("Fig. 2 · eShop Cache Lab"), each with a caption and a spec line; the featured lab takes the full width. The personal photos continue the figure numbering.
+
+**Palette and type.** Cool drafting paper `#ECEDE8`, graphite `#1F2226`, lead `#50555C`, hairline `#A7ABB0`, one accent: red pencil `#B8321F`, used only for the agent's revision and focus. IBM Plex Sans for text; IBM Plex Mono only for real data (PR numbers, dates, the email, tech lists), never as a costume.
+
+**Proof.** The most verifiable: every revision row is a clickable PR, so "I build with agents" becomes a changelog anyone can audit. Quiet, credible, engineer-coded without any terminal.
+
+**Risks.**
+- The quietest of the three: it may read as *dry* to a recruiter skimming for 30 seconds, and the personality depends on the photos further down.
+- The revision table must be kept up to date, or it ages fast. It could be generated from the GitHub API or git at build time.
+- The featured eShop Cache Lab screenshot is still the generic "Welcome to Product Store" image (audit H17). This direction makes that weakness more visible.
+- On mobile the cajetín sits below the hero, so the email appears after the first screen.
+- Draft copy to review: the revision descriptions (translated from commit titles), "Revisiones de esta web", the "Fig." captions.
+
+Screens: `screens/c-desktop.png`, `screens/c-desktop-fold.png`, `screens/c-mobile.png`, `screens/c-mobile-fold.png`
+
+---
+
+## Recommendation
+
+**B · Línea** as the direction, taking two disciplines from the others: C's revision table as the proof module on Career (each agentic change is a real PR), and A's reading discipline (measured paragraphs, email as visible text, real captions on every photo).
+
+B is the only one where the specific claim (*del navegador al clúster, 11 marcas, con agentes*) becomes the design itself rather than a caption on it. It answers the audit's central "positioning without proof" finding. It's also the most unlike any other portfolio. The precondition is that Iván confirms the request path is exact.
+
+If he prefers a clean break from dark, or a calmer register, **C** is the safest strong option, and **A** is the most personal.
+
+## Not done / caveats
+
+- ES only, home page plus one more section per direction (A: career; B: map and career; C: projects). No `/en`, no inner pages.
+- Fonts load from Google Fonts in the prototypes. A real build should self-host them with Fontsource, as the current site does.
+- The `lab` routes are built by `astro build` and would land in the sitemap if this branch were merged. They are noindex, but this is not a branch to merge as is.
+- Motion was deliberately left out: none of the prototypes animate. The "one authored moment" would be decided after the direction is chosen. For B the natural one is drawing the L1 line once on load.
+- `pnpm lint`, `astro check` and `pnpm test` pass.

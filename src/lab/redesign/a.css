@@ -1,0 +1,38 @@
+/* Dirección A · "Suplemento": un reportaje de suplemento dominical. Solo para /lab/redesign/a. */
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3eee4;
+  --color-paper-deep: #e9e2d4;
+  --color-ink: #1c1915;
+  --color-ink-soft: #574f46;
+  --color-rule: #cbc1b0;
+  --color-teja: #a8361b;
+
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-paper font-serif text-ink antialiased;
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    @apply bg-teja text-paper;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    @apply rounded-[2px] outline-2 outline-offset-4 outline-teja;
+  }
+}

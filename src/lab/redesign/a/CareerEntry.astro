@@ -1,0 +1,28 @@
+---
+interface Props {
+  date: string;
+  company: string;
+  title: string;
+  description: string;
+  lead?: boolean;
+}
+
+const { date, company, title, description, lead = false } = Astro.props;
+---
+
+<li class="grid gap-3 border-t border-rule py-8 md:grid-cols-12 md:gap-8">
+  <p class="font-sans text-sm text-ink-soft tabular-nums md:col-span-3">{date}</p>
+  <div class="md:col-span-9">
+    <h3 class:list={["font-serif leading-tight", lead ? "text-3xl md:text-4xl" : "text-2xl"]}>
+      {title}, <span class="italic">{company}</span>
+    </h3>
+    <p
+      class:list={[
+        "mt-3 max-w-[68ch] text-lg leading-relaxed",
+        lead && "first-letter:float-left first-letter:mt-1 first-letter:mr-2 first-letter:font-serif first-letter:text-[4.4rem] first-letter:leading-[0.8] first-letter:text-teja",
+      ]}
+    >
+      {description}
+    </p>
+  </div>
+</li>

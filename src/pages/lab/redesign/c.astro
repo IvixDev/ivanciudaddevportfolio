@@ -1,0 +1,104 @@
+---
+import { Image } from "astro:assets";
+import LabDoc from "../../../lab/redesign/LabDoc.astro";
+import TitleBlock from "../../../lab/redesign/c/TitleBlock.astro";
+import RevisionTable from "../../../lab/redesign/c/RevisionTable.astro";
+import ProjectView from "../../../lab/redesign/c/ProjectView.astro";
+import { getMessages } from "../../../i18n/utils";
+import { getLocalizedProjects } from "../../../content/projects";
+import portraitImg from "../../../assets/ivan-ciudad-hero.webp";
+import japanImg from "../../../assets/ivan-japon.webp";
+import diceImg from "../../../assets/juegos-de-mesa-dados.webp";
+import legoImg from "../../../assets/legos.webp";
+import "../../../lab/redesign/c.css";
+
+const m = getMessages("es");
+const { home, about, header, nav, common } = m;
+const projects = getLocalizedProjects("es");
+const fonts =
+  "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap";
+
+const details = [
+  { img: japanImg, alt: about.japan_alt, caption: home.about_photos.japan_caption },
+  { img: diceImg, alt: about.dice_alt, caption: home.about_photos.dice_caption },
+  { img: legoImg, alt: about.lego_alt, caption: home.about_photos.lego_caption },
+];
+---
+
+<LabDoc title="C · Lámina — Iván Ciudad Espinar" fontsHref={fonts} bodyClass="drafting-grid">
+  <div class="mx-auto max-w-[1360px] p-3 md:p-6">
+    <!-- La hoja: un marco de 1.5px que contiene todo, como el recuadro de un plano. -->
+    <div class="border-[1.5px] border-graphite">
+      <header class="flex flex-wrap items-center justify-between gap-x-6 border-b-[1.5px] border-graphite px-4 md:px-8">
+        <a href="/lab/redesign/c" class="inline-flex min-h-12 items-center font-semibold">Iván Ciudad Espinar</a>
+        <nav aria-label={m.a11y.main_nav}>
+          <ul class="flex flex-wrap gap-x-5 text-sm">
+            <li><a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={nav.projects_url}>{header.projects}</a></li>
+            <li><a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={nav.career_url}>{header.career}</a></li>
+            <li><a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={nav.about_url}>{header.about}</a></li>
+            <li><a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/en" lang="en">EN</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section class="grid gap-10 px-4 py-10 md:px-8 md:py-14 lg:grid-cols-12 lg:gap-8">
+          <div class="lg:col-span-7">
+            <h1 class="max-w-[16ch] text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.025em]">
+              {home.hero_title_before}{home.hero_title_highlight}{home.hero_title_after}
+            </h1>
+            <p class="mt-6 max-w-[60ch] text-lg leading-relaxed text-lead">{home.hero_subtitle}</p>
+
+            <figure class="mt-10 grid max-w-xl grid-cols-[auto_1fr] items-end gap-4">
+              <Image src={portraitImg} alt={home.portrait_alt} widths={[176, 352]} sizes="176px" loading="eager" fetchpriority="high" class="size-36 border-[1.5px] border-graphite object-cover md:size-44" />
+              <figcaption class="border-t border-graphite pt-2 text-xs text-lead">Fig. 1 · Retrato del autor</figcaption>
+            </figure>
+          </div>
+
+          <!-- Esquina de la lámina: revisiones encima del cajetín, como en un plano real. -->
+          <div class="flex flex-col justify-end gap-4 lg:col-span-5">
+            <RevisionTable />
+            <TitleBlock />
+          </div>
+        </section>
+
+        <section aria-labelledby="views-title" class="border-t-[1.5px] border-graphite px-4 py-10 md:px-8 md:py-14">
+          <div class="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 id="views-title" class="text-3xl font-semibold md:text-4xl">{home.projects_title}</h2>
+            <a class="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-pencil" href={nav.projects_url}>{common.view_all_projects}</a>
+          </div>
+          <div class="mt-8 grid gap-10 lg:grid-cols-3">
+            {projects.map((project, index) => (
+              <ProjectView
+                figure={`Fig. ${index + 2}`}
+                title={project.title}
+                description={project.description}
+                tags={project.tags}
+                image={project.image}
+                alt={project.img_alt}
+                href={project.href}
+                cta={common[project.ctaKey]}
+                lead={project.featured}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="detail-title" class="border-t-[1.5px] border-graphite px-4 py-10 md:px-8 md:py-14">
+          <h2 id="detail-title" class="text-3xl font-semibold md:text-4xl">{home.about_title}</h2>
+          <p class="mt-3 max-w-[60ch] text-lg leading-relaxed text-lead">{home.about_text}</p>
+          <ul class="mt-8 grid gap-6 sm:grid-cols-3">
+            {details.map((detail, index) => (
+              <li>
+                <figure class="border-[1.5px] border-graphite bg-sheet p-2">
+                  <Image src={detail.img} alt={detail.alt} widths={[360, 640]} sizes="(min-width: 640px) 30vw, 100vw" class="aspect-square w-full object-cover" />
+                  <figcaption class="mt-2 text-xs text-lead">Fig. {projects.length + 2 + index} · {detail.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+</LabDoc>

@@ -1,0 +1,26 @@
+---
+import { getMessages } from "../../../i18n/utils";
+
+const m = getMessages("es");
+const email = m.common.email_address;
+const nav = [
+  { label: m.header.projects, href: m.nav.projects_url },
+  { label: m.header.career, href: m.nav.career_url },
+  { label: m.header.about, href: m.nav.about_url },
+];
+---
+
+<header class="border-b-[3px] border-double border-ink">
+  <div class="mx-auto flex max-w-[1280px] flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-5 py-4 md:px-10">
+    <a href="/lab/redesign/a" class="font-serif text-xl italic">Iván Ciudad Espinar</a>
+    <nav aria-label={m.a11y.main_nav} class="order-3 w-full md:order-none md:w-auto">
+      <ul class="flex gap-6 font-sans text-sm">
+        {nav.map((item) => (
+          <li><a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={item.href}>{item.label}</a></li>
+        ))}
+        <li><a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/en" lang="en">EN</a></li>
+      </ul>
+    </nav>
+    <a class="hidden font-sans text-sm underline decoration-teja underline-offset-4 md:inline" href={`mailto:${email}`}>{email}</a>
+  </div>
+</header>

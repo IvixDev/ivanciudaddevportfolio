@@ -1,0 +1,105 @@
+---
+import { Image } from "astro:assets";
+import LabDoc from "../../../lab/redesign/LabDoc.astro";
+import Masthead from "../../../lab/redesign/a/Masthead.astro";
+import SessionDispatch from "../../../lab/redesign/a/SessionDispatch.astro";
+import CareerEntry from "../../../lab/redesign/a/CareerEntry.astro";
+import { getMessages } from "../../../i18n/utils";
+import { githubUrl, linkedinUrl } from "../../../lab/redesign/links";
+import japanImg from "../../../assets/ivan-japon.webp";
+import diceImg from "../../../assets/juegos-de-mesa-dados.webp";
+import legoImg from "../../../assets/legos.webp";
+import "../../../lab/redesign/a.css";
+
+const m = getMessages("es");
+const { home, career, about, common } = m;
+const email = common.email_address;
+const fonts =
+  "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Public+Sans:wght@400..700&display=swap";
+---
+
+<LabDoc title="A · Suplemento — Iván Ciudad Espinar" fontsHref={fonts}>
+  <Masthead />
+
+  <main>
+    <!-- Apertura del reportaje: titular, entradilla, firma y foto con pie. -->
+    <section class="mx-auto grid max-w-[1280px] gap-10 px-5 pt-10 pb-16 md:grid-cols-12 md:px-10 md:pt-16 md:pb-24">
+      <div class="md:col-span-7 md:pt-6">
+        <h1 class="font-serif text-[clamp(2.75rem,6vw,5.75rem)] leading-[0.98] font-normal tracking-[-0.02em]">
+          {home.hero_title_before}<em>{home.hero_title_highlight}</em>{home.hero_title_after}
+        </h1>
+        <p class="mt-8 max-w-[34ch] font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-snug text-ink-soft">
+          {home.hero_subtitle}
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ink pt-4 font-sans text-sm">
+          <p class="font-semibold">{home.eyebrow}</p>
+          <a class="inline-flex min-h-11 items-center underline decoration-teja underline-offset-4" href={`mailto:${email}`}>{email}</a>
+          <a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={career.cv_url}>{common.download_cv_pdf}</a>
+        </div>
+      </div>
+
+      <figure class="md:col-span-5">
+        <Image src={japanImg} alt={about.japan_alt} widths={[480, 720, 1000]} sizes="(min-width: 768px) 40vw, 100vw" loading="eager" fetchpriority="high" class="aspect-[4/5] w-full object-cover" />
+        <figcaption class="mt-3 border-t border-rule pt-2 font-sans text-sm text-ink-soft">{about.japan_caption}. Fuera del editor también viajo, juego al rol y monto LEGO.</figcaption>
+      </figure>
+    </section>
+
+    <SessionDispatch />
+
+    <!-- Trayectoria como pieza larga: la producción respalda la IA. -->
+    <section aria-labelledby="career-title" class="mx-auto max-w-[1280px] px-5 py-16 md:px-10 md:py-24">
+      <div class="grid gap-6 md:grid-cols-12 md:gap-8">
+        <h2 id="career-title" class="font-serif text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.02] md:col-span-7">
+          La plataforma que genera las eShops de 11 marcas
+        </h2>
+        <p class="font-serif text-xl leading-snug text-ink-soft md:col-span-5 md:pt-3">{career.experience_intro}</p>
+      </div>
+
+      <ol class="mt-12">
+        {career.experiences.map((exp, index) => (
+          <CareerEntry date={exp.date} company={exp.company} title={exp.title} description={exp.description} lead={index === 0} />
+        ))}
+      </ol>
+
+      <div class="mt-4 grid gap-8 border-t-[3px] border-double border-ink pt-8 md:grid-cols-12">
+        <h3 class="font-serif text-2xl md:col-span-3">{career.education_title}</h3>
+        <ul class="grid gap-6 sm:grid-cols-2 md:col-span-9">
+          {career.educations.map((edu) => (
+            <li>
+              <p class="font-sans text-sm text-ink-soft tabular-nums">{edu.date} · {edu.institution}</p>
+              <p class="mt-1 font-serif text-xl">{edu.title}</p>
+              <p class="mt-1 text-lg leading-snug text-ink-soft">{edu.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contraportada: la persona y el contacto, con el email a la vista. -->
+    <section aria-labelledby="contact-title" class="border-t border-ink">
+      <div class="mx-auto grid max-w-[1280px] gap-10 px-5 py-16 md:grid-cols-12 md:px-10 md:py-24">
+        <div class="md:col-span-6">
+          <h2 id="contact-title" class="font-serif text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.02]">{about.cta_title_before}{about.cta_title_highlight}{about.cta_title_after}</h2>
+          <p class="mt-4 font-serif text-xl text-ink-soft">{about.cta_text}</p>
+          <p class="mt-8 font-serif text-2xl md:text-3xl">
+            <a class="break-all underline decoration-teja decoration-2 underline-offset-[6px] hover:text-teja" href={`mailto:${email}`}>{email}</a>
+          </p>
+          <ul class="mt-6 flex gap-6 font-sans text-sm">
+            <li><a class="inline-flex min-h-11 items-center underline underline-offset-4" href={linkedinUrl}>LinkedIn</a></li>
+            <li><a class="inline-flex min-h-11 items-center underline underline-offset-4" href={githubUrl}>GitHub</a></li>
+          </ul>
+        </div>
+        <div class="grid grid-cols-2 gap-4 md:col-span-6">
+          <figure>
+            <Image src={diceImg} alt={about.dice_alt} widths={[320, 560]} sizes="(min-width: 768px) 22vw, 45vw" class="aspect-[3/4] w-full object-cover" />
+            <figcaption class="mt-2 font-sans text-sm text-ink-soft">{home.about_photos.dice_caption}</figcaption>
+          </figure>
+          <figure class="mt-12">
+            <Image src={legoImg} alt={about.lego_alt} widths={[320, 560]} sizes="(min-width: 768px) 22vw, 45vw" class="aspect-[3/4] w-full object-cover" />
+            <figcaption class="mt-2 font-sans text-sm text-ink-soft">{home.about_photos.lego_caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+</LabDoc>

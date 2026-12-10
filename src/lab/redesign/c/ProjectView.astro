@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+/** Una "vista" de la lámina: captura con su leyenda y su ficha. */
+interface Props {
+  figure: string;
+  title: string;
+  description: string;
+  tags: string[];
+  image: ImageMetadata;
+  alt: string;
+  href: string;
+  cta: string;
+  lead?: boolean;
+}
+
+const { figure, title, description, tags, image, alt, href, cta, lead = false } = Astro.props;
+---
+
+<article class:list={["flex flex-col", lead && "lg:col-span-3 lg:grid lg:grid-cols-2 lg:gap-8"]}>
+  <figure class="border-[1.5px] border-graphite bg-sheet p-2">
+    <Image src={image} alt={alt} widths={lead ? [560, 900] : [400, 640]} sizes={lead ? "(min-width: 1024px) 45vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"} class="aspect-[16/10] w-full object-cover object-top" />
+    <figcaption class="mt-2 text-xs text-lead">{figure} · {title}</figcaption>
+  </figure>
+  <div class:list={["mt-4", lead && "lg:mt-0"]}>
+    <h3 class:list={["font-semibold", lead ? "text-3xl" : "text-xl"]}>{title}</h3>
+    <p class:list={["mt-2 leading-relaxed text-lead", lead ? "text-lg" : "text-[15px]"]}>{description}</p>
+    <p class="mt-3 font-data text-[13px] leading-relaxed" translate="no">{tags.join(" · ")}</p>
+    <a class="mt-3 inline-flex min-h-11 items-center font-medium underline underline-offset-4 hover:text-pencil" href={href}>{cta}</a>
+  </div>
+</article>

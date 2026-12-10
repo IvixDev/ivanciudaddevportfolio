@@ -1,0 +1,36 @@
+---
+import { getMessages } from "../../../i18n/utils";
+import { agentPrUrl } from "../links";
+
+const { terminal } = getMessages("es").home;
+---
+
+<!-- Despiece: la sesión real del agente (PR #20) contada como un recuadro del reportaje. -->
+<aside aria-labelledby="dispatch-title" class="border-y border-ink bg-paper-deep">
+  <div class="mx-auto grid max-w-[1280px] gap-8 px-5 py-12 md:grid-cols-12 md:px-10 md:py-16">
+    <div class="md:col-span-4">
+      <h2 id="dispatch-title" class="font-serif text-3xl leading-tight md:text-4xl">Así se reescribió esta web</h2>
+      <p class="mt-4 font-sans text-[15px] leading-relaxed text-ink-soft">
+        El cambio de perfil a AI Software Developer no lo tecleé yo: se lo pedí a un agente de IA sobre el código de este mismo sitio y revisé lo que hizo.
+      </p>
+    </div>
+
+    <div class="md:col-span-8 md:border-l md:border-rule md:pl-10">
+      <p class="font-sans text-sm text-ink-soft">La orden, en <code class="font-sans font-semibold text-ink">{terminal.command}</code>:</p>
+      <blockquote class="mt-2 font-serif text-4xl leading-[1.1] italic md:text-6xl">«{terminal.prompt}»</blockquote>
+
+      <ol class="mt-8 grid gap-x-8 gap-y-4 font-sans text-[15px] sm:grid-cols-3">
+        {terminal.steps.map((step) => (
+          <li class="border-t border-ink pt-3">{step}</li>
+        ))}
+      </ol>
+
+      <p class="mt-8 font-serif text-2xl">
+        Resultado:
+        <a href={agentPrUrl} class="underline decoration-teja decoration-2 underline-offset-[6px] hover:text-teja">
+          {terminal.result}<span class="sr-only"> (GitHub, se abre en una pestaña nueva)</span>
+        </a>
+      </p>
+    </div>
+  </div>
+</aside>

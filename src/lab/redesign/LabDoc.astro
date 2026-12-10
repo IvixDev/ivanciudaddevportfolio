@@ -1,0 +1,31 @@
+---
+/**
+ * Documento HTML mínimo para los prototipos de rediseño (`/lab/redesign/*`).
+ * No usa `Layout.astro` ni `global.css`: cada dirección trae su propia hoja.
+ * Prototipo de exploración: noindex y fuentes desde Google Fonts (en producción se autoalojarían).
+ */
+interface Props {
+  title: string;
+  fontsHref: string;
+  bodyClass?: string;
+}
+
+const { title, fontsHref, bodyClass } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontsHref} />
+    <title>{title}</title>
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

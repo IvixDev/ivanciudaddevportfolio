@@ -1,0 +1,38 @@
+---
+import { getMessages } from "../../../i18n/utils";
+import { githubUrl, linkedinUrl } from "../links";
+
+/** Cajetín: la identidad y el contacto, como en la esquina de un plano. */
+const m = getMessages("es");
+const email = m.common.email_address;
+const uv = m.career.educations.find((edu) => edu.id === "uv");
+---
+
+<table class="w-full border-collapse border-[1.5px] border-graphite bg-sheet text-left text-sm">
+  <caption class="sr-only">Datos de contacto y titulación</caption>
+  <tbody>
+    <tr>
+      <th scope="row" class="w-28 border border-graphite px-3 py-2 align-top text-xs font-medium text-lead">Autor</th>
+      <td class="border border-graphite px-3 py-2 text-lg font-semibold">Iván Ciudad Espinar</td>
+    </tr>
+    <tr>
+      <th scope="row" class="border border-graphite px-3 py-2 align-top text-xs font-medium text-lead">Cargo</th>
+      <td class="border border-graphite px-3 py-2">AI Software Developer</td>
+    </tr>
+    <tr>
+      <th scope="row" class="border border-graphite px-3 py-2 align-top text-xs font-medium text-lead">Titulación</th>
+      <td class="border border-graphite px-3 py-2">{uv?.title.replace("Grado en ", "")}, {uv?.institution}</td>
+    </tr>
+    <tr>
+      <th scope="row" class="border border-graphite px-3 py-2 align-top text-xs font-medium text-lead">Contacto</th>
+      <td class="border border-graphite px-3 py-1">
+        <a class="inline-flex min-h-11 items-center font-data text-[13px] break-all underline underline-offset-4 hover:text-pencil" href={`mailto:${email}`}>{email}</a>
+        <span class="flex gap-4">
+          <a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-pencil" href={linkedinUrl}>LinkedIn</a>
+          <a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-pencil" href={githubUrl}>GitHub</a>
+          <a class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-pencil" href={m.career.cv_url}>CV (PDF)</a>
+        </span>
+      </td>
+    </tr>
+  </tbody>
+</table>

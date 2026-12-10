@@ -1,0 +1,42 @@
+/* Dirección B · "Línea": esquema de líneas de metro de noche. Solo para /lab/redesign/b. */
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #131313;
+  --color-ground-raised: #1d1d1c;
+  --color-chalk: #f4f1ea;
+  --color-dim: #b5b0a6;
+  --color-rail: #3a3936;
+  --color-l1: #f5c400;
+  --color-l2: #ff5c70;
+
+  --font-sign: "Archivo", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ground font-sign text-chalk antialiased;
+  }
+  ::selection {
+    @apply bg-l1 text-ground;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-4 outline-l1;
+  }
+}
+
+@utility font-condensed {
+  font-stretch: 72%;
+}

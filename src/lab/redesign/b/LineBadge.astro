@@ -1,0 +1,16 @@
+---
+interface Props {
+  code: string;
+  color: "l1" | "l2";
+}
+
+const { code, color } = Astro.props;
+---
+
+<span
+  aria-hidden="true"
+  class:list={[
+    "inline-grid size-11 shrink-0 place-items-center rounded-md font-condensed text-xl font-extrabold text-ground",
+    color === "l1" ? "bg-l1" : "bg-l2",
+  ]}>{code}</span
+>

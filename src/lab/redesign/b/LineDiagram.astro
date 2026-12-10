@@ -1,0 +1,58 @@
+---
+/**
+ * Una línea de metro: estaciones unidas por un raíl del color de la línea.
+ * Vertical en móvil y tablet; horizontal desde `lg` salvo que `vertical` la fije en vertical.
+ */
+interface Station {
+  name: string;
+  note?: string;
+  href?: string;
+}
+
+interface Props {
+  stations: Station[];
+  color: "l1" | "l2";
+  label: string;
+  vertical?: boolean;
+}
+
+const { stations, color, label, vertical = false } = Astro.props;
+const rail = color === "l1" ? "bg-l1" : "bg-l2";
+const ring = color === "l1" ? "border-l1" : "border-l2";
+const h = (cls: string) => (vertical ? "" : cls);
+---
+
+<ol aria-label={label} class:list={["grid", h("lg:grid-flow-col lg:auto-cols-fr")]}>
+  {
+    stations.map((station, index) => {
+      const terminus = index === stations.length - 1;
+      return (
+        <li class:list={["group relative pb-10 pl-12", h("lg:pr-6 lg:pb-0 lg:pl-0 lg:pt-14")]}>
+          <span
+            aria-hidden="true"
+            class:list={[
+              "absolute top-0 bottom-0 left-[11px] w-1.5 group-first:top-3.5 group-last:bottom-auto group-last:h-3.5",
+              h("lg:top-[11px] lg:right-0 lg:bottom-auto lg:left-0 lg:h-1.5 lg:w-auto lg:group-first:left-3.5 lg:group-last:right-auto lg:group-last:h-1.5 lg:group-last:w-3.5"),
+              rail,
+            ]}
+          />
+          <span
+            aria-hidden="true"
+            class:list={["absolute top-0 left-0 size-7 rounded-full border-[6px] bg-ground", terminus && "bg-chalk", ring]}
+          />
+          <p class="font-condensed text-2xl leading-tight font-bold md:text-[1.75rem]">
+            {station.href ? (
+              <a href={station.href} class="underline decoration-2 underline-offset-[5px] hover:decoration-4">
+                {station.name}
+                <span class="sr-only"> (GitHub)</span>
+              </a>
+            ) : (
+              station.name
+            )}
+          </p>
+          {station.note && <p class:list={["mt-1.5 text-[15px] leading-snug text-dim", vertical ? "max-w-[62ch]" : "max-w-[30ch]"]}>{station.note}</p>}
+        </li>
+      );
+    })
+  }
+</ol>

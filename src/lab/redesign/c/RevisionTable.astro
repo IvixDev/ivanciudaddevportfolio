@@ -1,0 +1,46 @@
+---
+import { repositoryUrl } from "../../../content/layout.consts";
+import { getMessages } from "../../../i18n/utils";
+
+/** Tabla de revisiones con PRs reales del repositorio (git log de master). La #20 la hizo un agente. */
+const { terminal } = getMessages("es").home;
+
+const revisions = [
+  { pr: 21, date: "2026-12-10", text: "La sesión real del agente pasa al hero de la home." },
+  {
+    pr: 20,
+    date: "2026-12-10",
+    text: `Perfil presentado como AI Software Developer. Lo hizo un agente: «${terminal.prompt}» → ${terminal.steps.join(" → ")}.`,
+    agent: true,
+  },
+  { pr: 17, date: "2026-10-18", text: "La URL del CV se versiona para no servir una copia antigua." },
+  { pr: 16, date: "2026-10-18", text: "CV actualizado al nuevo perfil." },
+  { pr: 12, date: "2026-10-18", text: "Nueva foto del hero, servida en AVIF." },
+];
+---
+
+<table class="w-full border-collapse border-[1.5px] border-graphite bg-sheet text-left text-sm">
+  <caption class="border-[1.5px] border-b-0 border-graphite px-3 py-2 text-left text-xs font-medium text-lead">
+    Revisiones de esta web
+  </caption>
+  <thead>
+    <tr class="text-xs text-lead">
+      <th scope="col" class="w-14 border border-graphite px-3 py-1.5 font-medium">PR</th>
+      <th scope="col" class="w-28 border border-graphite px-3 py-1.5 font-medium">Fecha</th>
+      <th scope="col" class="border border-graphite px-3 py-1.5 font-medium">Cambio</th>
+    </tr>
+  </thead>
+  <tbody>
+    {revisions.map((rev) => (
+      <tr class:list={[rev.agent && "text-pencil"]}>
+        <td class="border border-graphite px-3 py-2 align-top font-data tabular-nums">
+          <a class="underline underline-offset-4" href={`${repositoryUrl}/pull/${rev.pr}`}>
+            <span class="sr-only">Pull request </span>#{rev.pr}
+          </a>
+        </td>
+        <td class="border border-graphite px-3 py-2 align-top font-data text-[13px] tabular-nums">{rev.date}</td>
+        <td class:list={["border border-graphite px-3 py-2 align-top leading-snug", rev.agent && "font-medium"]}>{rev.text}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

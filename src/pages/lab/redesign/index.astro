@@ -1,0 +1,25 @@
+---
+import LabDoc from "../../../lab/redesign/LabDoc.astro";
+import "../../../lab/redesign/c.css";
+
+const directions = [
+  { href: "/lab/redesign/a", name: "A · Suplemento", text: "Reportaje de suplemento dominical: serif, papel crema, la sesión del agente como despiece." },
+  { href: "/lab/redesign/b", name: "B · Línea", text: "Esquema de metro de noche: el recorrido de una petición y la sesión del agente como líneas." },
+  { href: "/lab/redesign/c", name: "C · Lámina", text: "Hoja de plano técnico: cajetín con el contacto y una tabla de revisiones con PRs reales." },
+];
+---
+
+<LabDoc title="Laboratorio de rediseño" fontsHref="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <main class="mx-auto max-w-2xl px-5 py-16">
+    <h1 class="text-3xl font-semibold">Tres direcciones de rediseño</h1>
+    <p class="mt-3 text-lead">Prototipos de exploración, solo en español. No son producción.</p>
+    <ul class="mt-8 grid gap-4">
+      {directions.map((d) => (
+        <li class="border-[1.5px] border-graphite p-4">
+          <a class="text-xl font-semibold underline underline-offset-4" href={d.href}>{d.name}</a>
+          <p class="mt-1 text-lead">{d.text}</p>
+        </li>
+      ))}
+    </ul>
+  </main>
+</LabDoc>
