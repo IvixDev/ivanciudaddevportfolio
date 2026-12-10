@@ -434,6 +434,32 @@
   transition-timing-function: ease;
 }
 
+/* Logo y nombre: los dos sables fundidos, resplandor azul a un lado y rojo al otro sobre núcleo blanco.
+   Al pasar el ratón brillan más. */
+@utility neon-duo {
+  color: var(--color-core);
+  text-shadow:
+    0 0 2px rgb(245 250 255 / 0.9),
+    -3px 0 10px color-mix(in oklab, var(--color-jedi) 85%, transparent),
+    3px 0 10px color-mix(in oklab, var(--color-sith) 85%, transparent);
+  transition: text-shadow 200ms ease;
+  & svg {
+    filter: drop-shadow(-2px 0 4px var(--color-jedi)) drop-shadow(2px 0 4px var(--color-sith));
+    transition: filter 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      text-shadow:
+        0 0 3px var(--color-core),
+        -4px 0 16px var(--color-jedi),
+        4px 0 16px var(--color-sith);
+    }
+    &:hover svg {
+      filter: drop-shadow(-3px 0 7px var(--color-jedi)) drop-shadow(3px 0 7px var(--color-sith));
+    }
+  }
+}
+
 /* Página actual en el menú: una hoja de sable fina bajo el enlace en lugar del subrayado. */
 @utility saber-underline {
   position: relative;
