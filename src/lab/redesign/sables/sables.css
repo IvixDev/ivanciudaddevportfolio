@@ -296,7 +296,11 @@
     @apply bg-void font-sign text-chalk antialiased;
   }
   ::selection {
-    @apply bg-jedi text-void;
+    @apply bg-crawl text-void;
+  }
+  /* Todos los títulos en el amarillo de apertura (los hologramas los tiñen de azul, ver holo-card). */
+  main :is(h2, h3, h4) {
+    color: var(--color-crawl);
   }
   h1,
   h2,
@@ -461,6 +465,9 @@
   transition:
     border-color 200ms ease,
     box-shadow 200ms ease;
+  & :is(h2, h3) {
+    color: #e6f2ff;
+  }
   &::after {
     content: "";
     position: absolute;
@@ -558,14 +565,49 @@
     977px 977px;
 }
 
-/* Botones: color en 150 ms y un pequeño hundimiento al pulsar (transform, no layout). */
-@utility btn-press {
+/* Botones de la paleta: el principal en el amarillo de los títulos, el secundario en contorno amarillo y,
+   dentro de los hologramas, contorno azul. Forma común en .btn. El azul queda para sables, hologramas y foco. */
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  padding-inline: 1.25rem;
+  font-weight: 700;
   transition:
     background-color 150ms ease,
+    border-color 150ms ease,
     color 150ms ease,
     transform 120ms var(--ease-out-expo);
   &:active {
     transform: scale(0.97);
+  }
+}
+@utility btn-primary {
+  background-color: var(--color-crawl);
+  color: var(--color-void);
+  &:hover {
+    background-color: #ffe682;
+  }
+}
+@utility btn-secondary {
+  border-color: rgb(255 210 63 / 0.7);
+  color: var(--color-crawl);
+  &:hover {
+    border-color: var(--color-crawl);
+    background-color: var(--color-crawl);
+    color: var(--color-void);
+  }
+}
+@utility btn-holo {
+  border-color: rgb(61 165 255 / 0.8);
+  background-color: rgb(61 165 255 / 0.08);
+  color: #cfe5ff;
+  &:hover {
+    border-color: var(--color-jedi);
+    background-color: var(--color-jedi);
+    color: var(--color-void);
   }
 }
 

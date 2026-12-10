@@ -45,8 +45,8 @@ const photos = [
           <h1 class="max-w-[16ch] font-condensed text-[clamp(2.75rem,5.6vw,5.25rem)] leading-[0.92] font-extrabold tracking-[-0.01em] text-crawl enter">{hero.title}</h1>
           <p class="mt-6 max-w-[56ch] type-lead enter [animation-delay:60ms]">{hero.lead}</p>
           <div class="mt-8 flex flex-wrap gap-3 enter [animation-delay:120ms]">
-            <a href={`mailto:${email}`} class="btn-press inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{email}</a>
-            <a href={career.cv_url} class="btn-press inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void">{common.download_cv_pdf}</a>
+            <a href={`mailto:${email}`} class="btn btn-primary">{email}</a>
+            <a href={career.cv_url} class="btn btn-secondary">{common.download_cv_pdf}</a>
           </div>
         </div>
         <div class="lg:col-span-5">

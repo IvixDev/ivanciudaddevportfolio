@@ -49,8 +49,8 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
         Más de cuatro años en la misma tienda online, de MasMovil a Orange: empecé en el backend, pasé al frontend y hoy trabajo también en la plataforma. Construyo con agentes de IA y me oriento a ser ingeniero de producto: entender qué hay que construir antes de construirlo. Esta página hace de currículum.
       </p>
       <div class="mt-8 flex flex-wrap gap-3 enter [animation-delay:120ms]">
-        <a href={career.cv_url} class="btn-press inline-flex min-h-12 items-center rounded-md bg-jedi px-5 font-bold text-void hover:bg-chalk">{common.download_cv_pdf}</a>
-        <a href={linkedinUrl} class="btn-press inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void">{common.view_linkedin}</a>
+        <a href={career.cv_url} class="btn btn-primary">{common.download_cv_pdf}</a>
+        <a href={linkedinUrl} class="btn btn-secondary">{common.view_linkedin}</a>
       </div>
     </div>
     <Image src={suitImg} alt={career.portrait_alt} widths={[320, 560]} sizes="(min-width: 1024px) 28vw, 60vw" loading="eager" class="aspect-[4/5] w-56 rounded-md object-cover lg:col-span-4 lg:w-full lg:max-w-80 lg:justify-self-end" />
@@ -61,8 +61,8 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
     <ol class="flex flex-wrap gap-x-8 gap-y-2 border-y border-rail py-4">
       {toc.map((item, index) => (
         <li>
-          <a href={`#${item.id}`} class="group inline-flex min-h-11 items-center gap-3 font-condensed text-xl font-bold hover:text-jedi">
-            <span class="min-w-[2ch] text-[0.8em] text-dim group-hover:text-jedi">{toRoman(index + 1)}</span>
+          <a href={`#${item.id}`} class="group inline-flex min-h-11 items-center gap-3 font-condensed text-xl font-bold hover:text-crawl">
+            <span class="min-w-[2ch] text-[0.8em] text-dim group-hover:text-crawl">{toRoman(index + 1)}</span>
             {item.label}
           </a>
         </li>
@@ -83,7 +83,7 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
                 <span aria-hidden="true" class="absolute top-3 -left-[37px] h-px w-8 bg-dim/60" />
                 <div class="lg:col-span-4">
                   <p class="mb-2 text-sm leading-none font-semibold tracking-[0.22em] text-crawl uppercase">Episodio {toRoman(jobs.length - index)}</p>
-                  <p class:list={["font-semibold tabular-nums", index === 0 ? "text-jedi" : "text-dim"]}>{job.date}</p>
+                  <p class:list={["font-semibold tabular-nums", index === 0 ? "text-crawl" : "text-dim"]}>{job.date}</p>
                   <p class="mt-1 type-meta">{job.company}</p>
                 </div>
                 <div class="lg:col-span-8">
@@ -161,7 +161,7 @@ const journey = aiJourney.map((step) => (step.name === "Orca" ? { ...step, href:
       </p>
     </div>
     <p class="mt-4 type-meta">
-      Harnesses que uso: Claude Code, <a class="underline underline-offset-4 hover:text-jedi" href={aiLinks.omp}>OMP</a> y OpenCode.
+      Harnesses que uso: Claude Code, <a class="underline underline-offset-4 hover:text-crawl" href={aiLinks.omp}>OMP</a> y OpenCode.
     </p>
     <div class="mt-14 grid gap-16 lg:grid-cols-2">
       <div>

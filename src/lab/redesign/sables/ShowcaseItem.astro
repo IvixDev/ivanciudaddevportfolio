@@ -35,7 +35,7 @@ const { title, category, description, tags, image, alt, href, cta, external } = 
     <p class="mt-3 type-meta" translate="no">{tags.join(" · ")}</p>
     <a
       href={href}
-      class="mt-5 btn-press inline-flex min-h-12 items-center rounded-md border-2 border-chalk px-5 font-bold hover:bg-chalk hover:text-void"
+      class="mt-5 btn btn-holo"
       {...(external ? { target: "_blank", rel: "noopener" } : {})}
     >
       {cta}<span class="sr-only">: {title}{external && " (se abre en una pestaña nueva)"}</span>
