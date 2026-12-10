@@ -77,6 +77,9 @@ export function buildPersonSchema(t: TranslateFn) {
         ],
         knowsAbout: [
             "Software Development",
+            "AI-Assisted Software Development",
+            "Agentic AI",
+            "Model Context Protocol",
             "Frontend Development",
             "Next.js",
             "React",

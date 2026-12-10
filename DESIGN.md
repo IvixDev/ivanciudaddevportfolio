@@ -1,6 +1,6 @@
 ---
 name: Iván Ciudad — Portfolio
-description: Dark, two-signal portfolio of a senior frontend developer; display grotesque for the human voice, mono for the machine voice.
+description: Dark, two-signal portfolio of an AI software developer; display grotesque for the human voice, mono for the machine voice.
 colors:
   ink: "#0B1120"
   ink-raised: "#0E1526"
